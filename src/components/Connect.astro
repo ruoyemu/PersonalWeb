@@ -18,12 +18,6 @@ const flatContacts = social.groups.flatMap((group) =>
     </div>
 
     <div class="card connect-banner">
-      <div class="connect-visual">
-        <figure class="side-art">
-          <ThemeImage slotName="connect" alt="联系我插画" loading="lazy" />
-        </figure>
-      </div>
-
       <div class="connect-bento-grid">
         {flatContacts.map((item) =>
           item.action === 'copy' ? (
@@ -64,6 +58,12 @@ const flatContacts = social.groups.flatMap((group) =>
             </a>
           )
         )}
+      </div>
+
+      <div class="connect-visual">
+        <figure class="side-art">
+          <ThemeImage slotName="connect" alt="联系我插画" loading="lazy" />
+        </figure>
       </div>
     </div>
   </div>

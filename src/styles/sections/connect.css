@@ -1,18 +1,30 @@
 .connect-banner {
   padding: 0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.connect-bento-grid {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-content: center;
 }
 
 .connect-visual {
-  width: 100%;
+  display: flex;
+  min-height: 360px;
   background: var(--bg-soft);
 }
 
 .side-art {
   margin: 0;
   width: 100%;
+  height: 100%;
   border-radius: 0;
   overflow: hidden;
   background: var(--bg-soft);
@@ -20,30 +32,13 @@
 
 .side-art img {
   width: 100%;
-  height: auto;
-}
-
-/* Match Gemini theme's 16:9 display proportion in Liuli theme */
-[data-theme="liuli"] .connect-visual {
-  aspect-ratio: 16 / 9;
-  height: auto;
-}
-
-[data-theme="liuli"] .side-art {
-  height: 100%;
-}
-
-[data-theme="liuli"] .side-art img {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
 }
 
-.connect-bento-grid {
-  padding: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.95rem;
+[data-theme="gemini"] .side-art img {
+  object-position: center center;
 }
 
 .contact-tile {
@@ -127,8 +122,13 @@
 }
 
 @media (max-width: 900px) {
-  .connect-bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .connect-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .connect-visual {
+    min-height: 300px;
+    max-height: 420px;
   }
 }
 
