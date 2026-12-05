@@ -112,11 +112,11 @@
 .interest-tag {
   padding: 0.32rem 0.8rem;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  border: 1px solid var(--control-border);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--accent-deep);
 }
 
 @media (max-width: 860px) {
