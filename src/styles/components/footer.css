@@ -1,12 +1,13 @@
 .site-footer {
   margin-top: 2.5rem;
-  padding: 2.4rem 0 3rem;
+  padding: 0 0 3rem;
 }
 
 .footer-card {
-  padding: 1.6rem 2rem;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--line);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
@@ -55,15 +56,15 @@
 }
 
 .footer-motto {
-  margin: 0 0 0.25rem;
-  font-size: 0.9rem;
+  margin: 0 0 0.2rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--ink);
 }
 
-.footer-credit {
+.footer-motto-zh {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 

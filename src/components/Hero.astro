@@ -69,8 +69,8 @@ const github = allContacts.find((i) => i.id === 'github');
           </div>
         </div>
 
-        <!-- Middle-Left: Main Identity Card (Personal Studio) -->
-        <div class="card bento-identity">
+        <!-- Middle-Left: Main Identity Block (frameless on theme background) -->
+        <div class="bento-identity">
           <div class="bento-status-row">
             <span class="status-pill">
               <span class="status-dot" aria-hidden="true"></span>
@@ -111,10 +111,10 @@ const github = allContacts.find((i) => i.id === 'github');
           </div>
         </div>
 
-        <!-- Bottom-Left Row: Latest Post + Quick Access -->
+        <!-- Bottom-Left Row: Latest Post + Quick Access (frameless) -->
         <div class="hero-sub-row">
           {latest && (
-            <a href={`/articles/${latest.id}`} class="card card-interactive bento-latest">
+            <a href={`/articles/${latest.id}`} class="bento-latest">
               <div class="bento-tile-kicker">
                 <span>LATEST POST</span>
                 <span aria-hidden="true">↗</span>
@@ -127,7 +127,7 @@ const github = allContacts.find((i) => i.id === 'github');
             </a>
           )}
 
-          <div class="card bento-quick">
+          <div class="bento-quick">
             <div class="bento-tile-kicker">
               <span>QUICK ACCESS</span>
               <span>✦</span>

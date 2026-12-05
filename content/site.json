@@ -7,6 +7,7 @@
   "avatar": "/images/avatar.png",
   "defaultTheme": "gemini",
   "updatedAt": "2026年12月5日",
-  "footerNote": "以好奇写代码，用心聆听旋律 · Code with curiosity, listen with heart.",
+  "footerNote": "Code with curiosity, listen with heart.",
+  "footerNoteZh": "以好奇写代码，用心聆听旋律。",
   "credit": "Gemini & 酒寄彩葉双主题 · 基于 Astro 静态构建"
 }

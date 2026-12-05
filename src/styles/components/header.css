@@ -2,33 +2,26 @@
   position: sticky;
   top: 0;
   z-index: 90;
-  padding: 0.85rem 0 0.4rem;
-  pointer-events: none;
+  padding: 0.65rem 0 0.35rem;
+  background: transparent;
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .header-dock {
-  pointer-events: auto;
-  width: min(980px, calc(100% - 2rem));
+  width: min(var(--max), calc(100% - 2rem));
   margin-inline: auto;
-  height: 58px;
-  padding: 0 0.65rem 0 0.85rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  height: 54px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.site-header.is-scrolled .header-dock {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
-  box-shadow: 0 12px 34px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
 }
 
 .brand {

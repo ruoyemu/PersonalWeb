@@ -76,18 +76,14 @@
   flex-shrink: 0;
 }
 
-/* Main Identity Card */
+/* Main Identity Block (frameless) */
 .bento-identity {
-  padding: 1.85rem 2.1rem;
+  padding: 0.75rem 0.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.35rem;
   flex: 1;
-  background:
-    radial-gradient(420px circle at 96% 6%, var(--glow-1), transparent 65%),
-    radial-gradient(320px circle at 8% 95%, var(--glow-2), transparent 65%),
-    var(--surface);
 }
 
 .bento-status-row {
@@ -234,13 +230,20 @@
   transform: scale(1.03);
 }
 
-/* Latest Post & Quick Access */
+/* Latest Post & Quick Access (frameless) */
 .bento-latest {
-  padding: 1.3rem 1.4rem;
+  padding: 0.85rem 0.4rem;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.6rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bento-latest:hover {
+  background: color-mix(in srgb, var(--accent-soft) 35%, transparent);
+  transform: translateY(-2px);
 }
 
 .bento-tile-kicker {
@@ -268,7 +271,7 @@
 }
 
 .bento-quick {
-  padding: 1.3rem;
+  padding: 0.85rem 0.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -285,13 +288,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.45rem 0.75rem;
+  padding: 0.48rem 0.82rem;
   border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
   font-size: 0.84rem;
   font-weight: 600;
-  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .quick-chip:hover {
