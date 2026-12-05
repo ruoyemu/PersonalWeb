@@ -33,26 +33,32 @@ const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.c
         ))}
       </div>
 
-      <div class="card-grid">
-        {articles.map((article) => (
-          <a
-            href={`/articles/${article.id}`}
-            class="card card-interactive article-card"
-            data-article-category={article.data.category}
-          >
-            <div class="article-meta">
-              <span class="badge badge-soft">{article.data.category}</span>
-              <span>{formatZhDate(article.data.date)}</span>
-              <span>·</span>
-              <span>{article.data.readTime}</span>
-              <span>·</span>
-              <span>👁 {article.data.views}</span>
-            </div>
-            <h2 class="article-card-title">{article.data.title}</h2>
-            <p class="article-card-summary">{article.data.description}</p>
-          </a>
-        ))}
-      </div>
+      {articles.length === 0 ? (
+        <div class="empty-state-box">
+          <p style="margin:0;color:var(--muted);">暂时还没有文章，在 <code>content/articles/</code> 新增 Markdown 文件即可自动发布 ~</p>
+        </div>
+      ) : (
+        <div class="card-grid">
+          {articles.map((article) => (
+            <a
+              href={`/articles/${article.id}`}
+              class="card card-interactive article-card"
+              data-article-category={article.data.category}
+            >
+              <div class="article-meta">
+                <span class="badge badge-soft">{article.data.category}</span>
+                <span>{formatZhDate(article.data.date)}</span>
+                <span>·</span>
+                <span>{article.data.readTime}</span>
+                <span>·</span>
+                <span>👁 {article.data.views}</span>
+              </div>
+              <h2 class="article-card-title">{article.data.title}</h2>
+              <p class="article-card-summary">{article.data.description}</p>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

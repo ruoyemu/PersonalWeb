@@ -48,6 +48,24 @@
   font-size: 0.92rem;
 }
 
+.empty-state-box {
+  padding: 2rem 1.5rem;
+  border-radius: 18px;
+  border: 1px dashed var(--control-border);
+  background: color-mix(in srgb, var(--accent-soft) 35%, transparent);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.empty-state-box code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
 /* About Magazine Spread */
 .about-spread {
   display: grid;

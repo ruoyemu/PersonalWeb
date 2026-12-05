@@ -113,7 +113,7 @@ const github = allContacts.find((i) => i.id === 'github');
 
         <!-- Bottom-Left Row: Latest Post + Quick Access (frameless) -->
         <div class="hero-sub-row">
-          {latest && (
+          {latest ? (
             <a href={`/articles/${latest.id}`} class="bento-latest">
               <div class="bento-tile-kicker">
                 <span>LATEST POST</span>
@@ -125,6 +125,17 @@ const github = allContacts.find((i) => i.id === 'github');
                 <span style="margin-left:0.45rem">{formatZhDate(latest.data.date)}</span>
               </div>
             </a>
+          ) : (
+            <div class="bento-latest">
+              <div class="bento-tile-kicker">
+                <span>LATEST POST</span>
+                <span aria-hidden="true">✦</span>
+              </div>
+              <h2 class="bento-latest-title">敬请期待第一篇文章 ~</h2>
+              <div class="bento-latest-meta">
+                <span class="badge badge-soft">筹备中</span>
+              </div>
+            </div>
           )}
 
           <div class="bento-quick">
