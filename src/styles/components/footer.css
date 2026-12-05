@@ -67,6 +67,25 @@
   color: var(--muted);
 }
 
+.footer-art-credit {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 440px;
+}
+
+.footer-art-credit a {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-art-credit a:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 720px) {
   .footer-right {
     text-align: left;
