@@ -23,9 +23,10 @@
   height: auto;
 }
 
-/* Match Gemini 16:9 banner proportion while keeping Liuli framing centered on subject */
+/* Match Gemini theme's 16:9 display proportion in Liuli theme */
 [data-theme="liuli"] .connect-visual {
   aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 [data-theme="liuli"] .side-art {
