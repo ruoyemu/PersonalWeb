@@ -3,7 +3,7 @@ export function initHeaderAndScroll(): void {
   const progress = document.getElementById('page-progress');
   const backToTop = document.getElementById('back-to-top');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link, .mobile-nav-link'));
-  const sections = ['articles', 'music', 'about', 'timeline', 'connect']
+  const sections = ['about', 'music', 'articles', 'timeline', 'connect']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
 
