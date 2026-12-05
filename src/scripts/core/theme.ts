@@ -5,10 +5,10 @@ export function initThemeSwitch(): void {
 
   const metaTheme = document.getElementById('meta-theme-color');
 
-  function applyTheme(theme: 'gemini' | 'liuli') {
+  function applyTheme(theme: 'gemini' | 'iroha') {
     document.documentElement.setAttribute('data-theme', theme);
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'liuli' ? '#dfeefb' : '#f0f4f9');
+      metaTheme.setAttribute('content', theme === 'iroha' ? '#edf5f4' : '#f0f4f9');
     }
     try {
       localStorage.setItem('blog-theme', theme);
@@ -16,8 +16,8 @@ export function initThemeSwitch(): void {
   }
 
   btn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') === 'liuli' ? 'liuli' : 'gemini';
-    const next: 'gemini' | 'liuli' = current === 'gemini' ? 'liuli' : 'gemini';
+    const current = document.documentElement.getAttribute('data-theme') === 'iroha' ? 'iroha' : 'gemini';
+    const next: 'gemini' | 'iroha' = current === 'gemini' ? 'iroha' : 'gemini';
 
     const docAny = document as Document & { startViewTransition?: (cb: () => void) => void };
     if (typeof docAny.startViewTransition === 'function') {

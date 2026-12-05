@@ -37,9 +37,9 @@
   border-color: color-mix(in srgb, #6366f1 28%, var(--line));
 }
 
-[data-theme="liuli"] .bento-player {
-  background: linear-gradient(120deg, rgba(245, 251, 255, 0.95), rgba(213, 235, 247, 0.92));
-  border-color: color-mix(in srgb, #1e6bb8 30%, var(--line));
+[data-theme="iroha"] .bento-player {
+  background: linear-gradient(120deg, rgba(240, 251, 249, 0.95), rgba(228, 224, 246, 0.92));
+  border-color: color-mix(in srgb, #2a8f8d 32%, var(--line));
 }
 
 .bento-player-left {

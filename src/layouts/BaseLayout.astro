@@ -28,10 +28,10 @@ const { title = site.title, description = site.description } = Astro.props;
       function applySavedTheme() {
         try {
           const saved = localStorage.getItem('blog-theme');
-          if (saved === 'liuli' || saved === 'gemini') {
+          if (saved === 'iroha' || saved === 'gemini') {
             document.documentElement.setAttribute('data-theme', saved);
-          } else if (saved === 'macaron') {
-            document.documentElement.setAttribute('data-theme', 'liuli');
+          } else if (saved === 'liuli' || saved === 'macaron') {
+            document.documentElement.setAttribute('data-theme', 'iroha');
           } else if (saved === 'warm') {
             document.documentElement.setAttribute('data-theme', 'gemini');
           }

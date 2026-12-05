@@ -48,10 +48,10 @@
   color: var(--surface);
 }
 
-[data-theme="liuli"] .theme-switch-thumb {
+[data-theme="iroha"] .theme-switch-thumb {
   transform: translateX(0);
 }
 
-[data-theme="liuli"] .theme-icon-liuli {
+[data-theme="iroha"] .theme-icon-iroha {
   color: var(--surface);
 }

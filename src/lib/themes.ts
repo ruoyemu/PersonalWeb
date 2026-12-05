@@ -1,5 +1,5 @@
 export interface ThemeDefinition {
-  id: 'gemini' | 'liuli';
+  id: 'gemini' | 'iroha';
   name: string;
   themeColor: string;
   images: {
@@ -21,13 +21,13 @@ export const themes: ThemeDefinition[] = [
     }
   },
   {
-    id: 'liuli',
-    name: '琉璃色',
-    themeColor: '#e6f2f9',
+    id: 'iroha',
+    name: '酒寄彩葉',
+    themeColor: '#edf5f4',
     images: {
-      hero: '/images/themes/liuli/20250812_000453.jpg',
-      about: '/images/themes/liuli/20250812_000637.jpg',
-      connect: '/images/themes/liuli/illust_91108963_20250812_150856.jpg?v=2'
+      hero: '/images/themes/iroha/hero.svg',
+      about: '/images/themes/iroha/about.svg',
+      connect: '/images/themes/iroha/connect.svg'
     }
   }
 ];

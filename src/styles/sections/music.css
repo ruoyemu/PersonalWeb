@@ -20,9 +20,9 @@
   transition: background 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Gemini & Liuli Theme Player Background Image + Soft Bottom Frosted Scrim */
+/* Gemini & Sakayori Iroha Theme Player Background Image + Soft Bottom Frosted Scrim */
 [data-theme="gemini"] .turntable-card,
-[data-theme="liuli"] .turntable-card {
+[data-theme="iroha"] .turntable-card {
   background: var(--surface);
   justify-content: flex-end;
   padding-top: 1.35rem;
@@ -32,8 +32,8 @@
   border-color: color-mix(in srgb, #6366f1 30%, var(--line));
 }
 
-[data-theme="liuli"] .turntable-card {
-  border-color: color-mix(in srgb, #1e6bb8 32%, var(--line));
+[data-theme="iroha"] .turntable-card {
+  border-color: color-mix(in srgb, #2a8f8d 32%, var(--line));
 }
 
 .turntable-decor {
@@ -67,16 +67,16 @@
   );
 }
 
-[data-theme="liuli"] .turntable-decor::after {
+[data-theme="iroha"] .turntable-decor::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(240, 248, 255, 0.04) 0%,
-    rgba(240, 248, 255, 0.1) 44%,
-    rgba(240, 248, 255, 0.82) 72%,
-    rgba(245, 251, 255, 0.94) 100%
+    rgba(236, 249, 247, 0.04) 0%,
+    rgba(236, 249, 247, 0.12) 44%,
+    rgba(238, 248, 247, 0.84) 72%,
+    rgba(244, 251, 250, 0.95) 100%
   );
 }
 

@@ -75,12 +75,12 @@
   height: auto;
 }
 
-/* Preserve original Liuli theme portrait framing */
-[data-theme="liuli"] .about-art {
+/* Sakayori Iroha portrait framing */
+[data-theme="iroha"] .about-art {
   aspect-ratio: 4 / 5;
 }
 
-[data-theme="liuli"] .about-art img {
+[data-theme="iroha"] .about-art img {
   height: 100%;
   object-fit: cover;
 }

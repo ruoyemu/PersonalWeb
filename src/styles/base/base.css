@@ -57,7 +57,7 @@ button {
 }
 
 [data-theme="gemini"] [data-theme-only="gemini"],
-[data-theme="liuli"] [data-theme-only="liuli"] {
+[data-theme="iroha"] [data-theme-only="iroha"] {
   display: block !important;
 }
 

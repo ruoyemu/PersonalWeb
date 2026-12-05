@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
+  <!-- Tsukuyomi Crescent Moon (Dusk Plum + Jade Teal) -->
+  <g transform="translate(64, 62)" fill="#5c4e7c" opacity="0.14">
+    <path d="M12 -18 A20 20 0 1 0 12 18 A15 15 0 1 1 12 -18 Z"/>
+  </g>
+  <g transform="translate(204, 198)" fill="#2a8f8d" opacity="0.14">
+    <path d="M10 -15 A17 17 0 1 0 10 15 A12.5 12.5 0 1 1 10 -15 Z"/>
+  </g>
+
+  <!-- Stylized Bamboo Leaf (Iroha / Kaguya motif) -->
+  <g transform="translate(206, 62) rotate(-25)" fill="#2a8f8d" opacity="0.13">
+    <path d="M0 -18 C6 -8, 6 8, 0 18 C-6 8, -6 -8, 0 -18 Z"/>
+    <path d="M10 -10 C18 -4, 18 4, 10 12 C6 4, 6 -4, 10 -10 Z" opacity="0.8"/>
+  </g>
+
+  <!-- Music Note (Iro-P producer motif) -->
+  <g transform="translate(56, 196)" fill="none" stroke="#5c4e7c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+    <path d="M6 16 V4 L17 2 V14"/>
+    <circle cx="3.5" cy="16.5" r="2.5" fill="#5c4e7c"/>
+    <circle cx="14.5" cy="14.5" r="2.5" fill="#5c4e7c"/>
+  </g>
+
+  <!-- Subtle Tsukuyomi soundwave arc & star glints -->
+  <path d="M105 138 Q 140 124, 175 138" fill="none" stroke="#2a8f8d" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.14"/>
+  <circle cx="140" cy="146" r="2.2" fill="#2a8f8d" opacity="0.16"/>
+  <circle cx="140" cy="64" r="1.8" fill="#5c4e7c" opacity="0.15"/>
+</svg>
