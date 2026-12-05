@@ -60,9 +60,6 @@ const firstTrack = allTracks[0];
         <div class="turntable-meta">
           <div class="player-track-top">
             <span class="badge badge-soft" id="player-playlist-tag">{firstTrack?.playlistTag}</span>
-            <span class="equalizer" id="player-equalizer" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </span>
           </div>
           <div class="player-track-title" id="player-track-title">{firstTrack?.title}</div>
           <div class="player-track-artist" id="player-track-artist">{firstTrack?.artist}</div>
@@ -164,7 +161,7 @@ const firstTrack = allTracks[0];
       </div>
 
       <!-- Right: Tabbed Playlist Deck -->
-      <div class="card playlist-deck">
+      <div class="playlist-deck">
         <div class="playlist-tabs" role="tablist" aria-label="歌单分类">
           {music.collections.map((col, idx) => (
             <button

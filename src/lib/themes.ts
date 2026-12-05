@@ -16,8 +16,8 @@ export const themes: ThemeDefinition[] = [
     themeColor: '#f0f4f9',
     images: {
       hero: '/images/themes/gemini/bili_poster-1796467376342.png',
-      about: '/images/themes/gemini/gen-1-balcony.jpg',
-      connect: '/images/themes/gemini/bili_poster-1796467309286.png'
+      about: '/images/themes/gemini/bili_poster-1796467333674.jpg',
+      connect: '/images/themes/gemini/bili_poster-1796467376342.png'
     }
   },
   {

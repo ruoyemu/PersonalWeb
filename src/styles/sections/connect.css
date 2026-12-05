@@ -1,14 +1,11 @@
 .connect-banner {
-  padding: 0;
-  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
+  gap: 1.5rem;
   align-items: center;
 }
 
 .connect-bento-grid {
-  padding: 1.5rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
@@ -19,15 +16,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem 1.25rem 1.25rem 0;
 }
 
 .side-art {
   margin: 0;
   width: 100%;
-  border-radius: 16px;
+  border-radius: 22px;
   overflow: hidden;
-  background: var(--bg-soft);
+  box-shadow: var(--shadow);
 }
 
 .side-art img {
@@ -40,7 +36,8 @@
   padding: 1.1rem 1.2rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -51,14 +48,13 @@
 
 .contact-tile:hover {
   transform: translateY(-3px);
-  background: var(--surface);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-hover);
 }
 
 .contact-tile[data-platform="bilibili"] {
   border-color: color-mix(in srgb, #fb7299 35%, var(--line));
-  background: color-mix(in srgb, #fb7299 8%, var(--surface));
+  background: color-mix(in srgb, #fb7299 7%, var(--surface));
 }
 
 .contact-tile[data-platform="bilibili"]:hover {
@@ -78,6 +74,7 @@
   gap: 0.5rem;
   font-weight: 700;
   font-size: 0.98rem;
+  white-space: nowrap;
 }
 
 .contact-icon {
@@ -98,9 +95,11 @@
   font-size: 0.72rem;
   padding: 0.12rem 0.5rem;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--line);
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .contact-handle {
@@ -120,15 +119,10 @@
   .connect-banner {
     grid-template-columns: 1fr;
   }
-
-  .connect-visual {
-    padding: 0 1.25rem 1.25rem;
-  }
 }
 
 @media (max-width: 560px) {
   .connect-bento-grid {
     grid-template-columns: 1fr;
-    padding: 1.15rem;
   }
 }
