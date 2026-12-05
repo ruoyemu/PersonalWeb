@@ -27,7 +27,7 @@ export const themes: ThemeDefinition[] = [
     images: {
       hero: '/images/themes/liuli/20250812_000453.jpg',
       about: '/images/themes/liuli/20250812_000637.jpg',
-      connect: '/images/themes/liuli/illust_91108963_20250812_150856.jpg'
+      connect: '/images/themes/liuli/illust_91108963_20250812_150856.jpg?v=2'
     }
   }
 ];
