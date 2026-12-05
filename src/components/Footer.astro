@@ -1,0 +1,25 @@
+---
+import { site, nav } from '../lib/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="card footer-card">
+      <div>
+        <div class="footer-brand-row">
+          <img src={site.avatar} alt={site.name} class="footer-avatar" width="28" height="28" />
+          <span class="footer-brand-name">{site.name}</span>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          {nav.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+        <p class="footer-meta">© 2026 {site.name} · 更新于 {site.updatedAt}</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-motto">{site.footerNote}</p>
+      </div>
+    </div>
+  </div>
+</footer>

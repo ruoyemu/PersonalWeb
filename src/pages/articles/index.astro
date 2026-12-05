@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../lib/site';
+import { getAllArticles, formatZhDate } from '../../lib/articles';
+
+const articles = await getAllArticles();
+const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
+---
+
+<BaseLayout title={`全部文章 · ${site.name}`}>
+  <section class="archive-page">
+    <div class="wrap">
+      <div class="archive-topbar">
+        <a href="/#articles" class="pill-action">← 返回首页</a>
+      </div>
+
+      <div class="editorial-head">
+        <div>
+          <span class="editorial-eyebrow">ARCHIVE · 全部文章</span>
+          <h1 class="section-title">全部文章 ({articles.length})</h1>
+        </div>
+      </div>
+
+      <div class="archive-filters" id="archive-filters">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-chip ${idx === 0 ? 'is-active' : ''}`}
+            data-category-chip={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="card-grid">
+        {articles.map((article) => (
+          <a
+            href={`/articles/${article.id}`}
+            class="card card-interactive article-card"
+            data-article-category={article.data.category}
+          >
+            <div class="article-meta">
+              <span class="badge badge-soft">{article.data.category}</span>
+              <span>{formatZhDate(article.data.date)}</span>
+              <span>·</span>
+              <span>{article.data.readTime}</span>
+              <span>·</span>
+              <span>👁 {article.data.views}</span>
+            </div>
+            <h2 class="article-card-title">{article.data.title}</h2>
+            <p class="article-card-summary">{article.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

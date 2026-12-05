@@ -1,0 +1,13 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "PingFang SC", "Microsoft YaHei", monospace;
+
+  --max: 1080px;
+  --max-wide: 1280px;
+  --header-h: 68px;
+  --radius: 20px;
+  --radius-sm: 12px;
+}

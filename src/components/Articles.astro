@@ -1,0 +1,60 @@
+---
+import { getAllArticles, formatZhDate } from '../lib/articles';
+
+const allArticles = await getAllArticles();
+const featured = allArticles[0];
+const feed = allArticles.slice(1, 5);
+---
+
+<section class="section" id="articles">
+  <div class="wrap reveal">
+    <div class="editorial-head">
+      <div>
+        <span class="editorial-eyebrow">WRITING · 精选文章</span>
+        <h2 class="section-title">技术笔记与随笔</h2>
+      </div>
+      <a href="/articles" class="pill-action">
+        <span>查看全部 ({allArticles.length})</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="articles-magazine">
+      {featured && (
+        <a href={`/articles/${featured.id}`} class="card card-interactive article-featured">
+          <div>
+            <div class="article-meta">
+              <span class="badge badge-soft">置顶推荐</span>
+              <span class="badge badge-neutral">{featured.data.category}</span>
+              <span>{formatZhDate(featured.data.date)}</span>
+              <span>·</span>
+              <span>{featured.data.readTime}</span>
+            </div>
+            <h3 class="article-featured-title">{featured.data.title}</h3>
+            <p class="article-featured-desc">{featured.data.description}</p>
+          </div>
+
+          <div class="article-featured-footer">
+            <span>👁 {featured.data.views} 次阅读</span>
+            <span>开始阅读 →</span>
+          </div>
+        </a>
+      )}
+
+      <div class="card articles-feed">
+        {feed.map((article) => (
+          <a href={`/articles/${article.id}`} class="article-feed-item">
+            <div class="article-meta">
+              <span class="badge badge-soft">{article.data.category}</span>
+              <span>{formatZhDate(article.data.date)}</span>
+              <span>·</span>
+              <span>{article.data.readTime}</span>
+            </div>
+            <h3 class="article-feed-title">{article.data.title}</h3>
+            <p class="article-feed-summary">{article.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

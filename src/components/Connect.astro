@@ -1,0 +1,70 @@
+---
+import { social } from '../lib/site';
+import Icon from './Icon.astro';
+import ThemeImage from './ThemeImage.astro';
+
+const flatContacts = social.groups.flatMap((group) =>
+  group.items.map((item) => ({ ...item, groupTitle: group.title }))
+);
+---
+
+<section class="section" id="connect">
+  <div class="wrap reveal">
+    <div class="editorial-head">
+      <div>
+        <span class="editorial-eyebrow">CONNECT · 保持联系</span>
+        <h2 class="section-title">在这些地方找到我</h2>
+      </div>
+    </div>
+
+    <div class="card connect-banner">
+      <div class="connect-visual">
+        <figure class="side-art">
+          <ThemeImage slotName="connect" alt="联系我插画" loading="lazy" />
+        </figure>
+      </div>
+
+      <div class="connect-bento-grid">
+        {flatContacts.map((item) =>
+          item.action === 'copy' ? (
+            <button
+              type="button"
+              class="contact-tile"
+              data-platform={item.id}
+              data-copy-value={item.value}
+              data-copy-label={item.label}
+            >
+              <div class="contact-tile-top">
+                <span class="contact-card-head">
+                  <span class="contact-icon"><Icon name={item.id} /></span>
+                  <span>{item.label}</span>
+                </span>
+                <span class="contact-group-pill">{item.groupTitle}</span>
+              </div>
+              <div class="contact-handle">{item.value}</div>
+              <div class="contact-action">{item.actionLabel} ⧉</div>
+            </button>
+          ) : (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-tile"
+              data-platform={item.id}
+            >
+              <div class="contact-tile-top">
+                <span class="contact-card-head">
+                  <span class="contact-icon"><Icon name={item.id} /></span>
+                  <span>{item.label}</span>
+                </span>
+                <span class="contact-group-pill">{item.groupTitle}</span>
+              </div>
+              <div class="contact-handle">{item.value}</div>
+              <div class="contact-action">{item.actionLabel} ↗</div>
+            </a>
+          )
+        )}
+      </div>
+    </div>
+  </div>
+</section>

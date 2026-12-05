@@ -1,0 +1,231 @@
+---
+import { music } from '../lib/site';
+import { getAllTracks } from '../lib/music';
+
+const allTracks = getAllTracks();
+const firstTrack = allTracks[0];
+---
+
+<section class="section" id="music">
+  <div class="wrap reveal">
+    <div class="editorial-head">
+      <div>
+        <span class="editorial-eyebrow">SOUNDTRACK · 音乐自习室</span>
+        <h2 class="section-title">精选歌单与氛围旋律</h2>
+      </div>
+      <p class="section-subtitle">{music.subtitle}</p>
+    </div>
+
+    <div class="music-studio">
+      <!-- Left: Sculptural Turntable Widget -->
+      <div class="card turntable-card" aria-label="音乐播放器">
+        <!-- Theme-reactive decorative background artwork -->
+        <div class="turntable-decor" aria-hidden="true">
+          <!-- Gemini Theme Background Artwork -->
+          <img
+            src="/images/themes/gemini/bili_poster-1796467333674.jpg?v=2"
+            alt="Gemini娘音乐主题背景"
+            class="turntable-bg-img"
+            data-theme-only="gemini"
+            loading="eager"
+            decoding="async"
+          />
+
+          <!-- Liuli Theme Custom Background Artwork -->
+          <img
+            src="/images/themes/liuli/FbAOAnhakAA1vhz.jpg"
+            alt="琉璃音律主题背景"
+            class="turntable-bg-img"
+            data-theme-only="liuli"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="turntable-theme-badge" aria-hidden="true">
+          <span data-theme-only="gemini">✦ GEMINI AUDIO</span>
+          <span data-theme-only="liuli">◈ 琉璃音律</span>
+        </div>
+
+        <div class="vinyl-stage">
+          <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-label">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="turntable-meta">
+          <div class="player-track-top">
+            <span class="badge badge-soft" id="player-playlist-tag">{firstTrack?.playlistTag}</span>
+            <span class="equalizer" id="player-equalizer" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+          <div class="player-track-title" id="player-track-title">{firstTrack?.title}</div>
+          <div class="player-track-artist" id="player-track-artist">{firstTrack?.artist}</div>
+        </div>
+
+        <div class="turntable-controls-wrap">
+          <div class="player-progress-row">
+            <span class="player-time" id="player-current-time">00:00</span>
+            <input type="range" class="player-seek" id="player-seek" min="0" max="100" value="0" aria-label="播放进度" />
+            <span class="player-time" id="player-duration">{firstTrack?.duration || '01:36'}</span>
+          </div>
+
+          <div class="player-controls">
+            <!-- Unified Play Mode Button: Order -> Loop -> Shuffle -->
+            <button type="button" class="player-icon-btn" id="player-mode-btn" aria-label="播放模式：顺序播放" title="当前：顺序播放（点击切换）">
+              <span id="icon-mode-order" style="display:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </span>
+              <span id="icon-mode-loop" style="display:inline-flex" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                  <path d="M11 10h1v4" />
+                </svg>
+              </span>
+              <span id="icon-mode-shuffle" style="display:inline-flex" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8" />
+                  <line x1="4" y1="20" x2="21" y2="3" />
+                  <polyline points="21 16 21 21 16 21" />
+                  <line x1="15" y1="15" x2="21" y2="21" />
+                  <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="player-icon-btn" id="player-prev-btn" aria-label="上一首" title="上一首">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg>
+            </button>
+            <button type="button" class="player-play-btn" id="player-play-btn" aria-label="播放或暂停" title="播放 / 暂停">
+              <span id="icon-play" style="display:inline-flex">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span id="icon-pause" style="display:inline-flex" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="player-icon-btn" id="player-next-btn" aria-label="下一首" title="下一首">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+              </svg>
+            </button>
+
+            <!-- Volume Button + Hover/Focus Popover Slider -->
+            <div class="volume-control">
+              <div class="volume-popover" role="group" aria-label="音量调节">
+                <input
+                  type="range"
+                  class="volume-slider"
+                  id="player-volume"
+                  min="0"
+                  max="100"
+                  value="70"
+                  aria-label="音量"
+                />
+                <span class="volume-pct" id="player-volume-pct">70%</span>
+              </div>
+              <button type="button" class="player-icon-btn" id="player-mute-btn" aria-label="静音切换" title="点击静音 / 悬停调节音量">
+                <span id="icon-vol-on" style="display:inline-flex">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </span>
+                <span id="icon-vol-off" style="display:inline-flex" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tabbed Playlist Deck -->
+      <div class="card playlist-deck">
+        <div class="playlist-tabs" role="tablist" aria-label="歌单分类">
+          {music.collections.map((col, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`playlist-tab ${idx === 0 ? 'is-active' : ''}`}
+              data-playlist-tab={col.id}
+            >
+              {col.tag}
+            </button>
+          ))}
+        </div>
+
+        {music.collections.map((col, idx) => {
+          const firstIdx = allTracks.findIndex((x) => x.collectionId === col.id);
+          return (
+            <div class="playlist-pane" data-playlist-pane={col.id} hidden={idx !== 0}>
+              <div class="playlist-pane-head">
+                <div>
+                  <h3 class="playlist-pane-title">{col.title}</h3>
+                  <p class="playlist-pane-desc">{col.description}</p>
+                </div>
+                <button
+                  type="button"
+                  class="pill-action"
+                  data-play-index={String(firstIdx)}
+                >
+                  ▶ 播放全部
+                </button>
+              </div>
+
+              <ul class="track-list">
+                {col.tracks.map((t, i) => {
+                  const globalIdx = allTracks.findIndex((x) => x.id === t.id);
+                  return (
+                    <li class="track-item" data-track-id={t.id}>
+                      <button type="button" class="track-play-trigger" data-play-index={String(globalIdx)}>
+                        <span class="track-num">{String(i + 1).padStart(2, '0')}</span>
+                        <span class="track-info">
+                          <span class="track-name">{t.title}</span>
+                          <span class="track-artist">{t.artist}</span>
+                        </span>
+                      </button>
+                      <span class="track-dur">{t.duration}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div class="playlist-pane-foot">
+                <span style="font-size:0.8rem;color:var(--muted)">点击曲目即刻试听氛围旋律</span>
+                <a href={col.platformUrl} target="_blank" rel="noopener noreferrer" class="music-ext-link">
+                  {col.platformLabel}
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <script type="application/json" id="music-tracks-data" set:html={JSON.stringify(allTracks)} />
+  </div>
+</section>

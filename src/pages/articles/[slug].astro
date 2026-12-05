@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+import { site } from '../../lib/site';
+import { getAllArticles, formatZhDate } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getAllArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, allArticles: articles }
+  }));
+}
+
+const { article, allArticles } = Astro.props;
+const { Content, headings } = await render(article);
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={`${article.data.title} · ${site.name}`} description={article.data.description}>
+  <div class="wrap-wide article-layout-container">
+    <aside class="article-sidebar">
+      <a href="/articles" class="pill-action" style="margin-bottom:0.9rem;width:100%;justify-content:center;">
+        全部文章 ({allArticles.length}) →
+      </a>
+      <h2 class="sidebar-heading">切换文章</h2>
+      <ul class="sidebar-list">
+        {allArticles.map((item) => (
+          <li>
+            <a href={`/articles/${item.id}`} class={item.id === article.id ? 'is-active' : ''}>
+              {item.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <article class="article-main">
+      <a href="/" class="pill-action">← 返回首页</a>
+
+      <div class="article-header-meta">
+        <span class="badge badge-soft">{article.data.category}</span>
+        <span>{formatZhDate(article.data.date)}</span>
+        <span>·</span>
+        <span>{article.data.readTime}</span>
+        <span>·</span>
+        <span>👁 {article.data.views}</span>
+      </div>
+
+      <h1 class="article-page-title">{article.data.title}</h1>
+
+      <div class="article-prose">
+        <Content />
+      </div>
+
+      <Comments slug={article.id} />
+    </article>
+
+    <aside class="article-toc-panel">
+      <h2 class="sidebar-heading">本文目录</h2>
+      <ul class="toc-list">
+        {tocItems.map((h, i) => (
+          <li>
+            <a href={`#${h.slug}`} class={i === 0 ? 'is-active' : ''}>
+              {i === 0 ? `● ${h.text}` : h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+:root,
+[data-theme="gemini"] {
+  --bg: #f0f4f9;
+  --bg-soft: #e4eaf7;
+  --surface: #ffffff;
+  --ink: #1b1f2a;
+  --muted: #5b6478;
+  --line: #d8dff0;
+  --accent: #635bff;
+  --accent-deep: #4938d6;
+  --accent-soft: #ebe6ff;
+  --accent-2: #a855f7;
+  --accent-2-soft: #f3e8ff;
+  --shadow-tint: #2b2466;
+  --progress-mid: #b366f5;
+  --btn-grad: linear-gradient(135deg, #4285f4 0%, #7c5dfa 65%, #a855f7 100%);
+  --btn-grad-hover: linear-gradient(135deg, #2b6ee6 0%, #6343ec 65%, #9333ea 100%);
+  --btn-shadow: 0 8px 20px rgba(108, 82, 245, 0.34);
+  --control-bg: #f3f1ff;
+  --control-border: #d9d2fc;
+  --glow-1: rgba(66, 133, 244, 0.14);
+  --glow-2: rgba(155, 114, 203, 0.14);
+  --glow-3: rgba(168, 85, 247, 0.1);
+  --pattern-url: url("/images/themes/gemini/pattern.svg");
+  --pattern-size: 280px;
+  --shadow: 0 10px 30px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  --shadow-hover: 0 16px 36px color-mix(in srgb, var(--shadow-tint) 14%, transparent);
+}

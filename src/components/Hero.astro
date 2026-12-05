@@ -1,0 +1,174 @@
+---
+import { site, social } from '../lib/site';
+import { getAllArticles, formatZhDate } from '../lib/articles';
+import { getAllTracks } from '../lib/music';
+import { getTimelineYears } from '../lib/timeline';
+import ThemeImage from './ThemeImage.astro';
+import Icon from './Icon.astro';
+
+const articles = await getAllArticles();
+const tracks = getAllTracks();
+const firstTrack = tracks[0];
+const years = await getTimelineYears();
+const latest = articles[0];
+
+const allContacts = social.groups.flatMap((g) => g.items);
+const bilibili = allContacts.find((i) => i.id === 'bilibili');
+const github = allContacts.find((i) => i.id === 'github');
+---
+
+<section class="hero-bento-wrap" id="top">
+  <div class="wrap">
+    <div class="hero-bento">
+      <!-- Left Column (Aligned stack: Music Player -> Personal Studio -> Latest + Quick) -->
+      <div class="hero-left-col">
+        <!-- Top-Left: Start-Page Music Player aligned with Personal Studio -->
+        <div class="card bento-player" id="floating-player" aria-label="首页音乐播放器">
+          <div class="bento-player-left">
+            <span class="fp-vinyl" id="fp-vinyl" aria-hidden="true">
+              <span class="fp-vinyl-core"></span>
+            </span>
+            <div class="bento-player-meta">
+              <div class="bento-player-top">
+                <span class="badge badge-soft" id="fp-track-artist">{firstTrack?.playlistTag || '深夜写码'}</span>
+                <span class="equalizer" id="fp-equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+              </div>
+              <div class="bento-player-title" id="fp-track-title">{firstTrack?.title || 'Midnight Warm Paper'}</div>
+            </div>
+          </div>
+
+          <div class="bento-player-controls">
+            <button type="button" class="fp-btn" id="fp-prev-btn" aria-label="上一首" title="上一首">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg>
+            </button>
+            <button type="button" class="fp-btn fp-btn-play" id="fp-play-btn" aria-label="播放或暂停" title="播放 / 暂停">
+              <span id="fp-icon-play" style="display:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span id="fp-icon-pause" style="display:inline-flex" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="fp-btn" id="fp-next-btn" aria-label="下一首" title="下一首">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+              </svg>
+            </button>
+            <a href="#music" class="pill-action" style="margin-left:0.25rem">
+              <span>歌单</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Middle-Left: Main Identity Card (Personal Studio) -->
+        <div class="card bento-identity">
+          <div class="bento-status-row">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online · 写代码 &amp; 听歌中
+            </span>
+            <span class="badge badge-neutral">PERSONAL STUDIO</span>
+          </div>
+
+          <div class="bento-id-header">
+            <img src={site.avatar} alt={`${site.name} 头像`} class="hero-avatar" width="76" height="76" />
+            <div>
+              <p class="hero-eyebrow">{site.eyebrow}</p>
+              <h1 class="hero-title">{site.name}</h1>
+              <p class="hero-tagline">{site.tagline}</p>
+            </div>
+          </div>
+
+          <div class="bento-bottom-bar">
+            <div class="hero-actions">
+              <a href="#articles" class="btn btn-primary btn-sm">读文章</a>
+              <a href="#music" class="btn btn-ghost btn-sm">听歌单</a>
+              <a href="#connect" class="btn btn-ghost btn-sm">找到我</a>
+            </div>
+            <div class="bento-stats" aria-label="站点数据">
+              <div class="bento-stat">
+                <span class="bento-stat-num">{articles.length}</span>
+                <span class="bento-stat-label">篇文章</span>
+              </div>
+              <div class="bento-stat">
+                <span class="bento-stat-num">{tracks.length}</span>
+                <span class="bento-stat-label">首曲目</span>
+              </div>
+              <div class="bento-stat">
+                <span class="bento-stat-num">{years.filter((y) => !y.isFuture).length}</span>
+                <span class="bento-stat-label">段历程</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Row: Latest Post + Quick Access -->
+        <div class="hero-sub-row">
+          {latest && (
+            <a href={`/articles/${latest.id}`} class="card card-interactive bento-latest">
+              <div class="bento-tile-kicker">
+                <span>LATEST POST</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+              <h2 class="bento-latest-title">{latest.data.title}</h2>
+              <div class="bento-latest-meta">
+                <span class="badge badge-soft">{latest.data.category}</span>
+                <span style="margin-left:0.45rem">{formatZhDate(latest.data.date)}</span>
+              </div>
+            </a>
+          )}
+
+          <div class="card bento-quick">
+            <div class="bento-tile-kicker">
+              <span>QUICK ACCESS</span>
+              <span>✦</span>
+            </div>
+            <div class="bento-quick-links">
+              {bilibili && (
+                <a href={bilibili.href} target="_blank" rel="noopener noreferrer" class="quick-chip">
+                  <span class="quick-chip-left" style="color:#fb7299">
+                    <Icon name="bilibili" />
+                    <span style="color:var(--ink)">B站</span>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {github && (
+                <a href={github.href} target="_blank" rel="noopener noreferrer" class="quick-chip">
+                  <span class="quick-chip-left">
+                    <Icon name="github" />
+                    <span>GitHub</span>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              <a href="#connect" class="quick-chip">
+                <span class="quick-chip-left">
+                  <span>✉</span>
+                  <span>更多联系</span>
+                </span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Tall Visual Showcase -->
+      <div class="card bento-visual">
+        <figure class="bento-visual-frame">
+          <ThemeImage slotName="hero" alt="首页主题插画" loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

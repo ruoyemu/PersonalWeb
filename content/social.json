@@ -1,0 +1,68 @@
+{
+  "groups": [
+    {
+      "id": "social",
+      "title": "社交账号",
+      "items": [
+        {
+          "id": "qq",
+          "label": "QQ",
+          "value": "2651024571",
+          "action": "copy",
+          "actionLabel": "点击复制"
+        },
+        {
+          "id": "bilibili",
+          "label": "B站",
+          "value": "@Imai_Midori",
+          "href": "https://search.bilibili.com/upuser?keyword=Imai_Midori",
+          "action": "link",
+          "actionLabel": "打开主页"
+        }
+      ]
+    },
+    {
+      "id": "overseas",
+      "title": "海外账号",
+      "items": [
+        {
+          "id": "x",
+          "label": "X",
+          "value": "@Mortisruoyemu",
+          "href": "https://x.com/Mortisruoyemu",
+          "action": "link",
+          "actionLabel": "打开主页"
+        },
+        {
+          "id": "telegram",
+          "label": "Telegram",
+          "value": "@Iroha Sakayori",
+          "href": "https://t.me/IrohaSakayori",
+          "action": "link",
+          "actionLabel": "打开主页"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "其他方式",
+      "items": [
+        {
+          "id": "gmail",
+          "label": "Gmail",
+          "value": "Mortisruoyemu@gmail.com",
+          "action": "copy",
+          "actionLabel": "点击复制"
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "value": "ruoyemu",
+          "href": "https://github.com/ruoyemu",
+          "action": "link",
+          "actionLabel": "打开主页"
+        }
+      ]
+    }
+  ]
+}

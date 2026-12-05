@@ -1,0 +1,12 @@
+{
+  "name": "Iroha",
+  "eyebrow": "Hello，我是",
+  "tagline": "HaiHai~ 这里是代码与旋律交织的个人小屋",
+  "title": "Iroha的小屋 · 个人博客",
+  "description": "这里是 Iroha，欢迎来到我的个人博客小屋，记录技术笔记、成长历程与喜欢的音乐。",
+  "avatar": "/images/avatar.png",
+  "defaultTheme": "gemini",
+  "updatedAt": "2026年12月5日",
+  "footerNote": "以好奇写代码，用心聆听旋律 · Code with curiosity, listen with heart.",
+  "credit": "Gemini 星辉 & 琉璃色双主题 · 基于 Astro 静态构建"
+}

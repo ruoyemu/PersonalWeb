@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import ThemeImage from './ThemeImage.astro';
+
+const aboutEntries = await getCollection('about');
+const aboutEntry = aboutEntries[0];
+const rendered = aboutEntry ? await render(aboutEntry) : null;
+const Content = rendered?.Content;
+
+const interests = ['#前端设计', '#Astro静态站', '#B站常客', '#Lo-Fi歌单', '#ACG原声', '#AI折腾'];
+---
+
+<section class="section" id="about">
+  <div class="wrap reveal">
+    <div class="editorial-head">
+      <div>
+        <span class="editorial-eyebrow">PROFILE · 关于博主</span>
+        <h2 class="section-title">关于我</h2>
+      </div>
+      <p class="section-subtitle">代码、旋律与日常灵感碎片</p>
+    </div>
+
+    <div class="about-spread">
+      <div class="card about-visual-card">
+        <figure class="about-art">
+          <ThemeImage slotName="about" alt="关于我插画" loading="lazy" />
+        </figure>
+        <div class="about-caption">
+          <span>PORTRAIT</span>
+          <span>IROHA · 2026</span>
+        </div>
+      </div>
+
+      <div class="card about-content-card">
+        <div class="prose">
+          {Content && <Content />}
+        </div>
+        <div class="interest-tags" aria-label="兴趣标签">
+          {interests.map((tag) => (
+            <span class="interest-tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

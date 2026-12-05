@@ -1,0 +1,139 @@
+.connect-banner {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.connect-visual {
+  width: 100%;
+  background: var(--bg-soft);
+}
+
+.side-art {
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.side-art img {
+  width: 100%;
+  height: auto;
+}
+
+/* Preserve original Liuli theme banner height & framing */
+[data-theme="liuli"] .connect-visual {
+  height: 320px;
+}
+
+[data-theme="liuli"] .side-art {
+  height: 100%;
+}
+
+[data-theme="liuli"] .side-art img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.connect-bento-grid {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.contact-tile {
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.contact-tile:hover {
+  transform: translateY(-3px);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.contact-tile[data-platform="bilibili"] {
+  border-color: color-mix(in srgb, #fb7299 35%, var(--line));
+  background: color-mix(in srgb, #fb7299 8%, var(--surface));
+}
+
+.contact-tile[data-platform="bilibili"]:hover {
+  border-color: #fb7299;
+}
+
+.contact-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.contact-card-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.contact-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.contact-tile[data-platform="bilibili"] .contact-icon {
+  color: #fb7299;
+}
+
+.contact-group-pill {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.contact-handle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.contact-action {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+@media (max-width: 900px) {
+  .connect-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .connect-bento-grid {
+    grid-template-columns: 1fr;
+    padding: 1.15rem;
+  }
+}

@@ -1,0 +1,20 @@
+---
+import { themes } from '../lib/themes';
+
+interface Props {
+  slotName: 'hero' | 'about' | 'connect';
+  alt: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { slotName, alt, loading = 'lazy' } = Astro.props;
+---
+
+{themes.map((theme) => (
+  <img
+    src={theme.images[slotName]}
+    alt={`${theme.name} · ${alt}`}
+    loading={loading}
+    data-theme-only={theme.id}
+  />
+))}

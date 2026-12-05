@@ -1,0 +1,19 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<section class="article-comments">
+  <h3 style="margin:0 0 0.85rem;font-size:1.05rem;">留言交流</h3>
+  <form class="comment-form" id="comment-form" data-article-slug={slug}>
+    <textarea id="comment-input" rows="3" placeholder="写下你的想法吧（本地保存演示）..." required></textarea>
+    <div class="comment-form-footer">
+      <span class="comment-user-hint" id="comment-user-hint">以访客身份留言</span>
+      <button type="submit" class="btn btn-primary btn-sm">发表留言</button>
+    </div>
+  </form>
+  <ul class="comment-list" id="comment-list"></ul>
+</section>

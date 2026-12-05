@@ -1,0 +1,140 @@
+.timeline-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.timeline-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.timeline-tab .tab-count {
+  font-size: 0.74rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.timeline-tab.is-active {
+  background: var(--btn-grad);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.timeline-tab.is-active .tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--surface);
+}
+
+/* Vertical Editorial Milestone Rail */
+.timeline-rail-wrap {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline-rail-wrap::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+  opacity: 0.5;
+}
+
+.timeline-stream {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.milestone-card {
+  position: relative;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.milestone-card.is-highlight {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  background:
+    radial-gradient(240px circle at 96% 8%, var(--glow-1), transparent 70%),
+    var(--surface);
+}
+
+.milestone-node {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  transform: translateX(-50%);
+  margin-left: 8px;
+  display: none;
+}
+
+.milestone-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.milestone-date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.milestone-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.milestone-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.milestone-foot {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 820px) {
+  .timeline-stream {
+    grid-template-columns: 1fr;
+  }
+
+  .milestone-node {
+    display: block;
+  }
+}
