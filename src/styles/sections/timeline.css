@@ -26,10 +26,11 @@
 
 .timeline-tab .tab-count {
   font-size: 0.74rem;
-  padding: 0.05rem 0.4rem;
+  font-weight: 700;
+  padding: 0.06rem 0.44rem;
   border-radius: 999px;
-  background: var(--bg-soft);
-  color: var(--muted);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-deep);
 }
 
 .timeline-tab.is-active {
