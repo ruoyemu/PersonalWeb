@@ -6,17 +6,17 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow);
+  border: none;
+  background: var(--btn-grad);
+  color: #ffffff;
+  box-shadow: var(--btn-shadow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
 }
 
 .back-to-top.is-visible {
@@ -26,8 +26,9 @@
 }
 
 .back-to-top:hover {
-  border-color: var(--accent);
-  color: var(--accent-deep);
+  background: var(--btn-grad-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .toast-host {

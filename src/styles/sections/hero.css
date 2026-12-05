@@ -290,11 +290,12 @@
   justify-content: space-between;
   padding: 0.48rem 0.82rem;
   border-radius: 12px;
-  background: var(--control-bg);
+  background: var(--accent-soft);
   border: 1px solid var(--control-border);
+  color: var(--accent-deep);
   font-size: 0.84rem;
   font-weight: 600;
-  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .quick-chip:hover {

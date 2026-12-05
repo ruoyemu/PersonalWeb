@@ -10,18 +10,18 @@
   gap: 0.42rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid var(--control-border);
+  background: var(--accent-soft);
   font-size: 0.86rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  color: var(--accent-deep);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .timeline-tab:hover {
   border-color: var(--accent);
-  color: var(--ink);
+  color: var(--accent-deep);
 }
 
 .timeline-tab .tab-count {
