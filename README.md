@@ -1,8 +1,8 @@
 # Iroha 的个人博客
 
-参考 [TianlinglingOvO/PersonalWeb](https://github.com/TianlinglingOvO/PersonalWeb) 的 Astro 模块化内容集合架构改造而成，保留纯静态部署的轻量化体验：
+参考 [TianlinglingOvO/PersonalWeb](https://github.com/TianlinglingOvO/PersonalWeb) 的 Astro 模块化内容集合架构改造而成：
 
-- 原「服务 / Services」改造为 **「音乐 / Music」**（内置黑胶播放器 + 可展开歌单卡片）
+- 原「服务 / Services」改造为 **「音乐 / Music」**（内置播放器 + 可展开歌单卡片）
 - 社交账号中的「抖音」替换为 **「B站」**（`@Imai_Midori`）
 
 ## 目录结构
