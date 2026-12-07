@@ -7,11 +7,21 @@ const { slug } = Astro.props;
 ---
 
 <section class="article-comments">
-  <h3 style="margin:0 0 0.85rem;font-size:1.05rem;">留言交流</h3>
+  <div class="comments-head">
+    <h3 class="comments-title">留言交流</h3>
+    <span class="comments-count" id="comment-count">0 条</span>
+  </div>
   <form class="comment-form" id="comment-form" data-article-slug={slug}>
-    <textarea id="comment-input" rows="3" placeholder="写下你的想法吧（本地保存演示）..." required></textarea>
+    <textarea id="comment-input" rows="3" placeholder="写下你的想法或补充..." required></textarea>
     <div class="comment-form-footer">
-      <span class="comment-user-hint" id="comment-user-hint">以访客身份留言</span>
+      <input
+        type="text"
+        id="comment-author"
+        class="comment-author-input"
+        maxlength="24"
+        placeholder="你的昵称（选填，默认匿名）"
+        aria-label="你的昵称"
+      />
       <button type="submit" class="btn btn-primary btn-sm">发表留言</button>
     </div>
   </form>

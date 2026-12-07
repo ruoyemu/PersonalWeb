@@ -51,8 +51,8 @@
 .empty-state-box {
   padding: 2rem 1.5rem;
   border-radius: 18px;
-  border: 1px dashed var(--control-border);
-  background: color-mix(in srgb, var(--accent-soft) 35%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--control-border));
+  background: color-mix(in srgb, var(--accent-soft) 62%, var(--surface));
   text-align: center;
   font-size: 0.92rem;
 }
@@ -80,25 +80,32 @@
 }
 
 .about-art {
+  position: relative;
   margin: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: visible;
 }
 
 .about-art img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-}
-
-/* Sakayori Iroha portrait framing */
-[data-theme="iroha"] .about-art {
-  aspect-ratio: 4 / 5;
-}
-
-[data-theme="iroha"] .about-art img {
   height: 100%;
+}
+
+/* Each theme image keeps its own permanent fit/framing so crossfade never zooms or jumps */
+.about-art img[data-theme-only="anime"] {
   object-fit: cover;
+  object-position: center 15%;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.about-art img[data-theme-only="gemini"] {
+  object-fit: contain;
+  object-position: center center;
+  filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--shadow-tint) 15%, transparent));
 }
 
 .about-content-card {
@@ -141,5 +148,15 @@
   .about-spread {
     grid-template-columns: 1fr;
     gap: 1.6rem;
+  }
+
+  .about-visual-card {
+    width: 100%;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+  .about-art img[data-theme-only="anime"] {
+    object-position: center 18%;
   }
 }

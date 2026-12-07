@@ -7,7 +7,7 @@ const articles = await getAllArticles();
 const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
 ---
 
-<BaseLayout title={`全部文章 · ${site.name}`}>
+<BaseLayout title={`全部文章 · ${site.title}`}>
   <section class="archive-page">
     <div class="wrap">
       <div class="archive-topbar">

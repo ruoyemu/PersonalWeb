@@ -2,10 +2,6 @@
 import { social } from '../lib/site';
 import Icon from './Icon.astro';
 import ThemeImage from './ThemeImage.astro';
-
-const flatContacts = social.groups.flatMap((group) =>
-  group.items.map((item) => ({ ...item, groupTitle: group.title }))
-);
 ---
 
 <section class="section" id="connect">
@@ -18,46 +14,51 @@ const flatContacts = social.groups.flatMap((group) =>
     </div>
 
     <div class="connect-banner">
-      <div class="connect-bento-grid">
-        {flatContacts.map((item) =>
-          item.action === 'copy' ? (
-            <button
-              type="button"
-              class="contact-tile"
-              data-platform={item.id}
-              data-copy-value={item.value}
-              data-copy-label={item.label}
-            >
-              <div class="contact-tile-top">
-                <span class="contact-card-head">
-                  <span class="contact-icon"><Icon name={item.id} /></span>
-                  <span>{item.label}</span>
-                </span>
-                <span class="contact-group-pill">{item.groupTitle}</span>
-              </div>
-              <div class="contact-handle">{item.value}</div>
-              <div class="contact-action">{item.actionLabel} ⧉</div>
-            </button>
-          ) : (
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-tile"
-              data-platform={item.id}
-            >
-              <div class="contact-tile-top">
-                <span class="contact-card-head">
-                  <span class="contact-icon"><Icon name={item.id} /></span>
-                  <span>{item.label}</span>
-                </span>
-                <span class="contact-group-pill">{item.groupTitle}</span>
-              </div>
-              <div class="contact-handle">{item.value}</div>
-              <div class="contact-action">{item.actionLabel} ↗</div>
-            </a>
-          )
-        )}
+      <div class="connect-groups">
+        {social.groups.map((group) => (
+          <div class="connect-group">
+            <h3 class="connect-group-title">{group.title}</h3>
+            <div class="connect-bento-grid">
+              {group.items.map((item) =>
+                item.action === 'copy' ? (
+                  <button
+                    type="button"
+                    class="contact-tile"
+                    data-platform={item.id}
+                    data-copy-value={item.value}
+                    data-copy-label={item.label}
+                  >
+                    <div class="contact-tile-top">
+                      <span class="contact-card-head">
+                        <span class="contact-icon"><Icon name={item.id} /></span>
+                        <span>{item.label}</span>
+                      </span>
+                    </div>
+                    <div class="contact-handle">{item.value}</div>
+                    <div class="contact-action">{item.actionLabel} ⧉</div>
+                  </button>
+                ) : (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-tile"
+                    data-platform={item.id}
+                  >
+                    <div class="contact-tile-top">
+                      <span class="contact-card-head">
+                        <span class="contact-icon"><Icon name={item.id} /></span>
+                        <span>{item.label}</span>
+                      </span>
+                    </div>
+                    <div class="contact-handle">{item.value}</div>
+                    <div class="contact-action">{item.actionLabel} ↗</div>
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+        ))}
       </div>
 
       <div class="connect-visual">

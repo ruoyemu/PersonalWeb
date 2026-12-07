@@ -16,3 +16,65 @@ export function initArticleFilters(): void {
     });
   });
 }
+
+let tocObserver: IntersectionObserver | null = null;
+
+export function initArticleToc(): void {
+  if (tocObserver) {
+    tocObserver.disconnect();
+    tocObserver = null;
+  }
+
+  const inlineToc = document.querySelector<HTMLElement>('[data-toc-inline]');
+  const toggleBtn = inlineToc?.querySelector<HTMLButtonElement>('[data-toc-toggle]');
+
+  if (inlineToc && toggleBtn && toggleBtn.dataset.bound !== '1') {
+    toggleBtn.dataset.bound = '1';
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = inlineToc.classList.toggle('is-open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-slug]'));
+  if (tocLinks.length === 0) return;
+
+  const setActive = (slug: string): void => {
+    tocLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.tocSlug === slug);
+    });
+  };
+
+  let lockUntil = 0;
+
+  tocLinks.forEach((link) => {
+    if (link.dataset.bound === '1') return;
+    link.dataset.bound = '1';
+    link.addEventListener('click', () => {
+      const slug = link.dataset.tocSlug;
+      if (!slug) return;
+      setActive(slug);
+      lockUntil = Date.now() + 700;
+    });
+  });
+
+  const headings = Array.from(
+    document.querySelectorAll<HTMLElement>('.article-prose h2[id], .article-prose h3[id]')
+  );
+  if (headings.length === 0) return;
+
+  tocObserver = new IntersectionObserver(
+    (entries) => {
+      if (Date.now() < lockUntil) return;
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0 && visible[0].target.id) {
+        setActive(visible[0].target.id);
+      }
+    },
+    { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+  );
+
+  headings.forEach((h) => tocObserver?.observe(h));
+}

@@ -2,18 +2,39 @@
 import { music } from '../lib/site';
 import { getAllTracks } from '../lib/music';
 
+interface Props {
+  mode?: 'preview' | 'full';
+}
+
+const { mode = 'preview' } = Astro.props;
+const isFull = mode === 'full';
 const allTracks = getAllTracks();
 const firstTrack = allTracks[0];
+const MAX_PREVIEW_TRACKS = 3;
 ---
 
-<section class="section" id="music">
-  <div class="wrap reveal">
+<section class={isFull ? 'archive-page' : 'section'} id="music">
+  <div class={isFull ? 'wrap' : 'wrap reveal'}>
+    {isFull && (
+      <div class="archive-topbar">
+        <a href="/#music" class="pill-action">← 返回首页</a>
+      </div>
+    )}
+
     <div class="editorial-head">
       <div>
         <span class="editorial-eyebrow">SOUNDTRACK · 音乐自习室</span>
-        <h2 class="section-title">精选歌单与氛围旋律</h2>
+        {isFull ? (
+          <h1 class="section-title">全部歌单 ({allTracks.length})</h1>
+        ) : (
+          <h2 class="section-title">精选歌单与氛围旋律</h2>
+        )}
       </div>
-      <p class="section-subtitle">{music.subtitle}</p>
+      {isFull ? (
+        <p class="section-subtitle">{music.subtitle}</p>
+      ) : (
+        <a href="/music" class="pill-action">查看全部歌单 ({allTracks.length}) →</a>
+      )}
     </div>
 
     <div class="music-studio">
@@ -23,7 +44,7 @@ const firstTrack = allTracks[0];
         <div class="turntable-decor" aria-hidden="true">
           <!-- Gemini Theme Background Artwork -->
           <img
-            src="/images/themes/gemini/bili_poster-1796467333674.jpg?v=2"
+            src="/images/themes/gemini/music.webp"
             alt="Gemini娘音乐主题背景"
             class="turntable-bg-img"
             data-theme-only="gemini"
@@ -31,12 +52,12 @@ const firstTrack = allTracks[0];
             decoding="async"
           />
 
-          <!-- Sakayori Iroha Theme Background Artwork -->
+          <!-- Anime Theme Background Artwork -->
           <img
-            src="/images/themes/iroha/music.svg"
-            alt="酒寄彩葉音乐主题背景"
+            src="/images/themes/anime/music.webp"
+            alt="二次元音乐主题背景"
             class="turntable-bg-img"
-            data-theme-only="iroha"
+            data-theme-only="anime"
             loading="eager"
             decoding="async"
           />
@@ -44,7 +65,7 @@ const firstTrack = allTracks[0];
 
         <div class="turntable-theme-badge" aria-hidden="true">
           <span data-theme-only="gemini">✦ GEMINI AUDIO</span>
-          <span data-theme-only="iroha">☾ 彩葉音律</span>
+          <span data-theme-only="anime">♪ ACG 音律</span>
         </div>
 
         <div class="vinyl-stage">
@@ -162,21 +183,25 @@ const firstTrack = allTracks[0];
 
       <!-- Right: Tabbed Playlist Deck -->
       <div class="playlist-deck">
-        <div class="playlist-tabs" role="tablist" aria-label="歌单分类">
-          {music.collections.map((col, idx) => (
-            <button
-              type="button"
-              role="tab"
-              class={`playlist-tab ${idx === 0 ? 'is-active' : ''}`}
-              data-playlist-tab={col.id}
-            >
-              {col.tag}
-            </button>
-          ))}
-        </div>
+        {music.collections.length > 1 && (
+          <div class="playlist-tabs" role="tablist" aria-label="歌单分类">
+            {music.collections.map((col, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`playlist-tab ${idx === 0 ? 'is-active' : ''}`}
+                data-playlist-tab={col.id}
+              >
+                {col.tag}
+              </button>
+            ))}
+          </div>
+        )}
 
         {music.collections.map((col, idx) => {
           const firstIdx = allTracks.findIndex((x) => x.collectionId === col.id);
+          const visibleTracks = isFull ? col.tracks : col.tracks.slice(0, MAX_PREVIEW_TRACKS);
+          const remainingCount = col.tracks.length - visibleTracks.length;
           return (
             <div class="playlist-pane" data-playlist-pane={col.id} hidden={idx !== 0}>
               <div class="playlist-pane-head">
@@ -194,7 +219,7 @@ const firstTrack = allTracks[0];
               </div>
 
               <ul class="track-list">
-                {col.tracks.map((t, i) => {
+                {visibleTracks.map((t, i) => {
                   const globalIdx = allTracks.findIndex((x) => x.id === t.id);
                   return (
                     <li class="track-item" data-track-id={t.id}>
@@ -212,7 +237,13 @@ const firstTrack = allTracks[0];
               </ul>
 
               <div class="playlist-pane-foot">
-                <span style="font-size:0.8rem;color:var(--muted)">点击曲目即刻试听氛围旋律</span>
+                {remainingCount > 0 ? (
+                  <a href={`/music?tab=${col.id}`} class="pill-action">
+                    还有 {remainingCount} 首 · 查看完整歌单 →
+                  </a>
+                ) : (
+                  <span style="font-size:0.8rem;color:var(--muted)">点击曲目即刻试听氛围旋律</span>
+                )}
                 <a href={col.platformUrl} target="_blank" rel="noopener noreferrer" class="music-ext-link">
                   {col.platformLabel}
                 </a>

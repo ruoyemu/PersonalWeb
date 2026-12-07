@@ -12,39 +12,48 @@ export function initComments(): void {
   const form = document.getElementById('comment-form') as HTMLFormElement | null;
   const listEl = document.getElementById('comment-list');
   const input = document.getElementById('comment-input') as HTMLTextAreaElement | null;
-  const hint = document.getElementById('comment-user-hint');
+  const authorInput = document.getElementById('comment-author') as HTMLInputElement | null;
+  const countEl = document.getElementById('comment-count');
   if (!form || !listEl || !input || form.dataset.bound === '1') return;
   const listContainer = listEl;
   form.dataset.bound = '1';
 
   const slug = form.dataset.articleSlug || 'default';
   const key = `blog-comments-${slug}`;
+  const nickKey = 'blog-comment-nickname';
 
-  function getUser(): string {
-    try { return localStorage.getItem('blog-user') || ''; } catch (_) { return ''; }
+  if (authorInput) {
+    try {
+      const saved = localStorage.getItem(nickKey);
+      if (saved) authorInput.value = saved;
+    } catch (_) {}
   }
 
   function render() {
-    const user = getUser();
-    if (hint) hint.textContent = user ? `当前已登录：${user}` : '以访客身份留言（可在登录页设置昵称）';
     let items: Array<{ author: string; body: string; time: string }> = [];
     try { items = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) {}
 
+    if (countEl) countEl.textContent = `${items.length} 条`;
+
     if (!items.length) {
-      listContainer.innerHTML = `<li class="comment-item"><p class="comment-item-body" style="color:var(--muted)">还没有留言，来抢第一个沙发吧 ~</p></li>`;
+      listContainer.innerHTML = `<li class="comment-item comment-item-empty"><p class="comment-item-body">还没有留言，来抢第一个沙发吧 ~</p></li>`;
       return;
     }
 
     listContainer.innerHTML = items
-      .map(
-        (c) => `<li class="comment-item">
+      .map((c) => {
+        const initial = escapeHtml((c.author || '匿').trim().charAt(0).toUpperCase());
+        return `<li class="comment-item">
           <div class="comment-item-head">
-            <span class="comment-item-author">${escapeHtml(c.author)}</span>
+            <span class="comment-item-author-wrap">
+              <span class="comment-item-avatar" aria-hidden="true">${initial}</span>
+              <span class="comment-item-author">${escapeHtml(c.author)}</span>
+            </span>
             <span class="comment-item-time">${escapeHtml(c.time)}</span>
           </div>
           <p class="comment-item-body">${escapeHtml(c.body)}</p>
-        </li>`
-      )
+        </li>`;
+      })
       .join('');
   }
 
@@ -52,11 +61,15 @@ export function initComments(): void {
     e.preventDefault();
     const body = input.value.trim();
     if (!body) return;
+    const nickname = authorInput?.value.trim() || '';
+    if (nickname) {
+      try { localStorage.setItem(nickKey, nickname); } catch (_) {}
+    }
     const now = new Date();
     const time = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     let items: Array<{ author: string; body: string; time: string }> = [];
     try { items = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) {}
-    items.unshift({ author: getUser() || '路过的访客', body, time });
+    items.unshift({ author: nickname || '匿名小伙伴', body, time });
     try { localStorage.setItem(key, JSON.stringify(items)); } catch (_) {}
     input.value = '';
     render();

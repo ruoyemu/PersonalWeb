@@ -22,31 +22,42 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="theme-color" content="#f0f4f9" id="meta-theme-color" />
     <title>{title}</title>
     <link rel="icon" type="image/png" href={site.avatar} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href="/rss.xml" />
     <ClientRouter />
     <script is:inline>
       document.documentElement.classList.add('js');
       function applySavedTheme() {
         try {
           const saved = localStorage.getItem('blog-theme');
-          if (saved === 'iroha' || saved === 'gemini') {
+          if (saved === 'anime' || saved === 'gemini') {
             document.documentElement.setAttribute('data-theme', saved);
-          } else if (saved === 'liuli' || saved === 'macaron') {
-            document.documentElement.setAttribute('data-theme', 'iroha');
+          } else if (saved === 'iroha' || saved === 'liuli' || saved === 'macaron') {
+            document.documentElement.setAttribute('data-theme', 'anime');
           } else if (saved === 'warm') {
             document.documentElement.setAttribute('data-theme', 'gemini');
           }
         } catch (_) {}
       }
       applySavedTheme();
+      document.addEventListener('astro:before-swap', () => {
+        document.documentElement.style.scrollBehavior = 'auto';
+      });
       document.addEventListener('astro:after-swap', () => {
         document.documentElement.classList.add('js');
+        document.documentElement.style.scrollBehavior = 'auto';
         applySavedTheme();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.documentElement.style.scrollBehavior = '';
+          });
+        });
       });
     </script>
   </head>
   <body>
     <div class="page-progress" id="page-progress" aria-hidden="true"></div>
     <div class="bg-glows" aria-hidden="true"></div>
+    <canvas class="sakura-canvas" id="sakura-canvas" aria-hidden="true"></canvas>
 
     <Header />
 

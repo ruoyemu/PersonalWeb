@@ -4,76 +4,56 @@
     {
       "id": "acg-ost",
       "tag": "ACG",
-      "title": "二次元 & 游戏原声精选",
-      "description": "明快灵动的旋律与合成器音色，画图或找灵感时的能量补给站！",
+      "title": "二次元 & 动画原声精选",
+      "description": "明快灵动又充满故事感的番剧主题曲与旋律，画图或写代码时的能量补给站！",
       "platformLabel": "去 B站音乐区逛逛 →",
       "platformUrl": "https://www.bilibili.com/v/music/",
       "defaultOpen": true,
       "tracks": [
         {
-          "id": "t4",
-          "title": "Starlight Notebook",
-          "artist": "ACG Chime · 星光手账",
-          "duration": "01:40",
-          "durationSec": 100,
+          "id": "acg-1",
+          "title": "Songbirds",
+          "artist": "Homecomings · 莉兹与青鸟",
+          "duration": "05:32",
+          "durationSec": 332,
           "mood": "acg",
-          "audioUrl": ""
+          "audioUrl": "/audio/Songbirds.mp3"
         },
         {
-          "id": "t5",
-          "title": "Pixel Horizon",
-          "artist": "Synth Pop · 像素地平线",
-          "duration": "01:32",
-          "durationSec": 92,
+          "id": "acg-2",
+          "title": "spiral",
+          "artist": "LONGMAN · 无职转生",
+          "duration": "03:52",
+          "durationSec": 232,
           "mood": "acg",
-          "audioUrl": ""
+          "audioUrl": "/audio/spiral.mp3"
         },
         {
-          "id": "t6",
-          "title": "After School Rooftop",
-          "artist": "Anime OST · 放学后的天台",
-          "duration": "01:44",
-          "durationSec": 104,
+          "id": "acg-3",
+          "title": "優しさの理由",
+          "artist": "ChouCho · 冰菓",
+          "duration": "04:13",
+          "durationSec": 253,
           "mood": "acg",
-          "audioUrl": ""
-        }
-      ]
-    },
-    {
-      "id": "indie-chill",
-      "tag": "纯音乐",
-      "title": "日落民谣 & 吉他指弹",
-      "description": "温柔治愈的拨弦与五声音阶，周末午后晒太阳时的单曲循环。",
-      "platformLabel": "去 B站音乐区逛逛 →",
-      "platformUrl": "https://www.bilibili.com/v/music/",
-      "defaultOpen": false,
-      "tracks": [
-        {
-          "id": "t7",
-          "title": "Terracotta Sunset",
-          "artist": "Acoustic Pluck · 陶红日落",
-          "duration": "01:42",
-          "durationSec": 102,
-          "mood": "chill",
-          "audioUrl": ""
+          "audioUrl": "/audio/優しさの理由.mp3"
         },
         {
-          "id": "t8",
-          "title": "Breeze Through Pages",
-          "artist": "Soft Guitar · 翻页微风",
-          "duration": "01:36",
-          "durationSec": 96,
-          "mood": "chill",
-          "audioUrl": ""
+          "id": "acg-4",
+          "title": "夏霞",
+          "artist": "あたらよ · Atarayo",
+          "duration": "03:49",
+          "durationSec": 229,
+          "mood": "acg",
+          "audioUrl": "/audio/夏霞.mp3"
         },
         {
-          "id": "t9",
-          "title": "Quiet Sunday Tea",
-          "artist": "Minimal Strings · 周日茶歇",
-          "duration": "01:50",
-          "durationSec": 110,
-          "mood": "chill",
-          "audioUrl": ""
+          "id": "acg-5",
+          "title": "打上花火",
+          "artist": "DAOKO × 米津玄师",
+          "duration": "04:47",
+          "durationSec": 287,
+          "mood": "acg",
+          "audioUrl": "/audio/打上花火.mp3"
         }
       ]
     }

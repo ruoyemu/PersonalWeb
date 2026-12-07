@@ -22,7 +22,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 img {
@@ -51,14 +51,36 @@ button {
   display: none !important;
 }
 
-/* Per-theme image visibility */
+/* Per-theme visibility */
 [data-theme-only] {
   display: none !important;
 }
 
 [data-theme="gemini"] [data-theme-only="gemini"],
-[data-theme="iroha"] [data-theme-only="iroha"] {
+[data-theme="anime"] [data-theme-only="anime"] {
   display: block !important;
+}
+
+/* Smooth GPU opacity crossfade for stacked full-frame theme illustrations */
+.bento-visual-frame img[data-theme-only],
+.about-art img[data-theme-only],
+.side-art img[data-theme-only],
+.turntable-decor img[data-theme-only] {
+  display: block !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="gemini"] .bento-visual-frame img[data-theme-only="gemini"],
+[data-theme="gemini"] .about-art img[data-theme-only="gemini"],
+[data-theme="gemini"] .side-art img[data-theme-only="gemini"],
+[data-theme="gemini"] .turntable-decor img[data-theme-only="gemini"],
+[data-theme="anime"] .bento-visual-frame img[data-theme-only="anime"],
+[data-theme="anime"] .about-art img[data-theme-only="anime"],
+[data-theme="anime"] .side-art img[data-theme-only="anime"],
+[data-theme="anime"] .turntable-decor img[data-theme-only="anime"] {
+  opacity: 1;
 }
 
 .wrap {

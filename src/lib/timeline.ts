@@ -20,20 +20,26 @@ export interface TimelineYearGroup {
   totalCount: number;
   highlightCount: number;
   busiestMonth: number | null;
+  busyText: string;
   summary: string;
   months: Record<number, TimelineItem[]>;
   futureItem?: TimelineItem;
 }
 
 export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
-  const raw = await getCollection('timeline');
+  const [raw, rawArticles] = await Promise.all([
+    getCollection('timeline'),
+    getCollection('articles')
+  ]);
   const sorted = [...raw].sort((a, b) => a.data.order - b.data.order);
 
   const yearMap = new Map<string, TimelineItem[]>();
+  const linkedArticles = new Set<string>();
   let futureItem: TimelineItem | undefined;
 
   for (const entry of sorted) {
     const desc = (entry.body || '').trim();
+    if (entry.data.article) linkedArticles.add(entry.data.article);
     if (entry.data.isFuture || entry.data.date === 'Future') {
       futureItem = {
         id: entry.id,
@@ -77,6 +83,37 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
     yearMap.set(year, list);
   }
 
+  // Auto-include published articles in the timeline by their publication date
+  const sortedArticles = [...rawArticles].sort(
+    (a, b) => a.data.date.getTime() - b.data.date.getTime()
+  );
+  for (const article of sortedArticles) {
+    if (linkedArticles.has(article.id)) continue;
+    const d = article.data.date;
+    const year = String(d.getFullYear());
+    const month = d.getMonth() + 1;
+    const day = d.getDate();
+    const dateStr = `${year}.${String(month).padStart(2, '0')}.${String(day).padStart(2, '0')}`;
+
+    const item: TimelineItem = {
+      id: `article-${article.id}`,
+      date: dateStr,
+      displayDate: `${month}月${day}日`,
+      title: article.data.title,
+      tag: `文章 · ${article.data.category}`,
+      desc: article.data.description,
+      isHighlight: false,
+      isFuture: false,
+      article: article.id,
+      year,
+      month
+    };
+
+    const list = yearMap.get(year) || [];
+    list.push(item);
+    yearMap.set(year, list);
+  }
+
   const years = Array.from(yearMap.keys()).sort();
   const result: TimelineYearGroup[] = years.map((year) => {
     const items = yearMap.get(year) || [];
@@ -90,17 +127,26 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
       months[item.month] = mList;
     }
 
-    let busiestMonth: number | null = null;
+    const monthEntries = Object.entries(months);
     let maxLen = 0;
-    for (const [mKey, mArr] of Object.entries(months)) {
-      if (mArr.length > maxLen) {
-        maxLen = mArr.length;
-        busiestMonth = Number(mKey);
-      }
+    for (const [, mArr] of monthEntries) {
+      if (mArr.length > maxLen) maxLen = mArr.length;
     }
+    const topMonths = monthEntries
+      .filter(([, mArr]) => mArr.length === maxLen)
+      .map(([mKey]) => Number(mKey));
 
-    const busyText = busiestMonth ? `最忙的是 ${busiestMonth}月` : '精彩纷呈';
-    const summary = `${items.length}段经历 · ${busyText} · ${highlightCount}个里程碑`;
+    // Only highlight busiest month when one month strictly has more records than others
+    const busiestMonth =
+      topMonths.length === 1 && (monthEntries.length > 1 || maxLen > 1)
+        ? topMonths[0]
+        : null;
+
+    const busyText = busiestMonth ? `最忙的是 ${busiestMonth}月` : '';
+    const summary =
+      highlightCount > 0
+        ? `${items.length}段经历 · ${highlightCount}个里程碑`
+        : `${items.length}段经历`;
 
     return {
       year,
@@ -108,6 +154,7 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
       totalCount: items.length,
       highlightCount,
       busiestMonth,
+      busyText,
       summary,
       months
     };
@@ -120,7 +167,8 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
       totalCount: 1,
       highlightCount: 1,
       busiestMonth: null,
-      summary: '1段期许 · 未完待续……',
+      busyText: '未完待续……',
+      summary: '',
       months: {},
       futureItem
     });

@@ -5,21 +5,39 @@ import { site, nav } from '../lib/site';
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-card">
-      <div>
-        <div class="footer-brand-row">
-          <img src={site.avatar} alt={site.name} class="footer-avatar" width="28" height="28" />
-          <span class="footer-brand-name">{site.name}</span>
-        </div>
-        <nav class="footer-nav" aria-label="页脚导航">
-          {nav.map((item) => (
-            <a href={item.href}>{item.label}</a>
-          ))}
-        </nav>
-        <p class="footer-meta">© 2026 {site.name} · 更新于 {site.updatedAt}</p>
-      </div>
-      <div class="footer-right">
+      <nav class="footer-nav" aria-label="页脚导航">
+        {nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <div class="footer-motto-block">
         <p class="footer-motto">{site.footerNote}</p>
-        <p class="footer-motto-zh">{site.footerNoteZh || '以好奇写代码，用心聆听旋律。'}</p>
+      </div>
+
+      <div class="footer-meta-block">
+        <p class="footer-meta">
+          <span>© 2026 {site.name} · 更新于 {site.updatedAt}</span>
+          <span class="footer-meta-sep" aria-hidden="true">·</span>
+          <a
+            href="/rss.xml"
+            class="footer-rss-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="RSS 订阅"
+            title="订阅本站 RSS"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9" />
+              <path d="M4 4a16 16 0 0 1 16 16" />
+              <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span>RSS 订阅</span>
+          </a>
+        </p>
+        <p class="footer-disclaimer footer-disclaimer-gemini">
+          当前 Gemini 主题为个人兴趣与同人致敬创作，仅供非商业展示与交流，与 Google 官方无关联。
+        </p>
       </div>
     </div>
   </div>

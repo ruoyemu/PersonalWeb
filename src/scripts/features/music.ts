@@ -203,9 +203,14 @@ function startTrack() {
   syncAllPlayerUI();
 
   if (t.audioUrl && state.htmlAudio) {
-    if (state.htmlAudio.src !== t.audioUrl) state.htmlAudio.src = t.audioUrl;
+    const resolvedUrl = new URL(t.audioUrl, window.location.href).href;
+    if (state.htmlAudio.src !== resolvedUrl) {
+      state.htmlAudio.src = resolvedUrl;
+      if (state.elapsed > 0) state.htmlAudio.currentTime = state.elapsed;
+    } else if (Math.abs(state.htmlAudio.currentTime - state.elapsed) > 0.6) {
+      state.htmlAudio.currentTime = state.elapsed;
+    }
     applyVolumeToEngines();
-    state.htmlAudio.currentTime = state.elapsed;
     state.htmlAudio.play().catch(() => {});
     state.timerId = window.setInterval(() => {
       if (!state.htmlAudio) return;
@@ -275,13 +280,15 @@ function cyclePlayMode() {
 }
 
 export function initMusicPlayer(): void {
-  if (!state.tracks.length) {
-    const dataEl = document.getElementById('global-music-tracks-data') || document.getElementById('music-tracks-data');
-    if (dataEl) {
-      try {
-        state.tracks = JSON.parse(dataEl.textContent || '[]');
-      } catch (_) {}
-    }
+  const dataEl = document.getElementById('global-music-tracks-data') || document.getElementById('music-tracks-data');
+  if (dataEl) {
+    try {
+      const parsed = JSON.parse(dataEl.textContent || '[]');
+      if (Array.isArray(parsed) && parsed.length) {
+        state.tracks = parsed;
+        if (state.index >= state.tracks.length) state.index = 0;
+      }
+    } catch (_) {}
   }
   if (!state.tracks.length) return;
 
@@ -337,15 +344,25 @@ export function initMusicPlayer(): void {
 
     const playlistTabs = Array.from(rootEl.querySelectorAll<HTMLButtonElement>('[data-playlist-tab]'));
     const playlistPanes = Array.from(rootEl.querySelectorAll<HTMLElement>('[data-playlist-pane]'));
+
+    function activatePlaylistTab(id: string | undefined) {
+      if (!id) return;
+      const targetTab = playlistTabs.find((t) => t.dataset.playlistTab === id);
+      if (!targetTab) return;
+      playlistTabs.forEach((t) => t.classList.toggle('is-active', t === targetTab));
+      playlistPanes.forEach((p) => {
+        p.hidden = p.dataset.playlistPane !== id;
+      });
+    }
+
     playlistTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const id = tab.dataset.playlistTab;
-        playlistTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-        playlistPanes.forEach((p) => {
-          p.hidden = p.dataset.playlistPane !== id;
-        });
+        activatePlaylistTab(tab.dataset.playlistTab);
       });
     });
+
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (tabParam) activatePlaylistTab(tabParam);
   }
 
   syncAllPlayerUI();

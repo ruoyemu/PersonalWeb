@@ -6,8 +6,6 @@ const aboutEntries = await getCollection('about');
 const aboutEntry = aboutEntries[0];
 const rendered = aboutEntry ? await render(aboutEntry) : null;
 const Content = rendered?.Content;
-
-const interests = ['#前端设计', '#Astro静态站', '#B站常客', '#Lo-Fi歌单', '#ACG原声', '#AI折腾'];
 ---
 
 <section class="section" id="about">
@@ -30,11 +28,6 @@ const interests = ['#前端设计', '#Astro静态站', '#B站常客', '#Lo-Fi歌
       <div class="about-content-card">
         <div class="prose">
           {Content && <Content />}
-        </div>
-        <div class="interest-tags" aria-label="兴趣标签">
-          {interests.map((tag) => (
-            <span class="interest-tag">{tag}</span>
-          ))}
         </div>
       </div>
     </div>

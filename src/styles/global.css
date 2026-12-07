@@ -1,6 +1,6 @@
 @import "./base/tokens.css";
 @import "./themes/gemini.css";
-@import "./themes/iroha.css";
+@import "./themes/anime.css";
 @import "./base/base.css";
 
 @import "./components/header.css";
@@ -17,7 +17,6 @@
 @import "./sections/connect.css";
 
 @import "./pages/article.css";
-@import "./pages/auth.css";
 @import "./pages/not-found.css";
 
 @import "./base/motion.css";

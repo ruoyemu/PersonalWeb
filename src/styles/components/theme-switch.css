@@ -9,7 +9,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-soft);
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .theme-switch:hover {
@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  transition: color 0.25s ease;
+  transition: color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .theme-switch-thumb {
@@ -37,7 +37,7 @@
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  transition: transform 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 [data-theme="gemini"] .theme-switch-thumb {
@@ -48,10 +48,39 @@
   color: var(--surface);
 }
 
-[data-theme="iroha"] .theme-switch-thumb {
+[data-theme="anime"] .theme-switch-thumb {
   transform: translateX(0);
 }
 
-[data-theme="iroha"] .theme-icon-iroha {
+[data-theme="anime"] .theme-icon-anime {
   color: var(--surface);
+}
+
+/* Pure GPU button pulse ring + full-screen luminous wave (supports unlimited rapid clicks) */
+.theme-transition-ring {
+  position: fixed;
+  z-index: 10000;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--ring-color, var(--accent));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.theme-wave-wash {
+  position: fixed;
+  z-index: 9999;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--wave-color, var(--accent)) 18%, transparent) 0%,
+    color-mix(in srgb, var(--wave-color, var(--accent)) 32%, transparent) 72%,
+    color-mix(in srgb, var(--wave-color, var(--accent)) 52%, transparent) 92%,
+    transparent 100%
+  );
 }

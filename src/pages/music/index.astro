@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Music from '../../components/Music.astro';
+import { site } from '../../lib/site';
+---
+
+<BaseLayout title={`全部歌单 · ${site.title}`}>
+  <Music mode="full" />
+</BaseLayout>

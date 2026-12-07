@@ -116,6 +116,14 @@
   gap: 0.55rem;
   text-align: left;
   width: 100%;
+  border-color: var(--control-border);
+  background: color-mix(in srgb, var(--accent-soft) 62%, var(--surface));
+}
+
+.article-feature-card,
+.article-stack-item {
+  border-color: var(--control-border);
+  background: color-mix(in srgb, var(--accent-soft) 62%, var(--surface));
 }
 
 .article-meta {

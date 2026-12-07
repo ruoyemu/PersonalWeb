@@ -1,5 +1,5 @@
 export interface ThemeDefinition {
-  id: 'gemini' | 'iroha';
+  id: 'gemini' | 'anime';
   name: string;
   themeColor: string;
   images: {
@@ -15,19 +15,19 @@ export const themes: ThemeDefinition[] = [
     name: 'Gemini',
     themeColor: '#f0f4f9',
     images: {
-      hero: '/images/themes/gemini/bili_poster-1796467376342.png',
-      about: '/images/themes/gemini/bili_poster-1796467333674.jpg',
-      connect: '/images/themes/gemini/bili_poster-1796467376342.png'
+      hero: '/images/themes/gemini/hero.webp',
+      about: '/images/themes/gemini/about.webp',
+      connect: '/images/themes/gemini/connect.webp'
     }
   },
   {
-    id: 'iroha',
-    name: '酒寄彩葉',
-    themeColor: '#edf5f4',
+    id: 'anime',
+    name: '二次元',
+    themeColor: '#fdf5f9',
     images: {
-      hero: '/images/themes/iroha/hero.svg',
-      about: '/images/themes/iroha/about.svg',
-      connect: '/images/themes/iroha/connect.svg'
+      hero: '/images/themes/anime/hero.webp',
+      about: '/images/themes/anime/about.webp',
+      connect: '/images/themes/anime/connect.webp'
     }
   }
 ];

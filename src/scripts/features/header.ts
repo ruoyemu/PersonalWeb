@@ -2,6 +2,7 @@ export function initHeaderAndScroll(): void {
   const header = document.getElementById('site-header');
   const progress = document.getElementById('page-progress');
   const backToTop = document.getElementById('back-to-top');
+  const scrollHint = document.getElementById('hero-scroll-hint');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link, .mobile-nav-link'));
   const sections = ['about', 'music', 'articles', 'timeline', 'connect']
     .map((id) => document.getElementById(id))
@@ -15,6 +16,7 @@ export function initHeaderAndScroll(): void {
     if (progress) progress.style.width = `${pct}%`;
     if (header) header.classList.toggle('is-scrolled', scrollY > 12);
     if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 360);
+    if (scrollHint) scrollHint.classList.toggle('is-hidden', scrollY > 24);
 
     if (sections.length > 0) {
       let activeId = '';

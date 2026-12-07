@@ -18,7 +18,7 @@ const { Content, headings } = await render(article);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<BaseLayout title={`${article.data.title} · ${site.name}`} description={article.data.description}>
+<BaseLayout title={`${article.data.title} · ${site.title}`} description={article.data.description}>
   <div class="wrap-wide article-layout-container">
     <aside class="article-sidebar">
       <a href="/articles" class="pill-action" style="margin-bottom:0.9rem;width:100%;justify-content:center;">
@@ -37,7 +37,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
     </aside>
 
     <article class="article-main">
-      <a href="/" class="pill-action">← 返回首页</a>
+      <a href="/#articles" class="pill-action">← 返回首页</a>
 
       <div class="article-header-meta">
         <span class="badge badge-soft">{article.data.category}</span>
@@ -49,6 +49,36 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </div>
 
       <h1 class="article-page-title">{article.data.title}</h1>
+
+      {tocItems.length > 0 && (
+        <nav class="article-toc-inline" aria-label="本文目录" data-toc-inline>
+          <button
+            type="button"
+            class="toc-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-toc-body"
+            data-toc-toggle
+          >
+            <span class="toc-toggle-title">本文目录</span>
+            <svg class="toc-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="toc-inline-body" id="mobile-toc-body">
+            <div class="toc-inline-inner">
+              <ul class="toc-list">
+                {tocItems.map((h, i) => (
+                  <li>
+                    <a href={`#${h.slug}`} data-toc-slug={h.slug} class:list={[{ 'is-active': i === 0, 'is-sub': h.depth === 3 }]}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </nav>
+      )}
 
       <div class="article-prose">
         <Content />
@@ -62,8 +92,8 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
       <ul class="toc-list">
         {tocItems.map((h, i) => (
           <li>
-            <a href={`#${h.slug}`} class={i === 0 ? 'is-active' : ''}>
-              {i === 0 ? `● ${h.text}` : h.text}
+            <a href={`#${h.slug}`} data-toc-slug={h.slug} class:list={[{ 'is-active': i === 0, 'is-sub': h.depth === 3 }]}>
+              {h.text}
             </a>
           </li>
         ))}
