@@ -4,7 +4,6 @@
 
 - 原「服务 / Services」改造为 **「音乐 / Music」**（内置黑胶播放器 + 可展开歌单卡片）
 - 社交账号中的「抖音」替换为 **「B站」**（`@Imai_Midori`）
-- 去除 Cloudflare D1 后端依赖，改为纯静态构建（可直接部署到 GitHub Pages / Cloudflare Pages / Vercel）
 
 ## 目录结构
 
