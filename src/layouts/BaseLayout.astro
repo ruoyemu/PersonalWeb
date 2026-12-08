@@ -43,18 +43,9 @@ const { title = site.title, description = site.description } = Astro.props;
         } catch (_) {}
       }
       applySavedTheme();
-      document.addEventListener('astro:before-swap', () => {
-        document.documentElement.style.scrollBehavior = 'auto';
-      });
       document.addEventListener('astro:after-swap', () => {
         document.documentElement.classList.add('js');
-        document.documentElement.style.scrollBehavior = 'auto';
         applySavedTheme();
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            document.documentElement.style.scrollBehavior = '';
-          });
-        });
       });
     </script>
   </head>

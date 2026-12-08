@@ -178,6 +178,33 @@ export function initHeaderAndScroll(): void {
   window.addEventListener('touchstart', onUserInteract, { passive: true, signal });
   window.addEventListener('resize', onResize, { passive: true, signal });
 
+  // Smooth-scroll only for explicit same-page #anchor clicks (keeps browser Back/Forward instant)
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const rawHash = anchor.getAttribute('href') || '';
+      if (rawHash.length <= 1) return;
+      let id = '';
+      try {
+        id = decodeURIComponent(rawHash.slice(1));
+      } catch {
+        id = rawHash.slice(1);
+      }
+      const dest = document.getElementById(id);
+      if (!dest) return;
+      e.preventDefault();
+      dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        window.history.replaceState(null, '', rawHash);
+      } catch (_) {}
+    },
+    { signal }
+  );
+
   onScroll();
 
   if (backToTop) {
