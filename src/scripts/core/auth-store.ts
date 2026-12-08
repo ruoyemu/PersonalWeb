@@ -5,6 +5,13 @@ export interface AuthUser {
   role: 'admin' | 'user';
 }
 
+export interface ManagedUser {
+  id: string;
+  username: string;
+  nickname: string;
+  createdAt: string;
+}
+
 const LOCAL_USERS_KEY = 'blog-local-users';
 const LOCAL_SESSION_KEY = 'blog-local-session';
 
@@ -34,6 +41,7 @@ interface LocalStoredUser {
   username: string;
   nickname: string;
   password: string;
+  createdAt?: string;
 }
 
 function loadLocalUsers(): LocalStoredUser[] {
@@ -231,11 +239,14 @@ export async function registerAccount(
   if (users.some((u) => u.username.toLowerCase() === cleanUser.toLowerCase())) {
     return { ok: false, error: '用户名已存在' };
   }
+  const now = new Date();
+  const createdAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   const created: LocalStoredUser = {
     id: `local-${Date.now().toString(36)}`,
     username: cleanUser,
     nickname: cleanNick.slice(0, 24),
-    password
+    password,
+    createdAt
   };
   users.push(created);
   try {
@@ -303,6 +314,102 @@ export async function changePassword(
   if (!target) return { ok: false, error: '未找到本地账号' };
   if (target.password !== oldPassword) return { ok: false, error: '原密码不正确' };
   target.password = newPassword;
+  try {
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+  } catch (_) {}
+  return { ok: true };
+}
+
+export async function listManagedUsers(): Promise<{ ok: boolean; users: ManagedUser[]; error?: string }> {
+  if (!isAdminUser()) return { ok: false, users: [], error: '仅站长可查看用户列表' };
+
+  if (useRemoteAuth) {
+    try {
+      const res = await fetch('/api/admin/users', {
+        headers: { Accept: 'application/json' }
+      });
+      if (res.status !== 404 && res.status !== 503) {
+        const data = (await res.json()) as { users?: ManagedUser[]; error?: string };
+        if (!res.ok) return { ok: false, users: [], error: data.error || '获取用户列表失败' };
+        return { ok: true, users: Array.isArray(data.users) ? data.users : [] };
+      }
+      useRemoteAuth = false;
+    } catch {
+      useRemoteAuth = false;
+    }
+  }
+
+  const localUsers = loadLocalUsers()
+    .slice()
+    .reverse()
+    .map((u) => ({
+      id: u.id,
+      username: u.username,
+      nickname: u.nickname,
+      createdAt: u.createdAt || '本地测试账号'
+    }));
+  return { ok: true, users: localUsers };
+}
+
+export async function adminResetUserPassword(
+  id: string,
+  newPassword: string
+): Promise<{ ok: boolean; error?: string }> {
+  if (!isAdminUser()) return { ok: false, error: '仅站长可修改用户密码' };
+  if (newPassword.length < 6 || newPassword.length > 64) {
+    return { ok: false, error: '新密码长度需为 6-64 位' };
+  }
+
+  if (useRemoteAuth) {
+    try {
+      const res = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, password: newPassword })
+      });
+      if (res.status !== 404 && res.status !== 503) {
+        const data = (await res.json()) as { ok?: boolean; error?: string };
+        if (!res.ok) return { ok: false, error: data.error || '修改密码失败' };
+        return { ok: true };
+      }
+      useRemoteAuth = false;
+    } catch {
+      useRemoteAuth = false;
+    }
+  }
+
+  const users = loadLocalUsers();
+  const target = users.find((u) => u.id === id);
+  if (!target) return { ok: false, error: '用户不存在' };
+  target.password = newPassword;
+  try {
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+  } catch (_) {}
+  return { ok: true };
+}
+
+export async function adminDeleteUser(id: string): Promise<{ ok: boolean; error?: string }> {
+  if (!isAdminUser()) return { ok: false, error: '仅站长可删除用户' };
+
+  if (useRemoteAuth) {
+    try {
+      const res = await fetch('/api/admin/users', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (res.status !== 404 && res.status !== 503) {
+        const data = (await res.json()) as { ok?: boolean; error?: string };
+        if (!res.ok) return { ok: false, error: data.error || '删除用户失败' };
+        return { ok: true };
+      }
+      useRemoteAuth = false;
+    } catch {
+      useRemoteAuth = false;
+    }
+  }
+
+  const users = loadLocalUsers().filter((u) => u.id !== id);
   try {
     localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
   } catch (_) {}

@@ -26,7 +26,21 @@ import { site } from '../lib/site';
             </label>
             <label class="auth-field">
               <span>密码</span>
-              <input type="password" id="login-password" autocomplete="current-password" placeholder="请输入密码" required />
+              <div class="password-input-wrap">
+                <input type="password" id="login-password" autocomplete="current-password" placeholder="请输入密码" required />
+                <button type="button" class="password-toggle-btn" data-toggle-password="login-password" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                  </svg>
+                </button>
+              </div>
             </label>
             <p class="auth-error" id="login-error" hidden></p>
             <button type="submit" class="btn btn-primary auth-submit-btn">立即登录</button>
@@ -46,27 +60,55 @@ import { site } from '../lib/site';
             </label>
             <label class="auth-field">
               <span>密码</span>
-              <input
-                type="password"
-                id="reg-password"
-                autocomplete="new-password"
-                minlength="6"
-                maxlength="64"
-                placeholder="至少 6 位字符"
-                required
-              />
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  maxlength="64"
+                  placeholder="至少 6 位字符"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" data-toggle-password="reg-password" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                  </svg>
+                </button>
+              </div>
             </label>
             <label class="auth-field">
               <span>确认密码</span>
-              <input
-                type="password"
-                id="reg-password-confirm"
-                autocomplete="new-password"
-                minlength="6"
-                maxlength="64"
-                placeholder="请再次输入密码"
-                required
-              />
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-password-confirm"
+                  autocomplete="new-password"
+                  minlength="6"
+                  maxlength="64"
+                  placeholder="请再次输入密码"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" data-toggle-password="reg-password-confirm" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                  </svg>
+                </button>
+              </div>
             </label>
             <p class="auth-security-tip">
               安全建议：请为本站设置独立密码，不要使用与其他网站相同的密码。
@@ -81,7 +123,6 @@ import { site } from '../lib/site';
             <span class="auth-user-avatar" id="auth-logged-avatar" aria-hidden="true">I</span>
             <div>
               <p class="auth-user-name" id="auth-logged-name"></p>
-              <p class="auth-user-sub" id="auth-logged-username"></p>
             </div>
           </div>
 
@@ -94,18 +135,72 @@ import { site } from '../lib/site';
               <p class="auth-error" id="pwd-error" hidden></p>
               <label class="auth-field">
                 <span>原密码</span>
-                <input type="password" id="old-password" autocomplete="current-password" placeholder="请输入当前密码" required />
+                <div class="password-input-wrap">
+                  <input type="password" id="old-password" autocomplete="current-password" placeholder="请输入当前密码" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="old-password" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                      <line x1="2" y1="2" x2="22" y2="22" />
+                    </svg>
+                  </button>
+                </div>
               </label>
               <label class="auth-field">
                 <span>新密码</span>
-                <input type="password" id="new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="至少 6 位字符" required />
+                <div class="password-input-wrap">
+                  <input type="password" id="new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="至少 6 位字符" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="new-password" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                      <line x1="2" y1="2" x2="22" y2="22" />
+                    </svg>
+                  </button>
+                </div>
               </label>
               <label class="auth-field">
                 <span>确认新密码</span>
-                <input type="password" id="confirm-new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="请再次输入新密码" required />
+                <div class="password-input-wrap">
+                  <input type="password" id="confirm-new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="请再次输入新密码" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="confirm-new-password" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
+                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                      <line x1="2" y1="2" x2="22" y2="22" />
+                    </svg>
+                  </button>
+                </div>
               </label>
               <button type="submit" class="btn btn-primary auth-submit-btn">确认修改密码</button>
             </form>
+          </div>
+
+          <div class="admin-users-panel" id="auth-admin-users" hidden>
+            <div class="admin-users-head">
+              <div class="admin-users-title-row">
+                <span class="admin-users-title">用户管理</span>
+                <span class="admin-users-count" id="admin-users-count">0</span>
+              </div>
+              <button type="button" class="admin-users-refresh" id="admin-users-refresh">刷新</button>
+            </div>
+            <p class="auth-error" id="admin-users-error" hidden></p>
+            <div class="admin-users-list" id="admin-users-list"></div>
           </div>
 
           <p class="auth-security-tip" id="auth-admin-pwd-note" hidden>

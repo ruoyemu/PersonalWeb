@@ -141,7 +141,7 @@ export async function getSessionUser(request: Request, env: Env): Promise<AuthUs
   }
 
   if (session.user_id === ADMIN_USER_ID) {
-    const adminName = (env.ADMIN_USERNAME || 'Admin').trim();
+    const adminName = (env.ADMIN_USERNAME || 'Iroha').trim();
     return { id: ADMIN_USER_ID, username: adminName, nickname: adminName, role: 'admin' };
   }
 

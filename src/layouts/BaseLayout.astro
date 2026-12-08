@@ -51,8 +51,8 @@ const { title = site.title, description = site.description } = Astro.props;
   </head>
   <body>
     <div class="page-progress" id="page-progress" aria-hidden="true"></div>
-    <div class="bg-glows" aria-hidden="true"></div>
-    <canvas class="sakura-canvas" id="sakura-canvas" aria-hidden="true"></canvas>
+    <div class="bg-glows" transition:persist="bg-glows" aria-hidden="true"></div>
+    <canvas class="sakura-canvas" id="sakura-canvas" transition:persist="sakura-canvas" aria-hidden="true"></canvas>
 
     <Header />
 
