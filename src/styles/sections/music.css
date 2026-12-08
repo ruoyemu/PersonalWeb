@@ -453,7 +453,7 @@
   color: #ffffff;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .music-studio {
     grid-template-columns: 1fr;
   }

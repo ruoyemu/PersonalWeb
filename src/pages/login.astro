@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title={`登录 · ${site.title}`} description="登录或注册账号以发表文章评论与回复">
+  <section class="auth-page">
+    <div class="wrap">
+      <div class="auth-card" id="auth-card">
+        <div class="auth-head">
+          <span class="editorial-eyebrow">ACCOUNT · 账号中心</span>
+          <h1 class="auth-title">欢迎来到 {site.title}</h1>
+          <p class="auth-subtitle">登录后即可在文章下方发表评论与楼中楼回复</p>
+        </div>
+
+        <div id="auth-guest-view">
+          <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+            <button type="button" role="tab" class="auth-tab is-active" data-auth-tab="login">登录</button>
+            <button type="button" role="tab" class="auth-tab" data-auth-tab="register">注册新账号</button>
+          </div>
+
+          <form class="auth-form" id="login-form">
+            <label class="auth-field">
+              <span>用户名</span>
+              <input type="text" id="login-username" autocomplete="username" placeholder="请输入用户名" required />
+            </label>
+            <label class="auth-field">
+              <span>密码</span>
+              <input type="password" id="login-password" autocomplete="current-password" placeholder="请输入密码" required />
+            </label>
+            <p class="auth-error" id="login-error" hidden></p>
+            <button type="submit" class="btn btn-primary auth-submit-btn">立即登录</button>
+          </form>
+
+          <form class="auth-form" id="register-form" hidden>
+            <label class="auth-field">
+              <span>用户名</span>
+              <input
+                type="text"
+                id="reg-username"
+                autocomplete="username"
+                maxlength="20"
+                placeholder="2-20 位中英文、数字或下划线"
+                required
+              />
+            </label>
+            <label class="auth-field">
+              <span>密码</span>
+              <input
+                type="password"
+                id="reg-password"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="64"
+                placeholder="至少 6 位字符"
+                required
+              />
+            </label>
+            <label class="auth-field">
+              <span>确认密码</span>
+              <input
+                type="password"
+                id="reg-password-confirm"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="64"
+                placeholder="请再次输入密码"
+                required
+              />
+            </label>
+            <p class="auth-security-tip">
+              安全建议：请为本站设置独立密码，不要使用与其他网站相同的密码。
+            </p>
+            <p class="auth-error" id="reg-error" hidden></p>
+            <button type="submit" class="btn btn-primary auth-submit-btn">注册并登录</button>
+          </form>
+        </div>
+
+        <div class="auth-logged-view" id="auth-logged-view" hidden>
+          <div class="auth-user-banner">
+            <span class="auth-user-avatar" id="auth-logged-avatar" aria-hidden="true">I</span>
+            <div>
+              <p class="auth-user-name" id="auth-logged-name"></p>
+              <p class="auth-user-sub" id="auth-logged-username"></p>
+            </div>
+          </div>
+
+          <div class="auth-pwd-section" id="auth-pwd-section" hidden>
+            <button type="button" class="auth-pwd-toggle" id="auth-pwd-toggle" aria-expanded="false">
+              <span>修改密码</span>
+              <span class="auth-pwd-arrow" aria-hidden="true">▾</span>
+            </button>
+            <form class="auth-form auth-pwd-form" id="change-password-form" hidden>
+              <p class="auth-error" id="pwd-error" hidden></p>
+              <label class="auth-field">
+                <span>原密码</span>
+                <input type="password" id="old-password" autocomplete="current-password" placeholder="请输入当前密码" required />
+              </label>
+              <label class="auth-field">
+                <span>新密码</span>
+                <input type="password" id="new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="至少 6 位字符" required />
+              </label>
+              <label class="auth-field">
+                <span>确认新密码</span>
+                <input type="password" id="confirm-new-password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="请再次输入新密码" required />
+              </label>
+              <button type="submit" class="btn btn-primary auth-submit-btn">确认修改密码</button>
+            </form>
+          </div>
+
+          <p class="auth-security-tip" id="auth-admin-pwd-note" hidden>
+            站长账号密码由 Cloudflare 环境变量安全托管，如需修改请前往部署后台更新。
+          </p>
+
+          <div class="auth-logged-actions">
+            <a href="/" class="btn btn-primary">返回首页</a>
+            <button type="button" class="btn btn-ghost" id="auth-logout-btn">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

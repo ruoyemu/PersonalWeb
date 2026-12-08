@@ -2,7 +2,7 @@
 title: "快速排序（QuickSort）原理解析与 C++ 模板总结"
 date: 2025-04-12
 category: "算法"
-description: "从分治思想、Hoare 双指针划分到随机化基准与三路快排，整理刷题中最稳妥的 C++ 快速排序模板与常见边界坑点。"
+description: "整理快速排序分治原理、Hoare 双指针、三路快排 C++ 模板与边界坑点"
 readTime: "约 5 分钟"
 views: 0
 ---

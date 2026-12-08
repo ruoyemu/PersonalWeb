@@ -11,7 +11,13 @@ const { slug } = Astro.props;
     <h3 class="comments-title">评论</h3>
     <span class="comments-count" id="comment-count">0 条</span>
   </div>
-  <form class="comment-form" id="comment-form" data-article-slug={slug}>
+
+  <div class="comment-login-gate" id="comment-login-gate">
+    <p class="comment-login-gate-text">登录后即可发表评论与回复，一起来聊聊吧 ~</p>
+    <a href="/login" class="btn btn-primary btn-sm" id="comment-login-link">去登录 / 注册 →</a>
+  </div>
+
+  <form class="comment-form" id="comment-form" data-article-slug={slug} hidden>
     <textarea
       id="comment-input"
       rows="3"
@@ -20,19 +26,17 @@ const { slug } = Astro.props;
       required
     ></textarea>
     <div class="comment-form-footer">
-      <input
-        type="text"
-        id="comment-author"
-        class="comment-author-input"
-        maxlength="24"
-        placeholder="你的昵称（选填，默认匿名）"
-        aria-label="你的昵称"
-      />
+      <div class="comment-current-user">
+        <span class="comment-item-avatar" id="comment-user-avatar" aria-hidden="true">U</span>
+        <span class="comment-user-name" id="comment-user-name"></span>
+        <button type="button" class="comment-logout-inline" id="comment-logout-btn">退出</button>
+      </div>
       <div class="comment-form-actions">
         <span class="comment-char-count" id="comment-char-count">0 / 1000</span>
         <button type="submit" class="btn btn-primary btn-sm">发表评论</button>
       </div>
     </div>
   </form>
+
   <ul class="comment-list" id="comment-list"></ul>
 </section>

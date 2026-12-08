@@ -14,6 +14,7 @@ export function initHeaderAndScroll(): void {
   headerAbortController = ac;
 
   const header = document.getElementById('site-header');
+  const brand = header?.querySelector<HTMLAnchorElement>('.brand') || null;
   const progress = document.getElementById('page-progress');
   const backToTop = document.getElementById('back-to-top');
   const scrollHint = document.getElementById('hero-scroll-hint');
@@ -90,6 +91,9 @@ export function initHeaderAndScroll(): void {
   }
 
   function setActiveSection(nextId: string, immediate = false): void {
+    if (brand) {
+      brand.classList.toggle('is-active', sections.length > 0 && nextId === '');
+    }
     if (nextId === currentActiveId && !immediate) return;
     currentActiveId = nextId;
     navLinks.forEach((link) => {

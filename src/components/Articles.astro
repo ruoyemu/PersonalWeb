@@ -2,8 +2,6 @@
 import { getAllArticles, formatZhDate } from '../lib/articles';
 
 const allArticles = await getAllArticles();
-const featured = allArticles[0];
-const feed = allArticles.slice(1, 5);
 ---
 
 <section class="section" id="articles">
@@ -24,44 +22,29 @@ const feed = allArticles.slice(1, 5);
         <p style="margin:0;color:var(--muted);">暂时还没有文章，在 <code>content/articles/</code> 新增 Markdown 文件即可自动发布 ~</p>
       </div>
     ) : (
-      <div class:list={['articles-magazine', { 'is-single': feed.length === 0 }]}>
-        {featured && (
-          <a href={`/articles/${featured.id}`} class="card card-interactive article-featured">
-            <div>
-              <div class="article-meta">
-                <span class="badge badge-soft">置顶推荐</span>
-                <span class="badge badge-neutral">{featured.data.category}</span>
-                <span>{formatZhDate(featured.data.date)}</span>
-                <span>·</span>
-                <span>{featured.data.readTime}</span>
-              </div>
-              <h3 class="article-featured-title">{featured.data.title}</h3>
-              <p class="article-featured-desc">{featured.data.description}</p>
+      <div class="card-grid articles-home-grid" data-max-visible="3">
+        {allArticles.map((article, idx) => (
+          <a
+            href={`/articles/${article.id}`}
+            class="card card-interactive article-card"
+            data-article-slug={article.id}
+            data-article-order={String(idx)}
+            hidden={idx >= 3}
+          >
+            <div class="article-meta">
+              <span class="badge badge-soft">{article.data.category}</span>
+              <span>{formatZhDate(article.data.date)}</span>
+              <span>·</span>
+              <span>{article.data.readTime}</span>
             </div>
-
-            <div class="article-featured-footer">
-              <span>👁 {featured.data.views} 次阅读</span>
+            <h3 class="article-card-title">{article.data.title}</h3>
+            <p class="article-card-summary">{article.data.description}</p>
+            <div class="article-card-footer">
+              <span>👁 <span data-views-list-slug={article.id} data-base-views={article.data.views}>{article.data.views}</span> 次阅读</span>
               <span>开始阅读 →</span>
             </div>
           </a>
-        )}
-
-        {feed.length > 0 && (
-          <div class="card articles-feed">
-            {feed.map((article) => (
-              <a href={`/articles/${article.id}`} class="article-feed-item">
-                <div class="article-meta">
-                  <span class="badge badge-soft">{article.data.category}</span>
-                  <span>{formatZhDate(article.data.date)}</span>
-                  <span>·</span>
-                  <span>{article.data.readTime}</span>
-                </div>
-                <h3 class="article-feed-title">{article.data.title}</h3>
-                <p class="article-feed-summary">{article.data.description}</p>
-              </a>
-            ))}
-          </div>
-        )}
+        ))}
       </div>
     )}
   </div>

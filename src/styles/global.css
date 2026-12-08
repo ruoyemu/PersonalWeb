@@ -17,6 +17,7 @@
 @import "./sections/connect.css";
 
 @import "./pages/article.css";
+@import "./pages/auth.css";
 @import "./pages/not-found.css";
 
 @import "./base/motion.css";

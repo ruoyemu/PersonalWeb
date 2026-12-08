@@ -38,7 +38,13 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     <div class="article-center-col">
       <article class="article-main">
-        <a href="/#articles" class="pill-action">← 返回首页</a>
+        <div class="article-top-bar">
+          <a href="/#articles" class="pill-action">← 返回首页</a>
+          <div class="article-admin-bar" id="article-admin-bar" data-admin-article-slug={article.id} hidden>
+            <button type="button" class="article-admin-btn" id="admin-pin-btn" data-admin-action="pin">置顶文章</button>
+            <button type="button" class="article-admin-btn is-danger" id="admin-delete-btn" data-admin-action="delete">删除文章</button>
+          </div>
+        </div>
 
         <div class="article-header-meta">
           <span class="badge badge-soft">{article.data.category}</span>

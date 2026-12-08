@@ -116,6 +116,15 @@
   gap: 1.5rem;
 }
 
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 0 0 0.85rem;
+  color: var(--accent-deep);
+  line-height: 1.35;
+}
+
 .prose p {
   margin: 0 0 1.05rem;
   font-size: 0.99rem;

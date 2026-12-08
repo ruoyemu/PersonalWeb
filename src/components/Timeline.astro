@@ -7,6 +7,7 @@ const currentMonthNum = 12;
 
 const hasRealYears = years.length > 0;
 const defaultYear =
+  years.find((y) => y.isFuture)?.year ||
   years.find((y) => y.year === currentYearStr)?.year ||
   years[0]?.year ||
   currentYearStr;
@@ -118,9 +119,11 @@ const initialMonthItems: TimelineItem[] =
               <button
                 type="button"
                 role="tab"
-                class={`month-tile ${items.length > 0 ? 'has-items' : ''} ${hasMilestone ? 'has-milestone' : ''} ${isSelected ? 'is-active' : ''}`}
+                class={`month-tile ${items.length > 0 ? 'has-items' : ''} ${hasMilestone ? 'has-milestone' : ''} ${isSelected && items.length > 0 ? 'is-active' : ''}`}
                 data-month-tile={String(m)}
-                aria-selected={isSelected ? 'true' : 'false'}
+                aria-selected={isSelected && items.length > 0 ? 'true' : 'false'}
+                disabled={items.length === 0}
+                aria-disabled={items.length === 0 ? 'true' : 'false'}
               >
                 <span class="month-tile-top">
                   <span class="month-tile-num">{m} 月</span>
@@ -170,7 +173,7 @@ const initialMonthItems: TimelineItem[] =
 
         <!-- Right: Selected Month Detail Panel -->
         <aside class="timeline-detail-panel" aria-live="polite">
-          <div class="timeline-detail-head" id="timeline-detail-head">
+          <div class="timeline-detail-head" id="timeline-detail-head" hidden={initialGroup.isFuture}>
             <span class="timeline-detail-date">
               {initialGroup.isFuture ? 'FUTURE' : `${initialGroup.year} 年 ${defaultMonth} 月`}
             </span>
@@ -223,6 +226,96 @@ const initialMonthItems: TimelineItem[] =
           </div>
         </aside>
       </div>
+    </div>
+
+    <!-- Mobile Accordion Timeline (<= 760px: year dropdown -> events, default max 3 per year) -->
+    <div class="timeline-mobile-accordion" id="timeline-mobile-accordion">
+      {serializedYears.map((y) => {
+        const yearEvents: TimelineItem[] = y.isFuture
+          ? y.futureItem
+            ? [y.futureItem]
+            : []
+          : Object.keys(y.months)
+              .map(Number)
+              .sort((a, b) => a - b)
+              .flatMap((m) => y.months[m] || []);
+        const isDefaultOpen = y.year === defaultYear;
+        const hasMore = yearEvents.length > 3;
+
+        return (
+          <div class={`mobile-year-group ${isDefaultOpen ? 'is-open' : ''}`} data-mobile-year-group>
+            <button
+              type="button"
+              class="mobile-year-trigger"
+              aria-expanded={isDefaultOpen ? 'true' : 'false'}
+              data-mobile-year-toggle
+            >
+              <span class="mobile-year-left">
+                <span class="mobile-year-label">{y.year}</span>
+                {!y.isFuture && <span class="mobile-year-count">{yearEvents.length} 段经历</span>}
+                {y.isFuture && <span class="mobile-year-count">未来</span>}
+              </span>
+              <svg class="mobile-year-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="mobile-year-body">
+              <div class="mobile-year-inner">
+                <div class="mobile-year-list" data-mobile-year-list>
+                  {yearEvents.map((item, idx) => (
+                    <article
+                      class={`timeline-detail-card ${item.isHighlight ? 'is-milestone' : ''} ${idx >= 3 ? 'is-extra-item' : ''}`}
+                      hidden={idx >= 3}
+                    >
+                      <div class="timeline-detail-badges">
+                        <span class="detail-month-badge">
+                          {item.isFuture ? 'FUTURE' : item.displayDate}
+                        </span>
+                        <span class="detail-tag-badge">{item.tag}</span>
+                        {item.isHighlight && (
+                          <span class="detail-milestone-badge">
+                            <span class="ms-icon-gemini" aria-hidden="true">✦</span>
+                            <svg class="ms-icon-anime" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <g transform="translate(12 12)">
+                                <path d="M0 -1.5 C-2.4 -3.4, -4.3 -7, -2.9 -9.8 C-2.1 -11.3, -0.7 -11, 0 -9.3 C0.7 -11, 2.1 -11.3, 2.9 -9.8 C4.3 -7, 2.4 -3.4, 0 -1.5 Z" transform="rotate(0)" />
+                                <path d="M0 -1.5 C-2.4 -3.4, -4.3 -7, -2.9 -9.8 C-2.1 -11.3, -0.7 -11, 0 -9.3 C0.7 -11, 2.1 -11.3, 2.9 -9.8 C4.3 -7, 2.4 -3.4, 0 -1.5 Z" transform="rotate(72)" />
+                                <path d="M0 -1.5 C-2.4 -3.4, -4.3 -7, -2.9 -9.8 C-2.1 -11.3, -0.7 -11, 0 -9.3 C0.7 -11, 2.1 -11.3, 2.9 -9.8 C4.3 -7, 2.4 -3.4, 0 -1.5 Z" transform="rotate(144)" />
+                                <path d="M0 -1.5 C-2.4 -3.4, -4.3 -7, -2.9 -9.8 C-2.1 -11.3, -0.7 -11, 0 -9.3 C0.7 -11, 2.1 -11.3, 2.9 -9.8 C4.3 -7, 2.4 -3.4, 0 -1.5 Z" transform="rotate(216)" />
+                                <path d="M0 -1.5 C-2.4 -3.4, -4.3 -7, -2.9 -9.8 C-2.1 -11.3, -0.7 -11, 0 -9.3 C0.7 -11, 2.1 -11.3, 2.9 -9.8 C4.3 -7, 2.4 -3.4, 0 -1.5 Z" transform="rotate(288)" />
+                              </g>
+                            </svg>
+                            <span>里程碑</span>
+                          </span>
+                        )}
+                      </div>
+                      <h3 class="timeline-detail-title">{item.title}</h3>
+                      {item.desc && <p class="timeline-detail-desc">{item.desc}</p>}
+                      {item.article && (
+                        <div class="timeline-detail-foot">
+                          <a href={`/articles/${item.article}`} class="pill-action">阅读相关文章 ↗</a>
+                        </div>
+                      )}
+                    </article>
+                  ))}
+
+                  {hasMore && (
+                    <button
+                      type="button"
+                      class="mobile-year-more-btn"
+                      data-mobile-more-btn
+                      data-total={String(yearEvents.length)}
+                      aria-expanded="false"
+                    >
+                      展开全部（共 {yearEvents.length} 项）▾
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
 
     <script

@@ -5,6 +5,22 @@ interface ViewRow {
   views: number;
 }
 
+// Same visitor only increments an article's view count once per 30 minutes
+const VIEW_COOLDOWN_MS = 30 * 60 * 1000;
+
+async function getVisitorHash(request: Request): Promise<string> {
+  const ip =
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+    'unknown';
+  const ua = (request.headers.get('User-Agent') || '').slice(0, 120);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${ip}|${ua}`));
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 12)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export async function onRequestGet(context: PagesContext): Promise<Response> {
   const db = context.env.DB;
   if (!db) {
@@ -55,6 +71,36 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   }
 
   try {
+    const visitorHash = await getVisitorHash(context.request);
+    const now = Date.now();
+
+    // Ensure dedup log table exists even if user has not manually re-run schema.sql yet
+    await db
+      .prepare(
+        'CREATE TABLE IF NOT EXISTS article_view_logs (slug TEXT NOT NULL, visitor_hash TEXT NOT NULL, last_viewed_ts INTEGER NOT NULL, PRIMARY KEY (slug, visitor_hash))'
+      )
+      .run();
+
+    const prev = await db
+      .prepare('SELECT last_viewed_ts FROM article_view_logs WHERE slug = ? AND visitor_hash = ?')
+      .bind(slug, visitorHash)
+      .first<{ last_viewed_ts: number }>();
+
+    if (prev && now - prev.last_viewed_ts < VIEW_COOLDOWN_MS) {
+      const current = await db
+        .prepare('SELECT views FROM article_views WHERE slug = ?')
+        .bind(slug)
+        .first<{ views: number }>();
+      return jsonResponse({ slug, views: current?.views ?? 0, counted: false });
+    }
+
+    await db
+      .prepare(
+        'INSERT INTO article_view_logs (slug, visitor_hash, last_viewed_ts) VALUES (?, ?, ?) ON CONFLICT(slug, visitor_hash) DO UPDATE SET last_viewed_ts = excluded.last_viewed_ts'
+      )
+      .bind(slug, visitorHash, now)
+      .run();
+
     const row = await db
       .prepare(
         'INSERT INTO article_views (slug, views) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET views = views + 1 RETURNING views'
@@ -62,7 +108,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       .bind(slug)
       .first<{ views: number }>();
 
-    return jsonResponse({ slug, views: row?.views ?? 1 });
+    return jsonResponse({ slug, views: row?.views ?? 1, counted: true });
   } catch (err) {
     console.error('[POST /api/views]', err);
     return jsonResponse({ error: 'Failed to increment views.' }, 500);

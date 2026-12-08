@@ -93,9 +93,12 @@ export function initTimeline(): void {
     monthTiles.forEach((tile) => {
       const m = Number(tile.dataset.monthTile || '1');
       const items = !group.isFuture ? group.months[String(m)] || [] : [];
+      const hasItems = items.length > 0;
       const hasMilestone = items.some((item) => item.isHighlight);
-      const isSelected = !group.isFuture && m === activeMonth;
-      tile.classList.toggle('has-items', items.length > 0);
+      const isSelected = !group.isFuture && hasItems && m === activeMonth;
+      tile.disabled = !hasItems;
+      tile.setAttribute('aria-disabled', hasItems ? 'false' : 'true');
+      tile.classList.toggle('has-items', hasItems);
       tile.classList.toggle('has-milestone', hasMilestone);
       tile.classList.toggle('is-active', isSelected);
       tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -220,7 +223,7 @@ export function initTimeline(): void {
   monthTiles.forEach((tile) => {
     tile.addEventListener('click', () => {
       const group = getGroup(activeYear);
-      if (group.isFuture) return;
+      if (group.isFuture || tile.disabled || !tile.classList.contains('has-items')) return;
       activeMonth = Number(tile.dataset.monthTile || '1');
       monthTiles.forEach((t) => {
         const active = t === tile;
@@ -228,6 +231,28 @@ export function initTimeline(): void {
         t.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       renderDetailPanel();
+    });
+  });
+
+  // Mobile year accordion & "show more" (>3 items) toggles
+  const mobileGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-year-group]'));
+  mobileGroups.forEach((groupEl) => {
+    const toggleBtn = groupEl.querySelector<HTMLButtonElement>('[data-mobile-year-toggle]');
+    toggleBtn?.addEventListener('click', () => {
+      const isOpen = groupEl.classList.toggle('is-open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const moreBtn = groupEl.querySelector<HTMLButtonElement>('[data-mobile-more-btn]');
+    moreBtn?.addEventListener('click', () => {
+      const expanded = moreBtn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !expanded;
+      moreBtn.setAttribute('aria-expanded', String(nextExpanded));
+      const total = moreBtn.dataset.total || '';
+      groupEl.querySelectorAll<HTMLElement>('.is-extra-item').forEach((card) => {
+        card.hidden = !nextExpanded;
+      });
+      moreBtn.textContent = nextExpanded ? '收起多余项 ▴' : `展开全部（共 ${total} 项）▾`;
     });
   });
 }

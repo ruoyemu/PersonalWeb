@@ -83,9 +83,17 @@
   line-height: 1.4;
 }
 
+.badge-highlight {
+  background: var(--btn-grad);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
 .badge-soft {
   background: var(--accent-soft);
   color: var(--accent-deep);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--control-border));
 }
 
 .badge-neutral {

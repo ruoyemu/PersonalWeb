@@ -32,4 +32,4 @@ export const themes: ThemeDefinition[] = [
   }
 ];
 
-export const defaultTheme = 'gemini';
+export const defaultTheme = 'anime';

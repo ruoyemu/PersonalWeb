@@ -5,10 +5,13 @@ import ThemeSwitch from './ThemeSwitch.astro';
 
 <header class="site-header" id="site-header">
   <div class="header-dock">
-    <a href="/#top" class="brand" aria-label="返回首页">
-      <img src={site.avatar} alt={`${site.name} 头像`} class="brand-avatar" width="32" height="32" />
-      <span class="brand-name">{site.name}</span>
-    </a>
+    <div class="header-left">
+      <a href="/#top" class="brand" aria-label="返回首页">
+        <img src={site.avatar} alt={`${site.name} 头像`} class="brand-avatar" width="32" height="32" />
+        <span class="brand-name">{site.name}</span>
+      </a>
+      <ThemeSwitch />
+    </div>
 
     <nav class="site-nav" aria-label="主导航">
       <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
@@ -18,7 +21,13 @@ import ThemeSwitch from './ThemeSwitch.astro';
     </nav>
 
     <div class="header-right">
-      <ThemeSwitch />
+      <a href="/login" class="nav-login-btn" id="nav-login-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span id="nav-login-label">登录</span>
+      </a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
@@ -32,6 +41,14 @@ import ThemeSwitch from './ThemeSwitch.astro';
       {nav.map((item) => (
         <a href={item.href} class="mobile-nav-link" data-section={item.id}>{item.label}</a>
       ))}
+      <div class="mobile-drawer-divider"></div>
+      <a href="/login" class="mobile-login-btn" id="mobile-login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span id="mobile-login-label">登录 / 注册</span>
+      </a>
     </div>
   </div>
 </header>

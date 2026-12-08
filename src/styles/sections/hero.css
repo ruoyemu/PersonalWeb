@@ -303,7 +303,7 @@
   border-radius: 12px;
   background: var(--accent-soft);
   border: 1px solid var(--control-border);
-  color: var(--accent-deep);
+  color: var(--ink);
   font-size: 0.84rem;
   font-weight: 600;
   transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, background 0.2s ease;
@@ -311,7 +311,7 @@
 
 .quick-chip:hover {
   border-color: var(--accent);
-  color: var(--accent-deep);
+  color: var(--ink);
   transform: translateX(2px);
 }
 
@@ -319,6 +319,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+}
+
+.quick-chip-left svg,
+.quick-chip-icon,
+.quick-chip-arrow {
+  color: var(--accent-deep);
 }
 
 /* Scroll-down arrow cue at bottom center of Hero */
@@ -377,33 +383,45 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
+  .hero-bento {
+    grid-template-columns: minmax(0, 1.12fr) minmax(240px, 0.88fr);
+    gap: 1.15rem;
+  }
+
+  .bento-visual {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 860px) {
   .hero-bento-wrap {
     min-height: auto;
-    padding: 0.75rem 0 3rem;
+    padding: 0.75rem 0 2.8rem;
   }
 
   .hero-bento {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.9rem;
   }
 
   .hero-left-col {
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .bento-identity {
-    padding: 0.3rem 0.1rem;
-    gap: 0.85rem;
+    padding: 0.25rem 0.1rem;
+    gap: 0.8rem;
   }
 
   .bento-visual {
     width: 100%;
-    max-width: 380px;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
     min-height: 0;
-    max-height: 480px;
-    aspect-ratio: 3 / 4;
+    max-height: 240px;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
   }
 
   .bento-visual-frame img {
@@ -481,29 +499,22 @@
   }
 
   .hero-sub-row {
-    grid-template-columns: 1fr;
-    gap: 0.45rem;
+    gap: 0.65rem;
   }
 
   .bento-latest,
   .bento-quick {
-    padding: 0.4rem 0.1rem;
-    gap: 0.35rem;
+    padding: 0.45rem 0.15rem;
+    gap: 0.45rem;
   }
 
   .bento-latest-title {
-    font-size: 0.94rem;
-  }
-
-  .bento-quick-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.4rem;
+    font-size: 0.92rem;
   }
 
   .quick-chip {
-    padding: 0.38rem 0.55rem;
-    font-size: 0.78rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
     border-radius: 10px;
   }
 }
