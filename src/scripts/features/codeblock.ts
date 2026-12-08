@@ -1,3 +1,5 @@
+import { copyToClipboard } from '../core/utils';
+
 const LANG_LABELS: Record<string, string> = {
   cpp: 'C++',
   'c++': 'C++',
@@ -43,31 +45,6 @@ function formatLanguage(raw: string | null): string {
   if (!raw) return 'Code';
   const key = raw.trim().toLowerCase();
   return LANG_LABELS[key] ?? raw.toUpperCase();
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // fallback below
-  }
-
-  try {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    area.remove();
-    return ok;
-  } catch {
-    return false;
-  }
 }
 
 export function initCodeBlocks(): void {
@@ -132,7 +109,7 @@ export function initCodeBlocks(): void {
               .join('\n')
           : (code?.textContent ?? pre.textContent ?? '');
 
-      const ok = await copyText(rawText);
+      const ok = await copyToClipboard(rawText);
       if (!ok) return;
 
       copyBtn.classList.add('is-copied');

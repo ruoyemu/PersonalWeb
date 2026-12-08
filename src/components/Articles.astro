@@ -24,7 +24,7 @@ const feed = allArticles.slice(1, 5);
         <p style="margin:0;color:var(--muted);">暂时还没有文章，在 <code>content/articles/</code> 新增 Markdown 文件即可自动发布 ~</p>
       </div>
     ) : (
-      <div class="articles-magazine">
+      <div class:list={['articles-magazine', { 'is-single': feed.length === 0 }]}>
         {featured && (
           <a href={`/articles/${featured.id}`} class="card card-interactive article-featured">
             <div>

@@ -1,3 +1,5 @@
+import { escapeHtml } from '../core/utils';
+
 interface TimelineItemData {
   id: string;
   date: string;
@@ -40,14 +42,6 @@ const SAKURA_PATHS =
 
 const PETAL_SVG_11 = `<svg class="ms-icon-anime" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SAKURA_PATHS}</svg>`;
 const PETAL_SVG_10 = `<svg class="ms-icon-anime" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SAKURA_PATHS}</svg>`;
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 export function initTimeline(): void {
   const root = document.getElementById('timeline');

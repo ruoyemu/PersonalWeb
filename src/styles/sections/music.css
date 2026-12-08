@@ -1,7 +1,7 @@
 .music-studio {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
-  gap: 1.35rem;
+  gap: 1.65rem;
   align-items: stretch;
 }
 
@@ -82,98 +82,9 @@
   );
 }
 
-.turntable-theme-badge,
-.vinyl-stage {
-  display: none;
-}
-
-.turntable-meta {
-  margin-top: 12.5rem;
-}
-
-.turntable-theme-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 0.24rem 0.75rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
-  color: var(--accent-deep);
-}
-
-.vinyl-stage {
-  position: relative;
-  padding: 0.4rem;
-}
-
-.vinyl-stage::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  z-index: -1;
-  filter: blur(18px);
-  opacity: 0.55;
-  transition: background 0.4s ease;
-}
-
-[data-theme="gemini"] .vinyl-stage::before {
-  background: conic-gradient(from 0deg, #4285f4, #8b5cf6, #ec4899, #38bdf8, #4285f4);
-}
-
-[data-theme="liuli"] .vinyl-stage::before {
-  background: conic-gradient(from 45deg, #1e6bb8, #2a9bb0, #7dd3fc, #38bdf8, #1e6bb8);
-}
-
-.vinyl-disc {
-  width: 152px;
-  height: 152px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at center,
-    #2d3348 0%,
-    #111521 32%,
-    #252c40 35%,
-    #111521 56%,
-    #20273b 59%,
-    #0e121d 84%,
-    #2a3247 100%
-  );
-  border: 4px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 18px 38px color-mix(in srgb, var(--shadow-tint) 22%, transparent);
-  animation: spinVinyl 10s linear infinite;
-  animation-play-state: paused;
-}
-
-.vinyl-disc.is-playing {
-  animation-play-state: running;
-}
-
-@keyframes spinVinyl {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.vinyl-label {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.25);
-}
-
 .turntable-meta {
   width: 100%;
+  margin-top: 12.5rem;
 }
 
 .player-track-top {
@@ -461,6 +372,7 @@
 .track-item.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 8px 20px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .track-play-trigger {

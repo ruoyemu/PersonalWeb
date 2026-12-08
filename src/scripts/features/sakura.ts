@@ -481,7 +481,18 @@ export function initSakuraCanvas(): void {
   if (!initialized) {
     initialized = true;
 
-    window.addEventListener('resize', resizeCanvas, { passive: true });
+    let resizeTimer: number | null = null;
+    window.addEventListener(
+      'resize',
+      () => {
+        if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          resizeTimer = null;
+          resizeCanvas();
+        }, 120);
+      },
+      { passive: true }
+    );
     document.addEventListener('visibilitychange', syncLoopState);
 
     const observer = new MutationObserver(() => {

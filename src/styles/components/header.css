@@ -58,13 +58,36 @@
 }
 
 .site-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.2rem;
   margin-left: auto;
 }
 
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--btn-grad);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.nav-indicator.is-visible {
+  opacity: 1;
+}
+
 .nav-link {
+  position: relative;
+  z-index: 1;
   padding: 0.38rem 0.88rem;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -84,10 +107,11 @@
 
 .nav-link.is-active,
 .nav-link.is-active:hover {
-  background: var(--btn-grad);
+  background: transparent;
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .header-right {
@@ -107,7 +131,15 @@
   padding: 8px;
   border-radius: 50%;
   border: 1px solid var(--control-border);
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  background: var(--accent-soft);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background: var(--btn-grad);
+  border-color: transparent;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .nav-toggle-bar {
@@ -115,7 +147,13 @@
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: var(--ink);
+  background: var(--accent-deep);
+  transition: background-color 0.2s ease;
+}
+
+.nav-toggle:hover .nav-toggle-bar,
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar {
+  background: #ffffff;
 }
 
 .mobile-drawer {
@@ -124,7 +162,7 @@
   margin: 0.5rem auto 0;
   border-radius: 22px;
   border: 1px solid var(--control-border);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 94%, var(--surface));
   backdrop-filter: blur(16px);
   box-shadow: var(--shadow-hover);
 }
@@ -133,7 +171,7 @@
   display: flex;
   flex-direction: column;
   padding: 0.65rem;
-  gap: 0.2rem;
+  gap: 0.22rem;
 }
 
 .mobile-nav-link {
@@ -142,19 +180,19 @@
   gap: 0.5rem;
   padding: 0.68rem 0.9rem;
   border-radius: 14px;
-  font-weight: 500;
-  color: var(--ink);
+  font-weight: 600;
+  color: var(--accent-deep);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .mobile-nav-link:hover {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent-deep);
 }
 
 .mobile-nav-link.is-active {
-  background: var(--accent-soft);
-  color: var(--accent-deep);
+  background: var(--btn-grad);
+  color: #ffffff;
   font-weight: 600;
 }
 

@@ -425,6 +425,11 @@
     gap: 0.45rem;
   }
 
+  #fp-equalizer,
+  .fp-equalizer {
+    display: none;
+  }
+
   .bento-player-title {
     font-size: 0.86rem;
   }

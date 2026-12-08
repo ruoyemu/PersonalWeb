@@ -1,5 +1,12 @@
+let revealObserver: IntersectionObserver | null = null;
+
 export function initReveal(): void {
-  const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+
+  const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)'));
   if (!revealEls.length) return;
 
   if ('IntersectionObserver' in window) {
@@ -14,6 +21,7 @@ export function initReveal(): void {
       },
       { threshold: 0.08 }
     );
+    revealObserver = obs;
     revealEls.forEach((el) => obs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));

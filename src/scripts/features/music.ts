@@ -42,7 +42,8 @@ const state = {
   synthId: null as number | null,
   audioCtx: null as AudioContext | null,
   masterGain: null as GainNode | null,
-  htmlAudio: typeof Audio !== 'undefined' ? new Audio() : null
+  htmlAudio: typeof Audio !== 'undefined' ? new Audio() : null,
+  audioEventsBound: false
 };
 
 function applyVolumeToEngines() {
@@ -111,7 +112,6 @@ function syncAllPlayerUI() {
   const artistEl = document.getElementById('player-track-artist');
   const iconPlay = document.getElementById('icon-play');
   const iconPause = document.getElementById('icon-pause');
-  const vinyl = document.getElementById('vinyl-disc');
   const eq = document.getElementById('player-equalizer');
   const volOn = document.getElementById('icon-vol-on');
   const volOff = document.getElementById('icon-vol-off');
@@ -119,13 +119,16 @@ function syncAllPlayerUI() {
   const volPct = document.getElementById('player-volume-pct');
 
   const isSilent = state.isMuted || state.volume === 0;
+  const activeDur =
+    t.audioUrl && state.htmlAudio && Number.isFinite(state.htmlAudio.duration) && state.htmlAudio.duration > 0
+      ? state.htmlAudio.duration
+      : t.durationSec;
   if (tagEl) tagEl.textContent = t.playlistTag;
   if (titleEl) titleEl.textContent = t.title;
   if (artistEl) artistEl.textContent = t.artist;
-  syncProgressUI(state.elapsed, t.durationSec);
+  syncProgressUI(state.elapsed, activeDur);
   if (iconPlay) iconPlay.hidden = state.isPlaying;
   if (iconPause) iconPause.hidden = !state.isPlaying;
-  if (vinyl) vinyl.classList.toggle('is-playing', state.isPlaying);
   if (eq) eq.classList.toggle('is-playing', state.isPlaying);
   if (volOn) volOn.hidden = isSilent;
   if (volOff) volOff.hidden = !isSilent;
@@ -203,6 +206,12 @@ function startTrack() {
   syncAllPlayerUI();
 
   if (t.audioUrl && state.htmlAudio) {
+    if (!state.audioEventsBound) {
+      state.audioEventsBound = true;
+      state.htmlAudio.addEventListener('ended', () => {
+        if (state.isPlaying) selectTrack(getNextIndex(false), true);
+      });
+    }
     const resolvedUrl = new URL(t.audioUrl, window.location.href).href;
     if (state.htmlAudio.src !== resolvedUrl) {
       state.htmlAudio.src = resolvedUrl;
@@ -214,10 +223,12 @@ function startTrack() {
     state.htmlAudio.play().catch(() => {});
     state.timerId = window.setInterval(() => {
       if (!state.htmlAudio) return;
-      const dur = state.htmlAudio.duration || t.durationSec;
+      const dur =
+        Number.isFinite(state.htmlAudio.duration) && state.htmlAudio.duration > 0
+          ? state.htmlAudio.duration
+          : t.durationSec;
       state.elapsed = state.htmlAudio.currentTime;
       syncProgressUI(state.elapsed, dur);
-      if (state.htmlAudio.ended) selectTrack(getNextIndex(false), true);
     }, 300);
     return;
   }
@@ -327,11 +338,15 @@ export function initMusicPlayer(): void {
       const t = state.tracks[state.index];
       if (!t || !seekEl) return;
       const pct = Number(seekEl.value);
-      state.elapsed = (pct / 100) * t.durationSec;
-      if (t.audioUrl && state.htmlAudio?.duration) {
-        state.htmlAudio.currentTime = (pct / 100) * state.htmlAudio.duration;
+      const dur =
+        t.audioUrl && state.htmlAudio && Number.isFinite(state.htmlAudio.duration) && state.htmlAudio.duration > 0
+          ? state.htmlAudio.duration
+          : t.durationSec;
+      state.elapsed = (pct / 100) * dur;
+      if (t.audioUrl && state.htmlAudio && Number.isFinite(state.htmlAudio.duration) && state.htmlAudio.duration > 0) {
+        state.htmlAudio.currentTime = state.elapsed;
       }
-      syncProgressUI(state.elapsed, t.durationSec);
+      syncProgressUI(state.elapsed, dur);
     });
 
     rootEl.querySelectorAll<HTMLButtonElement>('[data-play-index]').forEach((btn) => {

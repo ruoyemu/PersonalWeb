@@ -78,3 +78,42 @@ export function initArticleToc(): void {
 
   headings.forEach((h) => tocObserver?.observe(h));
 }
+
+export function initArticleViews(): void {
+  const el = document.querySelector<HTMLElement>('[data-view-slug]');
+  if (!el || el.dataset.viewsSynced === '1') return;
+  el.dataset.viewsSynced = '1';
+
+  const slug = el.dataset.viewSlug || '';
+  const baseViews = Number(el.dataset.baseViews || '0') || 0;
+  if (!slug) return;
+
+  const sessionKey = `blog-viewed-${slug}`;
+  let alreadyViewed = false;
+  try {
+    alreadyViewed = sessionStorage.getItem(sessionKey) === '1';
+  } catch {}
+
+  const request = alreadyViewed
+    ? fetch(`/api/views?slug=${encodeURIComponent(slug)}`)
+    : fetch('/api/views', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug })
+      });
+
+  request
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { views?: number } | null) => {
+      if (!data || typeof data.views !== 'number') return;
+      el.textContent = String(baseViews + data.views);
+      if (!alreadyViewed) {
+        try {
+          sessionStorage.setItem(sessionKey, '1');
+        } catch {}
+      }
+    })
+    .catch(() => {
+      // Silently keep static count when running local astro dev without D1
+    });
+}

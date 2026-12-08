@@ -150,10 +150,11 @@
 @media (max-width: 900px) {
   .connect-banner {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 
   .side-art {
-    position: static;
+    position: relative;
     width: 100%;
     max-width: 360px;
     margin-inline: auto;
@@ -163,6 +164,25 @@
 }
 
 @media (max-width: 560px) {
+  .connect-bento-grid {
+    gap: 0.65rem;
+  }
+
+  .contact-tile {
+    padding: 0.9rem 0.95rem;
+    border-radius: 16px;
+  }
+
+  .contact-card-head {
+    font-size: 0.9rem;
+  }
+
+  .contact-handle {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 400px) {
   .connect-bento-grid {
     grid-template-columns: 1fr;
   }

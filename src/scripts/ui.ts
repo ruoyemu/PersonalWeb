@@ -4,7 +4,7 @@ import { initReveal } from './features/reveal';
 import { initTimeline } from './features/timeline';
 import { initMusicPlayer } from './features/music';
 import { initContact } from './features/contact';
-import { initArticleFilters, initArticleToc } from './features/articles';
+import { initArticleFilters, initArticleToc, initArticleViews } from './features/articles';
 import { initCodeBlocks } from './features/codeblock';
 import { initComments } from './features/comments';
 import { initSakuraCanvas } from './features/sakura';
@@ -18,14 +18,11 @@ function boot(): void {
   initContact();
   initArticleFilters();
   initArticleToc();
+  initArticleViews();
   initCodeBlocks();
   initComments();
   initSakuraCanvas();
 }
 
+// Astro ClientRouter dispatches astro:page-load on initial load and after every navigation
 document.addEventListener('astro:page-load', boot);
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot);
-} else {
-  boot();
-}

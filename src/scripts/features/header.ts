@@ -1,14 +1,104 @@
+let headerAbortController: AbortController | null = null;
+
+// Constant sliding velocity for the desktop nav indicator (pixels per second)
+const INDICATOR_SPEED_PX_PER_SEC = 520;
+
 export function initHeaderAndScroll(): void {
+  if (headerAbortController) {
+    headerAbortController.abort();
+    headerAbortController = null;
+  }
+
+  const ac = new AbortController();
+  const { signal } = ac;
+  headerAbortController = ac;
+
   const header = document.getElementById('site-header');
   const progress = document.getElementById('page-progress');
   const backToTop = document.getElementById('back-to-top');
   const scrollHint = document.getElementById('hero-scroll-hint');
+  const indicator = document.getElementById('nav-indicator');
+  const desktopNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav .nav-link'));
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link, .mobile-nav-link'));
   const sections = ['about', 'music', 'articles', 'timeline', 'connect']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
 
-  function onScroll() {
+  let currentActiveId = '';
+  let lockedTargetId: string | null = null;
+  let idleUnlockTimer: number | null = null;
+  let maxUnlockTimer: number | null = null;
+  let hasPlacedIndicator = false;
+
+  function clearLockTimers(): void {
+    if (idleUnlockTimer !== null) {
+      window.clearTimeout(idleUnlockTimer);
+      idleUnlockTimer = null;
+    }
+    if (maxUnlockTimer !== null) {
+      window.clearTimeout(maxUnlockTimer);
+      maxUnlockTimer = null;
+    }
+  }
+
+  function unlockTarget(): void {
+    clearLockTimers();
+    lockedTargetId = null;
+  }
+
+  function scheduleIdleUnlock(delayMs = 150): void {
+    if (idleUnlockTimer !== null) window.clearTimeout(idleUnlockTimer);
+    idleUnlockTimer = window.setTimeout(() => {
+      unlockTarget();
+    }, delayMs);
+  }
+
+  signal.addEventListener('abort', clearLockTimers);
+
+  function moveIndicator(targetId: string, immediate = false): void {
+    if (!indicator) return;
+    const targetLink = desktopNavLinks.find((link) => link.dataset.section === targetId);
+
+    if (!targetLink || targetLink.offsetWidth === 0) {
+      indicator.classList.remove('is-visible');
+      hasPlacedIndicator = false;
+      return;
+    }
+
+    const targetX = targetLink.offsetLeft;
+    const targetW = targetLink.offsetWidth;
+
+    if (immediate || !hasPlacedIndicator) {
+      indicator.style.transition = 'opacity 0.2s ease';
+      indicator.style.transform = `translate3d(${targetX}px, 0, 0)`;
+      indicator.style.width = `${targetW}px`;
+      void indicator.offsetWidth;
+      indicator.classList.add('is-visible');
+      hasPlacedIndicator = true;
+      return;
+    }
+
+    const matrix = new DOMMatrix(window.getComputedStyle(indicator).transform);
+    const currentX = Number.isFinite(matrix.m41) ? matrix.m41 : targetX;
+    const distance = Math.abs(targetX - currentX);
+    const durationMs = Math.max(80, Math.round((distance / INDICATOR_SPEED_PX_PER_SEC) * 1000));
+
+    indicator.style.transition = `transform ${durationMs}ms linear, width ${durationMs}ms linear, opacity 0.2s ease`;
+    indicator.style.transform = `translate3d(${targetX}px, 0, 0)`;
+    indicator.style.width = `${targetW}px`;
+    indicator.classList.add('is-visible');
+  }
+
+  function setActiveSection(nextId: string, immediate = false): void {
+    if (nextId === currentActiveId && !immediate) return;
+    currentActiveId = nextId;
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.section === nextId);
+    });
+    moveIndicator(nextId, immediate);
+  }
+
+  function onScroll(): void {
     const scrollY = window.scrollY || window.pageYOffset;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, (scrollY / docH) * 100) : 0;
@@ -18,42 +108,121 @@ export function initHeaderAndScroll(): void {
     if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 360);
     if (scrollHint) scrollHint.classList.toggle('is-hidden', scrollY > 24);
 
+    if (lockedTargetId !== null) {
+      scheduleIdleUnlock(160);
+      return;
+    }
+
     if (sections.length > 0) {
       let activeId = '';
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 160) activeId = sec.id;
+      if (docH > 0 && scrollY >= docH - 8) {
+        activeId = sections[sections.length - 1].id;
+      } else {
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) activeId = sec.id;
+        }
       }
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.dataset.section === activeId);
-      });
+      setActiveSection(activeId);
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  function onScrollEnd(): void {
+    if (lockedTargetId !== null) {
+      unlockTarget();
+    }
+  }
+
+  function onUserInteract(): void {
+    if (lockedTargetId !== null) {
+      unlockTarget();
+    }
+  }
+
+  function onResize(): void {
+    if (currentActiveId) {
+      moveIndicator(currentActiveId, true);
+    }
+  }
+
+  desktopNavLinks.forEach((link) => {
+    link.addEventListener(
+      'click',
+      (e) => {
+        const targetId = link.dataset.section || '';
+        if (!targetId) return;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          clearLockTimers();
+          lockedTargetId = targetId;
+          setActiveSection(targetId);
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try {
+            window.history.replaceState(null, '', `#${targetId}`);
+          } catch (_) {}
+          scheduleIdleUnlock(240);
+          maxUnlockTimer = window.setTimeout(unlockTarget, 2600);
+        }
+      },
+      { signal }
+    );
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
+  window.addEventListener('scrollend', onScrollEnd, { passive: true, signal });
+  window.addEventListener('wheel', onUserInteract, { passive: true, signal });
+  window.addEventListener('touchstart', onUserInteract, { passive: true, signal });
+  window.addEventListener('resize', onResize, { passive: true, signal });
+
   onScroll();
 
-  if (backToTop && backToTop.dataset.bound !== '1') {
-    backToTop.dataset.bound = '1';
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  if (backToTop) {
+    backToTop.addEventListener(
+      'click',
+      () => {
+        unlockTarget();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      { signal }
+    );
   }
 
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
-  if (navToggle && mobileDrawer && navToggle.dataset.bound !== '1') {
-    navToggle.dataset.bound = '1';
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      mobileDrawer.hidden = expanded;
-    });
+  if (navToggle && mobileDrawer) {
+    navToggle.addEventListener(
+      'click',
+      () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+        mobileDrawer.hidden = expanded;
+      },
+      { signal }
+    );
 
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        mobileDrawer.hidden = true;
-      });
+    document.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link').forEach((link) => {
+      link.addEventListener(
+        'click',
+        (e) => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          mobileDrawer.hidden = true;
+          const targetId = link.dataset.section || '';
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            e.preventDefault();
+            clearLockTimers();
+            lockedTargetId = targetId;
+            setActiveSection(targetId);
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            try {
+              window.history.replaceState(null, '', `#${targetId}`);
+            } catch (_) {}
+            scheduleIdleUnlock(240);
+            maxUnlockTimer = window.setTimeout(unlockTarget, 2600);
+          }
+        },
+        { signal }
+      );
     });
   }
 }

@@ -11,6 +11,7 @@ import ThemeSwitch from './ThemeSwitch.astro';
     </a>
 
     <nav class="site-nav" aria-label="主导航">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       {nav.map((item) => (
         <a href={item.href} class="nav-link" data-section={item.id}>{item.label}</a>
       ))}

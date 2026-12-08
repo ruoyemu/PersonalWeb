@@ -29,13 +29,17 @@ const { title = site.title, description = site.description } = Astro.props;
       function applySavedTheme() {
         try {
           const saved = localStorage.getItem('blog-theme');
+          let resolved = document.documentElement.getAttribute('data-theme') || 'gemini';
           if (saved === 'anime' || saved === 'gemini') {
-            document.documentElement.setAttribute('data-theme', saved);
+            resolved = saved;
           } else if (saved === 'iroha' || saved === 'liuli' || saved === 'macaron') {
-            document.documentElement.setAttribute('data-theme', 'anime');
+            resolved = 'anime';
           } else if (saved === 'warm') {
-            document.documentElement.setAttribute('data-theme', 'gemini');
+            resolved = 'gemini';
           }
+          document.documentElement.setAttribute('data-theme', resolved);
+          const meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', resolved === 'anime' ? '#fdf5f9' : '#f0f4f9');
         } catch (_) {}
       }
       applySavedTheme();
