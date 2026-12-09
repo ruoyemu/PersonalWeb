@@ -5,10 +5,10 @@
 }
 
 .footer-card {
-  padding: 2rem 0 0;
+  position: relative;
+  padding: 2.15rem 0 0;
   background: transparent;
   border: none;
-  border-top: 1px solid var(--line);
   border-radius: 0;
   box-shadow: none;
   display: grid;
@@ -19,6 +19,22 @@
   align-items: center;
   column-gap: 1.5rem;
   row-gap: 0.55rem;
+}
+
+.footer-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 42%, var(--control-border)) 25%,
+    color-mix(in srgb, var(--accent-2) 42%, var(--control-border)) 75%,
+    transparent 100%
+  );
 }
 
 .footer-nav {

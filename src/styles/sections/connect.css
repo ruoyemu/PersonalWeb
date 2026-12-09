@@ -77,24 +77,32 @@
 }
 
 .contact-tile {
-  padding: 1.1rem 1.2rem;
+  padding: 1.15rem 1.25rem;
   border-radius: 18px;
   border: 1px solid var(--control-border);
-  background: color-mix(in srgb, var(--accent-soft) 68%, var(--surface));
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--accent-soft) 66%, var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: 0.48rem;
   text-align: left;
-  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .contact-tile:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: var(--shadow-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--shadow-hover);
+}
+
+.contact-tile:active {
+  transform: translateY(-1px);
+  transition-duration: 0.1s;
 }
 
 .contact-tile-top {

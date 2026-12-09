@@ -17,19 +17,21 @@ html {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 body {
   margin: 0;
   font-family: var(--font);
   font-size: 15.5px;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--ink);
   background-color: var(--bg);
   background-image: var(--pattern-url);
   background-size: var(--pattern-size);
   background-repeat: repeat;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
