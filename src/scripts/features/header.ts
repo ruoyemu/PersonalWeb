@@ -21,7 +21,7 @@ export function initHeaderAndScroll(): void {
   const indicator = document.getElementById('nav-indicator');
   const desktopNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav .nav-link'));
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link, .mobile-nav-link'));
-  const sections = ['about', 'music', 'articles', 'timeline', 'connect']
+  const sections = ['about', 'timeline', 'music', 'articles', 'connect']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
 

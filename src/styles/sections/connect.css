@@ -153,6 +153,10 @@
     gap: 1.75rem;
   }
 
+  .connect-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
   .side-art {
     position: relative;
     width: 100%;
@@ -179,11 +183,5 @@
 
   .contact-handle {
     font-size: 0.78rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .connect-bento-grid {
-    grid-template-columns: 1fr;
   }
 }
