@@ -263,7 +263,7 @@ function populateParticles(): void {
 
 function resizeCanvas(): void {
   if (!canvasEl || !ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   width = window.innerWidth;
   height = window.innerHeight;
   canvasEl.width = Math.floor(width * dpr);

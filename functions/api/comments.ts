@@ -1,4 +1,4 @@
-import { getSessionUser } from '../_auth';
+import { getSessionUser, isSameOrigin } from '../_auth';
 import { formatUtc8Now, isValidSlug, jsonResponse, type PagesContext } from '../_types';
 
 const MAX_COMMENT_LENGTH = 1000;
@@ -118,6 +118,9 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -203,6 +206,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestPatch(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -239,6 +245,9 @@ export async function onRequestPatch(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestDelete(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);

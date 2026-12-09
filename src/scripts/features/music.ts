@@ -42,7 +42,12 @@ const state = {
   synthId: null as number | null,
   audioCtx: null as AudioContext | null,
   masterGain: null as GainNode | null,
-  htmlAudio: typeof Audio !== 'undefined' ? new Audio() : null,
+  htmlAudio: (() => {
+    if (typeof Audio === 'undefined') return null;
+    const audio = new Audio();
+    audio.preload = 'none';
+    return audio;
+  })(),
   audioEventsBound: false
 };
 

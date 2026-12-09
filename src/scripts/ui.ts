@@ -10,6 +10,25 @@ import { initComments } from './features/comments';
 import { initAuth } from './features/auth';
 import { initSakuraCanvas } from './features/sakura';
 
+let canvasBooted = false;
+
+function scheduleCanvasInit(): void {
+  if (canvasBooted) {
+    initSakuraCanvas();
+    return;
+  }
+  canvasBooted = true;
+  const start = () => initSakuraCanvas();
+  const ric = window.requestIdleCallback as
+    | ((cb: () => void, opts?: { timeout: number }) => number)
+    | undefined;
+  if (typeof ric === 'function') {
+    ric(start, { timeout: 220 });
+  } else {
+    globalThis.setTimeout(start, 120);
+  }
+}
+
 function boot(): void {
   initThemeSwitch();
   initHeaderAndScroll();
@@ -24,7 +43,7 @@ function boot(): void {
   initCodeBlocks();
   initAuth();
   initComments();
-  initSakuraCanvas();
+  scheduleCanvasInit();
 }
 
 // Astro ClientRouter dispatches astro:page-load on initial load and after every navigation

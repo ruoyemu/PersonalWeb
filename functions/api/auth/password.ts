@@ -1,7 +1,11 @@
-import { getSessionUser, hashPassword, verifyPassword } from '../../_auth';
+import { getSessionUser, hashPassword, isSameOrigin, readSessionToken, verifyPassword } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
+
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -55,6 +59,15 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       .prepare('UPDATE users SET password_hash = ? WHERE id = ?')
       .bind(nextHash, user.id)
       .run();
+
+    // Invalidate other sessions of this user while keeping the current session active
+    const currentToken = readSessionToken(context.request);
+    if (currentToken) {
+      await db
+        .prepare('DELETE FROM sessions WHERE user_id = ? AND token != ?')
+        .bind(user.id, currentToken)
+        .run();
+    }
 
     return jsonResponse({ ok: true });
   } catch (err) {

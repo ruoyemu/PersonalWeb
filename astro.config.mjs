@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://elaina.blog',
+  site: 'https://majoelaina.top',
   output: 'static',
   markdown: {
     shikiConfig: {
@@ -14,6 +14,6 @@ export default defineConfig({
   },
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'viewport'
+    defaultStrategy: 'hover'
   }
 });

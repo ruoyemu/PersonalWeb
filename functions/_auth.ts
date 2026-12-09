@@ -113,9 +113,24 @@ export function buildClearSessionCookie(request: Request): string {
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
 }
 
+export function isSameOrigin(request: Request): boolean {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  try {
+    return new URL(origin).origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
+}
+
 export async function createSession(db: D1Database, userId: string): Promise<string> {
   const token = randomToken(32);
-  const expiresAt = Date.now() + SESSION_MAX_AGE_SEC * 1000;
+  const now = Date.now();
+  const expiresAt = now + SESSION_MAX_AGE_SEC * 1000;
+  // Opportunistically prune expired sessions to keep the table lean
+  try {
+    await db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now).run();
+  } catch (_) {}
   await db
     .prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)')
     .bind(token, userId, expiresAt)

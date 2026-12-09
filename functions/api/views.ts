@@ -94,6 +94,14 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       return jsonResponse({ slug, views: current?.views ?? 0, counted: false });
     }
 
+    // Opportunistically prune old view dedup logs (> 24h) to keep table small
+    try {
+      await db
+        .prepare('DELETE FROM article_view_logs WHERE last_viewed_ts < ?')
+        .bind(now - 24 * 60 * 60 * 1000)
+        .run();
+    } catch (_) {}
+
     await db
       .prepare(
         'INSERT INTO article_view_logs (slug, visitor_hash, last_viewed_ts) VALUES (?, ?, ?) ON CONFLICT(slug, visitor_hash) DO UPDATE SET last_viewed_ts = excluded.last_viewed_ts'

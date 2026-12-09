@@ -1,7 +1,11 @@
-import { buildSessionCookie, createSession, hashPassword, randomToken } from '../../_auth';
+import { buildSessionCookie, createSession, hashPassword, isSameOrigin, randomToken } from '../../_auth';
 import { formatUtc8Now, jsonResponse, type PagesContext } from '../../_types';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
+
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -28,7 +32,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     return jsonResponse({ error: '密码长度需为 6-64 位' }, 400);
   }
 
-  const adminName = (context.env.ADMIN_USERNAME || '').trim();
+  const adminName = (context.env.ADMIN_USERNAME || 'Elaina').trim();
   if (adminName && username.toLowerCase() === adminName.toLowerCase()) {
     return jsonResponse({ error: '用户名已存在' }, 409);
   }

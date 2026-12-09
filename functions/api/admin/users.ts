@@ -1,4 +1,4 @@
-import { getSessionUser, hashPassword } from '../../_auth';
+import { getSessionUser, hashPassword, isSameOrigin } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 
 interface UserRow {
@@ -38,6 +38,9 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestPatch(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -87,6 +90,9 @@ export async function onRequestPatch(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestDelete(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);

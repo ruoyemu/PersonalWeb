@@ -3,11 +3,16 @@ import {
   buildSessionCookie,
   constantTimeEqual,
   createSession,
+  isSameOrigin,
   verifyPassword
 } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
+
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);
@@ -29,8 +34,8 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   try {
     // 1. Check Cloudflare environment secret for Site Owner (Admin)
-    const adminUser = (context.env.ADMIN_USERNAME || '').trim();
-    const adminPass = context.env.ADMIN_PASSWORD || '';
+    const adminUser = (context.env.ADMIN_USERNAME || 'Elaina').trim();
+    const adminPass = (context.env.ADMIN_PASSWORD || '').trim();
     if (adminUser && adminPass && username.toLowerCase() === adminUser.toLowerCase()) {
       if (!constantTimeEqual(password, adminPass)) {
         return jsonResponse({ error: '用户名或密码错误' }, 401);
