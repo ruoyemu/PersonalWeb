@@ -18,7 +18,7 @@ export function constantTimeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-const SESSION_COOKIE = 'iroha_session';
+const SESSION_COOKIE = 'elaina_session';
 const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30 days
 const PBKDF2_ITERATIONS = 100000;
 
@@ -141,7 +141,7 @@ export async function getSessionUser(request: Request, env: Env): Promise<AuthUs
   }
 
   if (session.user_id === ADMIN_USER_ID) {
-    const adminName = (env.ADMIN_USERNAME || 'Iroha').trim();
+    const adminName = (env.ADMIN_USERNAME || 'Elaina').trim();
     return { id: ADMIN_USER_ID, username: adminName, nickname: adminName, role: 'admin' };
   }
 

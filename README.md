@@ -1,4 +1,4 @@
-# Iroha的世界
+# Elaina的世界
 
 欢迎抵达我的次元空间。基于 Astro 5 内容集合架构构建的纯静态个人博客，支持双主题无缝切换、本地音乐播放、日历时间线与 RSS 订阅。
 
@@ -54,7 +54,7 @@ npm run preview   # 本地预览构建产物
 
 ## 贡献者 · Contributors
 
-- **[Iroha (@ruoyemu)](https://github.com/ruoyemu)** — 站点作者、内容与视觉构思
+- **[Elaina (@ruoyemu)](https://github.com/ruoyemu)** — 站点作者、内容与视觉构思
 - **[Gemini](https://github.com/apps/gemini-code-assist)** — AI 结对编程与界面/交互协作开发
 
 ## 致谢

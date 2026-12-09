@@ -12,7 +12,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
-  const origin = (astroSite?.toString() || 'https://iroha.blog').replace(/\/$/, '');
+  const origin = (astroSite?.toString() || 'https://elaina.blog').replace(/\/$/, '');
   const articles = await getAllArticles();
 
   const itemsXml = articles
