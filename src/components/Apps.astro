@@ -28,7 +28,7 @@ const liveCount = apps.items.filter((item) => isSafeHref((item.href || '').trim(
       <div class="apps-head-meta">
         <span class="apps-count-pill">
           <span class={`apps-count-dot ${liveCount > 0 ? 'is-live' : ''}`} aria-hidden="true"></span>
-          {liveCount > 0 ? `${liveCount} 个运行中 · 共 ${apps.items.length} 项` : `已规划 ${apps.items.length} 个自制应用`}
+          {liveCount > 0 ? `${liveCount} 座传送阵已开启 · 共 ${apps.items.length} 项` : `已收录 ${apps.items.length} 件魔导具蓝图`}
         </span>
       </div>
     </div>
@@ -151,9 +151,9 @@ const liveCount = apps.items.filter((item) => isSafeHref((item.href || '').trim(
             )}
 
             <div class="app-card-footer">
-              <span class="app-host" title={isLive ? href : undefined}>{isLive ? host : '即将开放入口'}</span>
+              <span class="app-host" title={isLive ? href : undefined}>{isLive ? host : '传送阵构筑中'}</span>
               <span class="app-cta">
-                {isLive ? '立即前往 ↗' : '敬请期待'}
+                {isLive ? '开启传送 ↗' : '敬请期待 ✦'}
               </span>
             </div>
           </Tag>
