@@ -212,13 +212,6 @@
   color: var(--ink);
 }
 
-.auth-user-sub {
-  margin: 0.1rem 0 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-}
-
 .auth-pwd-section {
   border-radius: 16px;
   border: 1px solid var(--control-border);

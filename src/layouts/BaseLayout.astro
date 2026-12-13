@@ -25,11 +25,10 @@ const { title = site.title, description = site.description } = Astro.props;
     <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href="/rss.xml" />
     <ClientRouter />
     <script is:inline>
-      document.documentElement.classList.add('js');
-      function applySavedTheme() {
+      function resolveSavedTheme(doc) {
+        let resolved = doc.documentElement.getAttribute('data-theme') || 'anime';
         try {
           const saved = localStorage.getItem('blog-theme');
-          let resolved = document.documentElement.getAttribute('data-theme') || 'anime';
           if (saved === 'anime' || saved === 'gemini') {
             resolved = saved;
           } else if (saved === 'iroha' || saved === 'liuli' || saved === 'macaron') {
@@ -37,15 +36,24 @@ const { title = site.title, description = site.description } = Astro.props;
           } else if (saved === 'warm') {
             resolved = 'gemini';
           }
-          document.documentElement.setAttribute('data-theme', resolved);
-          const meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', resolved === 'anime' ? '#fdf5f9' : '#f0f4f9');
         } catch (_) {}
+        return resolved;
       }
-      applySavedTheme();
+      function applyThemeToDoc(doc) {
+        const resolved = resolveSavedTheme(doc);
+        doc.documentElement.classList.add('js');
+        doc.documentElement.setAttribute('data-theme', resolved);
+        const meta = doc.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', resolved === 'anime' ? '#fdf5f9' : '#f0f4f9');
+      }
+      applyThemeToDoc(document);
+      document.addEventListener('astro:before-swap', (event) => {
+        if (event && event.newDocument) {
+          applyThemeToDoc(event.newDocument);
+        }
+      });
       document.addEventListener('astro:after-swap', () => {
-        document.documentElement.classList.add('js');
-        applySavedTheme();
+        applyThemeToDoc(document);
       });
     </script>
   </head>

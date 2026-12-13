@@ -17,11 +17,10 @@ export function initHeaderAndScroll(): void {
   const brand = header?.querySelector<HTMLAnchorElement>('.brand') || null;
   const progress = document.getElementById('page-progress');
   const backToTop = document.getElementById('back-to-top');
-  const scrollHint = document.getElementById('hero-scroll-hint');
   const indicator = document.getElementById('nav-indicator');
   const desktopNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav .nav-link'));
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link, .mobile-nav-link'));
-  const sections = ['about', 'timeline', 'music', 'articles', 'apps', 'connect']
+  const sections = ['about', 'timeline', 'articles', 'apps', 'connect']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
 
@@ -110,7 +109,6 @@ export function initHeaderAndScroll(): void {
     if (progress) progress.style.width = `${pct}%`;
     if (header) header.classList.toggle('is-scrolled', scrollY > 12);
     if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 360);
-    if (scrollHint) scrollHint.classList.toggle('is-hidden', scrollY > 24);
 
     if (lockedTargetId !== null) {
       scheduleIdleUnlock(160);

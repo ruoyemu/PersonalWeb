@@ -128,7 +128,7 @@ export function initComments(): void {
       if (userNameEl) {
         userNameEl.innerHTML =
           user.role === 'admin'
-            ? `${escapeHtml(display)} <span class="admin-badge">站长</span>`
+            ? `${escapeHtml(display)} <span class="admin-badge">旅人</span>`
             : escapeHtml(display);
       }
       if (userAvatarEl) userAvatarEl.textContent = display.trim().charAt(0).toUpperCase();
@@ -188,7 +188,7 @@ export function initComments(): void {
     listContainer.innerHTML = orderedItems
       .map((c) => {
         const initial = escapeHtml((c.author || '匿').trim().charAt(0).toUpperCase());
-        const ownerBadge = c.isAdmin ? `<span class="admin-badge">站长</span>` : '';
+        const ownerBadge = c.isAdmin ? `<span class="admin-badge">旅人</span>` : '';
         const pinBadge = c.isPinned ? `<span class="comment-pin-badge">置顶</span>` : '';
 
         const repliesHtml =
@@ -196,7 +196,7 @@ export function initComments(): void {
             ? `<ul class="comment-replies">${c.replies
                 .map((r) => {
                   const rInit = escapeHtml((r.author || '匿').trim().charAt(0).toUpperCase());
-                  const rOwnerBadge = r.isAdmin ? `<span class="admin-badge">站长</span>` : '';
+                  const rOwnerBadge = r.isAdmin ? `<span class="admin-badge">旅人</span>` : '';
                   const replyToHtml = r.replyTo
                     ? `<span class="comment-reply-target">回复 @${escapeHtml(r.replyTo)}</span>`
                     : '';

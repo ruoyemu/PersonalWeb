@@ -7,7 +7,7 @@ const articles = await getAllArticles();
 const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
 ---
 
-<BaseLayout title={`全部文章 · ${site.title}`}>
+<BaseLayout title={`全部游记 · ${site.title}`}>
   <section class="archive-page">
     <div class="wrap">
       <div class="archive-topbar">
@@ -16,8 +16,8 @@ const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.c
 
       <div class="editorial-head">
         <div>
-          <span class="editorial-eyebrow">ARCHIVE · 全部文章</span>
-          <h1 class="section-title">全部文章 ({articles.length})</h1>
+          <span class="editorial-eyebrow">ARCHIVE · 全部见闻</span>
+          <h1 class="section-title">全部旅途游记 ({articles.length})</h1>
         </div>
       </div>
 
@@ -57,7 +57,7 @@ const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.c
               <p class="article-card-summary">{article.data.description}</p>
               <div class="article-card-footer">
                 <span>👁 <span data-views-list-slug={article.id} data-base-views={article.data.views}>{article.data.views}</span> 次阅读</span>
-                <span>开始阅读 →</span>
+                <span>翻开阅读 →</span>
               </div>
             </a>
           ))}

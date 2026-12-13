@@ -7,6 +7,7 @@ import {
   verifyPassword
 } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
+import { setAdminPresence } from '../presence';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   if (!isSameOrigin(context.request)) {
@@ -41,6 +42,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         return jsonResponse({ error: '用户名或密码错误' }, 401);
       }
       const token = await createSession(db, ADMIN_USER_ID);
+      try {
+        await setAdminPresence(db, true);
+      } catch (_) {}
       const res = jsonResponse({
         user: { id: ADMIN_USER_ID, username: adminUser, nickname: adminUser, role: 'admin' }
       });

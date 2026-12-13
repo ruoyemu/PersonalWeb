@@ -20,8 +20,6 @@
   --glow-1: rgba(244, 114, 182, 0.14);
   --glow-2: rgba(251, 113, 133, 0.12);
   --glow-3: rgba(249, 168, 212, 0.12);
-  --pattern-url: none;
-  --pattern-size: 280px;
   --shadow: 0 10px 30px color-mix(in srgb, var(--shadow-tint) 9%, transparent);
   --shadow-hover: 0 18px 38px color-mix(in srgb, var(--shadow-tint) 15%, transparent);
 }

@@ -178,31 +178,6 @@
   margin-bottom: 0;
 }
 
-.interest-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  padding-top: 1.2rem;
-  border-top: 1px dashed var(--control-border);
-}
-
-.interest-tag {
-  padding: 0.34rem 0.85rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--control-border);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent-deep);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.interest-tag:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 16%, transparent);
-}
-
 @media (max-width: 860px) {
   .about-spread {
     grid-template-columns: 1fr;
@@ -217,5 +192,14 @@
 
   .about-art img[data-theme-only="anime"] {
     object-position: center 18%;
+  }
+
+  .about-content-card {
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-content-card .prose {
+    margin-inline: auto;
   }
 }

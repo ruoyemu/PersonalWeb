@@ -131,17 +131,6 @@
   flex-shrink: 0;
 }
 
-.contact-group-pill {
-  font-size: 0.72rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .contact-handle {
   font-family: var(--font-mono);
   font-size: 0.85rem;

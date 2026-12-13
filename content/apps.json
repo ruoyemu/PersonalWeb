@@ -1,43 +1,43 @@
 {
-  "eyebrow": "ATELIER · 魔女工坊",
-  "title": "魔女工坊与次元传送门",
-  "subtitle": "收录旅途中亲手炼成的赛博魔导具与异界入口，轻点即可开启传送",
+  "eyebrow": "SATCHEL · 旅人行囊",
+  "title": "随身行囊与奇物传送门",
+  "subtitle": "旅途中亲手炼成的随身小工具与异界入口，轻点即可开启传送",
   "items": [
     {
       "id": "intel-hub",
-      "name": "星轨情报中心",
-      "enName": "ARCANE RADAR",
-      "category": "情报观测",
+      "name": "星轨情报站",
+      "enName": "STARLIGHT RADAR",
+      "category": "风向观测",
       "status": "live",
       "statusLabel": "运转中",
-      "description": "魔女的赛博千里眼，全天候捕获前沿科技与异界动态的每一道风吹草动",
+      "description": "随行旅人的星穹望远镜，全天候捕捉前沿科技与远方国度的风吹草动",
       "href": "https://techradar-ai.irohajiujicaiye.workers.dev",
       "icon": "radar",
       "tags": ["风向观测", "情报雷达"]
     },
     {
       "id": "ledger",
-      "name": "魔女的金库手账",
-      "enName": "COIN GRIMOIRE",
-      "category": "金库账簿",
+      "name": "旅途银币手账",
+      "enName": "SILVER LEDGER",
+      "category": "旅费账簿",
       "status": "planning",
       "statusLabel": "咏唱中",
-      "description": "记录旅途中每一枚银币的去向，守护荷包免受神秘力量掏空的记账魔导书",
+      "description": "细致记录每一程的银币收支与预算，守护旅人荷包不迷路的随身账本",
       "href": "",
       "icon": "wallet",
-      "tags": ["银币记录", "荷包守护"]
+      "tags": ["银币记录", "旅费管理"]
     },
     {
       "id": "more-lab",
       "name": "未完待续的奇物阁",
-      "enName": "NEXT CHAPTER",
-      "category": "炼成企划",
+      "enName": "NEXT COUNTRY",
+      "category": "未至之境",
       "status": "soon",
       "statusLabel": "封印中",
-      "description": "新的脑洞与异想魔导具正在工坊深处静静酝酿，静候下一段旅程开启之时",
+      "description": "新的灵感与随身奇物正在行囊深处静静酝酿，静候抵达下一座国度时启封",
       "href": "",
       "icon": "sparkles",
-      "tags": ["灵感炼成", "旅途未完"]
+      "tags": ["奇物构想", "旅途未完"]
     }
   ]
 }

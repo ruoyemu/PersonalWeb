@@ -8,11 +8,11 @@ const allArticles = await getAllArticles();
   <div class="wrap reveal">
     <div class="editorial-head">
       <div>
-        <span class="editorial-eyebrow">ARTICLES · 文章</span>
-        <h2 class="section-title">技术笔记与随笔</h2>
+        <span class="editorial-eyebrow">JOURNAL · 见闻录</span>
+        <h2 class="section-title">技术游记与随行笔记</h2>
       </div>
       <a href="/articles" class="pill-action">
-        <span>查看全部 ({allArticles.length})</span>
+        <span>翻阅全部 ({allArticles.length})</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -41,7 +41,7 @@ const allArticles = await getAllArticles();
             <p class="article-card-summary">{article.data.description}</p>
             <div class="article-card-footer">
               <span>👁 <span data-views-list-slug={article.id} data-base-views={article.data.views}>{article.data.views}</span> 次阅读</span>
-              <span>开始阅读 →</span>
+              <span>翻开阅读 →</span>
             </div>
           </a>
         ))}

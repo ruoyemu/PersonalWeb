@@ -25,15 +25,15 @@ function syncHeaderAuthUI(user: AuthUser | null): void {
   if (navLabel) {
     navLabel.textContent = user
       ? user.role === 'admin'
-        ? `站长 · ${user.nickname}`
+        ? `旅人 · ${user.nickname}`
         : user.nickname
       : '登录';
   }
   if (mobileLabel) {
     mobileLabel.textContent = user
       ? user.role === 'admin'
-        ? `站长：${user.nickname}`
-        : `账号：${user.nickname}`
+        ? `旅人：${user.nickname}`
+        : `旅伴：${user.nickname}`
       : '登录 / 注册';
   }
 }
@@ -441,7 +441,7 @@ function syncAuthPageUI(user: AuthUser | null): void {
   if (user) {
     if (nameEl) {
       nameEl.innerHTML = isAdmin
-        ? `${escapeHtml(user.nickname)} <span class="admin-badge">站长</span>`
+        ? `${escapeHtml(user.nickname)} <span class="admin-badge">旅人</span>`
         : escapeHtml(user.nickname);
     }
     if (avatarEl) avatarEl.textContent = (user.nickname || user.username).trim().charAt(0).toUpperCase();

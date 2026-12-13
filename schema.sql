@@ -52,3 +52,8 @@ CREATE TABLE IF NOT EXISTS article_overrides (
   is_deleted INTEGER NOT NULL DEFAULT 0,
   updated_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS site_presence (
+  key TEXT PRIMARY KEY,
+  last_seen_ts INTEGER NOT NULL
+);

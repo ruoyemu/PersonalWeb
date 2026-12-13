@@ -2,7 +2,7 @@
   "groups": [
     {
       "id": "social",
-      "title": "社交账号",
+      "title": "常驻驿站",
       "items": [
         {
           "id": "qq",
@@ -23,7 +23,7 @@
     },
     {
       "id": "overseas",
-      "title": "海外账号",
+      "title": "远方国度",
       "items": [
         {
           "id": "x",
@@ -45,7 +45,7 @@
     },
     {
       "id": "other",
-      "title": "其他方式",
+      "title": "飞鸽传书",
       "items": [
         {
           "id": "gmail",
