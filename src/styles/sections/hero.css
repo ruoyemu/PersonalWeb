@@ -93,6 +93,17 @@
   display: none;
 }
 
+.status-online-emblem {
+  display: none;
+  align-items: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.status-pill.is-online .status-online-emblem {
+  display: inline-flex;
+}
+
 @keyframes statusPing {
   0% { transform: scale(0.8); opacity: 0.7; }
   80%, 100% { transform: scale(2.3); opacity: 0; }

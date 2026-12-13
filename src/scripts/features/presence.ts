@@ -4,7 +4,7 @@ const LOCAL_PRESENCE_KEY = 'blog-admin-presence-ts';
 const ONLINE_TTL_MS = 120_000;
 const HEARTBEAT_MS = 30_000;
 
-const ONLINE_TEXT = 'Online · 踏风旅行中 ✦';
+const ONLINE_TEXT = 'Online · 踏风旅行中';
 const OFFLINE_TEXT = 'Offline · 旅舍小憩中 zZ';
 
 let presenceBound = false;
