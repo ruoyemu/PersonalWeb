@@ -15,7 +15,7 @@ export const themes: ThemeDefinition[] = [
     name: 'Gemini',
     themeColor: '#f0f4f9',
     images: {
-      hero: '/images/themes/gemini/hero.webp',
+      hero: '/images/themes/gemini/hero.webp?v=2',
       about: '/images/themes/gemini/about.webp',
       connect: '/images/themes/gemini/connect.webp'
     }
