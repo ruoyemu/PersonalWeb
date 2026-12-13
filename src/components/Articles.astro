@@ -8,8 +8,8 @@ const allArticles = await getAllArticles();
   <div class="wrap reveal">
     <div class="editorial-head">
       <div>
-        <span class="editorial-eyebrow">JOURNAL · 见闻录</span>
-        <h2 class="section-title">技术游记与随行笔记</h2>
+        <span class="editorial-eyebrow">JOURNAL · 旅行手记</span>
+        <h2 class="section-title">魔法研习与旅途见闻</h2>
       </div>
       <a href="/articles" class="pill-action">
         <span>翻阅全部 ({allArticles.length})</span>
@@ -19,7 +19,7 @@ const allArticles = await getAllArticles();
 
     {allArticles.length === 0 ? (
       <div class="empty-state-box">
-        <p style="margin:0;color:var(--muted);">暂时还没有文章，在 <code>content/articles/</code> 新增 Markdown 文件即可自动发布 ~</p>
+        <p style="margin:0;color:var(--muted);">书页尚白，在 <code>content/articles/</code> 写下新的魔法手记即可自动收录 ~</p>
       </div>
     ) : (
       <div class="card-grid articles-home-grid" data-max-visible="3">
@@ -41,7 +41,7 @@ const allArticles = await getAllArticles();
             <p class="article-card-summary">{article.data.description}</p>
             <div class="article-card-footer">
               <span>👁 <span data-views-list-slug={article.id} data-base-views={article.data.views}>{article.data.views}</span> 次阅读</span>
-              <span>翻开阅读 →</span>
+              <span>翻开研读 →</span>
             </div>
           </a>
         ))}

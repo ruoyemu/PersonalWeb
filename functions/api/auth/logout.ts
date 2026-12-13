@@ -1,8 +1,12 @@
-import { ADMIN_USER_ID, buildClearSessionCookie, readSessionToken } from '../../_auth';
+import { ADMIN_USER_ID, buildClearSessionCookie, isSameOrigin, readSessionToken } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 import { setAdminPresence } from '../presence';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
+
   const db = context.env.DB;
   if (db) {
     const token = readSessionToken(context.request);

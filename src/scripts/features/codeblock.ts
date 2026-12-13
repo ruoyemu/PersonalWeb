@@ -1,4 +1,4 @@
-import { copyToClipboard } from '../core/utils';
+import { copyToClipboard, escapeHtml } from '../core/utils';
 
 const LANG_LABELS: Record<string, string> = {
   cpp: 'C++',
@@ -90,7 +90,7 @@ export function initCodeBlocks(): void {
         <span class="vscode-dot is-yellow"></span>
         <span class="vscode-dot is-green"></span>
       </span>
-      <span class="vscode-lang">${langLabel}</span>
+      <span class="vscode-lang">${escapeHtml(langLabel)}</span>
     `;
 
     const copyBtn = document.createElement('button');

@@ -1,43 +1,43 @@
 {
-  "eyebrow": "SATCHEL · 旅人行囊",
-  "title": "随身行囊与奇物传送门",
-  "subtitle": "旅途中亲手炼成的随身小工具与异界入口，轻点即可开启传送",
+  "eyebrow": "ARTIFACTS · 旅途行囊",
+  "title": "旅途奇思与魔法造物",
+  "subtitle": "亲手炼成的实用魔法工具与专属传送门，随时伴你同行",
   "items": [
     {
       "id": "intel-hub",
-      "name": "星轨情报站",
-      "enName": "STARLIGHT RADAR",
-      "category": "风向观测",
+      "name": "情报中心",
+      "enName": "ASTRAL RADAR",
+      "category": "星象观测",
       "status": "live",
       "statusLabel": "运转中",
-      "description": "随行旅人的星穹望远镜，全天候捕捉前沿科技与远方国度的风吹草动",
+      "description": "以观测魔法编织的个人资讯雷达，一站汇集前沿术式动态与业界情报",
       "href": "https://techradar-ai.irohajiujicaiye.workers.dev",
       "icon": "radar",
-      "tags": ["风向观测", "情报雷达"]
+      "tags": ["资讯观测", "脉络聚合"]
     },
     {
       "id": "ledger",
-      "name": "旅途银币手账",
-      "enName": "SILVER LEDGER",
-      "category": "旅费账簿",
+      "name": "旅费账簿",
+      "enName": "COIN LEDGER",
+      "category": "金币清点",
       "status": "planning",
-      "statusLabel": "咏唱中",
-      "description": "细致记录每一程的银币收支与预算，守护旅人荷包不迷路的随身账本",
+      "statusLabel": "炼成中",
+      "description": "轻盈顺手的日常收支与预算魔法账簿，让旅途中的每一枚金币去向分明",
       "href": "",
       "icon": "wallet",
-      "tags": ["银币记录", "旅费管理"]
+      "tags": ["收支清点", "预算规划"]
     },
     {
       "id": "more-lab",
-      "name": "未完待续的奇物阁",
-      "enName": "NEXT COUNTRY",
-      "category": "未至之境",
+      "name": "未完的炼成阵",
+      "enName": "NEXT ARTIFACT",
+      "category": "构思酝酿",
       "status": "soon",
-      "statusLabel": "封印中",
-      "description": "新的灵感与随身奇物正在行囊深处静静酝酿，静候抵达下一座国度时启封",
+      "statusLabel": "静候启程",
+      "description": "新的魔法工具正在草稿纸上悄然成形，炼成后刻印传送坐标即可即刻启程",
       "href": "",
       "icon": "sparkles",
-      "tags": ["奇物构想", "旅途未完"]
+      "tags": ["自研奇物", "持续炼成"]
     }
   ]
 }

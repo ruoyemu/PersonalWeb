@@ -14,7 +14,9 @@ export function initArticleFilters(): void {
       const cat = chip.dataset.categoryChip || '全部';
       chips.forEach((c) => c.classList.toggle('is-active', c === chip));
       cards.forEach((card) => {
-        card.hidden = cat !== '全部' && card.dataset.articleCategory !== cat;
+        const hiddenByAdmin = card.dataset.adminHidden === '1';
+        const hiddenByCategory = cat !== '全部' && card.dataset.articleCategory !== cat;
+        card.hidden = hiddenByAdmin || hiddenByCategory;
       });
     });
   });
@@ -329,6 +331,7 @@ export function initArticleManagement(): void {
         }
 
         const hiddenByDelete = isDeleted && !admin;
+        card.dataset.adminHidden = hiddenByDelete ? '1' : '0';
         if (maxVisible > 0) {
           if (hiddenByDelete || shownCount >= maxVisible) {
             card.hidden = true;
@@ -337,7 +340,10 @@ export function initArticleManagement(): void {
             shownCount += 1;
           }
         } else {
-          card.hidden = hiddenByDelete;
+          const activeChip = document.querySelector<HTMLButtonElement>('#archive-filters .filter-chip.is-active');
+          const activeCat = activeChip?.dataset.categoryChip || '全部';
+          const hiddenByCategory = activeCat !== '全部' && card.dataset.articleCategory !== activeCat;
+          card.hidden = hiddenByDelete || hiddenByCategory;
         }
       });
     });

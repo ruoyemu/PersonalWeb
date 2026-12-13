@@ -25,8 +25,9 @@ const { title = site.title, description = site.description } = Astro.props;
     <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href="/rss.xml" />
     <ClientRouter />
     <script is:inline>
+      document.documentElement.classList.add('js');
       function resolveSavedTheme(doc) {
-        let resolved = doc.documentElement.getAttribute('data-theme') || 'anime';
+        let resolved = (doc && doc.documentElement.getAttribute('data-theme')) || 'anime';
         try {
           const saved = localStorage.getItem('blog-theme');
           if (saved === 'anime' || saved === 'gemini') {
@@ -39,22 +40,26 @@ const { title = site.title, description = site.description } = Astro.props;
         } catch (_) {}
         return resolved;
       }
-      function applyThemeToDoc(doc) {
-        const resolved = resolveSavedTheme(doc);
-        doc.documentElement.classList.add('js');
-        doc.documentElement.setAttribute('data-theme', resolved);
-        const meta = doc.getElementById('meta-theme-color');
+      function applySavedTheme(doc) {
+        const targetDoc = doc || document;
+        const resolved = resolveSavedTheme(targetDoc);
+        targetDoc.documentElement.classList.add('js');
+        targetDoc.documentElement.setAttribute('data-theme', resolved);
+        const meta = targetDoc.getElementById('meta-theme-color');
         if (meta) meta.setAttribute('content', resolved === 'anime' ? '#fdf5f9' : '#f0f4f9');
       }
-      applyThemeToDoc(document);
-      document.addEventListener('astro:before-swap', (event) => {
-        if (event && event.newDocument) {
-          applyThemeToDoc(event.newDocument);
-        }
-      });
-      document.addEventListener('astro:after-swap', () => {
-        applyThemeToDoc(document);
-      });
+      applySavedTheme(document);
+      if (!window.__elainaThemeSwapBound) {
+        window.__elainaThemeSwapBound = true;
+        document.addEventListener('astro:before-swap', (ev) => {
+          if (ev && ev.newDocument) {
+            applySavedTheme(ev.newDocument);
+          }
+        });
+        document.addEventListener('astro:after-swap', () => {
+          applySavedTheme(document);
+        });
+      }
     </script>
   </head>
   <body>

@@ -94,6 +94,11 @@ button {
   margin-inline: auto;
 }
 
+.wrap-wide {
+  width: min(var(--max-wide), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
 .bg-glows {
   position: fixed;
   inset: 0;

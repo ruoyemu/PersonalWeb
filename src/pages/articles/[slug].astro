@@ -22,9 +22,9 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
   <div class="wrap-wide article-layout-container">
     <aside class="article-sidebar">
       <a href="/articles" class="pill-action" style="margin-bottom:0.9rem;width:100%;justify-content:center;">
-        全部文章 ({allArticles.length}) →
+        全部手记 ({allArticles.length}) →
       </a>
-      <h2 class="sidebar-heading">切换文章</h2>
+      <h2 class="sidebar-heading">翻阅其他篇章</h2>
       <ul class="sidebar-list">
         {allArticles.map((item) => (
           <li>
@@ -66,7 +66,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
               aria-controls="mobile-toc-body"
               data-toc-toggle
             >
-              <span class="toc-toggle-title">本文目录</span>
+              <span class="toc-toggle-title">篇章目录</span>
               <svg class="toc-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
@@ -96,7 +96,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
     </div>
 
     <aside class="article-toc-panel">
-      <h2 class="sidebar-heading">本文目录</h2>
+      <h2 class="sidebar-heading">篇章目录</h2>
       <ul class="toc-list">
         {tocItems.map((h, i) => (
           <li>

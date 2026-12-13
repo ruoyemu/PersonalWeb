@@ -2,14 +2,14 @@
   "groups": [
     {
       "id": "social",
-      "title": "常驻驿站",
+      "title": "星灯近处",
       "items": [
         {
           "id": "qq",
           "label": "QQ",
           "value": "2651024571",
           "action": "copy",
-          "actionLabel": "点击复制"
+          "actionLabel": "点击抄录"
         },
         {
           "id": "bilibili",
@@ -17,13 +17,13 @@
           "value": "@Imai_Midori",
           "href": "https://search.bilibili.com/upuser?keyword=Imai_Midori",
           "action": "link",
-          "actionLabel": "打开主页"
+          "actionLabel": "前往拜访"
         }
       ]
     },
     {
       "id": "overseas",
-      "title": "远方国度",
+      "title": "云海彼端",
       "items": [
         {
           "id": "x",
@@ -31,7 +31,7 @@
           "value": "@Mortisruoyemu",
           "href": "https://x.com/Mortisruoyemu",
           "action": "link",
-          "actionLabel": "打开主页"
+          "actionLabel": "前往拜访"
         },
         {
           "id": "telegram",
@@ -39,20 +39,20 @@
           "value": "@Iroha Sakayori",
           "href": "https://t.me/IrohaSakayori",
           "action": "link",
-          "actionLabel": "打开主页"
+          "actionLabel": "前往拜访"
         }
       ]
     },
     {
       "id": "other",
-      "title": "飞鸽传书",
+      "title": "星轨信匣",
       "items": [
         {
           "id": "gmail",
           "label": "Gmail",
           "value": "Mortisruoyemu@gmail.com",
           "action": "copy",
-          "actionLabel": "点击复制"
+          "actionLabel": "点击抄录"
         },
         {
           "id": "github",
@@ -60,7 +60,7 @@
           "value": "ruoyemu",
           "href": "https://github.com/ruoyemu",
           "action": "link",
-          "actionLabel": "打开主页"
+          "actionLabel": "前往拜访"
         }
       ]
     }

@@ -219,6 +219,11 @@ export function initHeaderAndScroll(): void {
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (navToggle && mobileDrawer) {
+    const closeDrawer = () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      mobileDrawer.hidden = true;
+    };
+
     navToggle.addEventListener(
       'click',
       () => {
@@ -229,12 +234,44 @@ export function initHeaderAndScroll(): void {
       { signal }
     );
 
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && !mobileDrawer.hidden) {
+          closeDrawer();
+          navToggle.focus();
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (mobileDrawer.hidden) return;
+        const target = e.target as Node | null;
+        if (target && !mobileDrawer.contains(target) && !navToggle.contains(target)) {
+          closeDrawer();
+        }
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth > 860 && !mobileDrawer.hidden) {
+          closeDrawer();
+        }
+      },
+      { passive: true, signal }
+    );
+
     document.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link').forEach((link) => {
       link.addEventListener(
         'click',
         (e) => {
-          navToggle.setAttribute('aria-expanded', 'false');
-          mobileDrawer.hidden = true;
+          closeDrawer();
           const targetId = link.dataset.section || '';
           const targetEl = targetId ? document.getElementById(targetId) : null;
           if (targetEl) {

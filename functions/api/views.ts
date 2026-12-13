@@ -1,3 +1,4 @@
+import { isSameOrigin } from '../_auth';
 import { isValidSlug, jsonResponse, type PagesContext } from '../_types';
 
 interface ViewRow {
@@ -53,6 +54,10 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 }
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isSameOrigin(context.request)) {
+    return jsonResponse({ error: '非法跨站请求' }, 403);
+  }
+
   const db = context.env.DB;
   if (!db) {
     return jsonResponse({ error: 'D1 database binding (DB) is not configured.' }, 503);

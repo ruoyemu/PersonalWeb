@@ -15,7 +15,7 @@ export interface NavItem {
 export const nav: NavItem[] = [
   { id: 'about', label: '自述', href: '/#about' },
   { id: 'timeline', label: '足迹', href: '/#timeline' },
-  { id: 'articles', label: '游记', href: '/#articles' },
+  { id: 'articles', label: '手记', href: '/#articles' },
   { id: 'apps', label: '奇物', href: '/#apps' },
-  { id: 'connect', label: '驿站', href: '/#connect' }
+  { id: 'connect', label: '传讯', href: '/#connect' }
 ];

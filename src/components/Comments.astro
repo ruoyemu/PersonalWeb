@@ -8,13 +8,13 @@ const { slug } = Astro.props;
 
 <section class="article-comments">
   <div class="comments-head">
-    <h3 class="comments-title">评论</h3>
+    <h3 class="comments-title">旅途留言</h3>
     <span class="comments-count" id="comment-count">0 条</span>
   </div>
 
   <div class="comment-login-gate" id="comment-login-gate">
-    <p class="comment-login-gate-text">登录后即可发表评论与回复，一起来聊聊吧 ~</p>
-    <a href="/login" class="btn btn-primary btn-sm" id="comment-login-link">去登录 / 注册 →</a>
+    <p class="comment-login-gate-text">出示旅人通行证后，即可在此留下足迹与回信 ~</p>
+    <a href="/login" class="btn btn-primary btn-sm" id="comment-login-link">出示通行证 / 注册 →</a>
   </div>
 
   <form class="comment-form" id="comment-form" data-article-slug={slug} hidden>
@@ -22,7 +22,7 @@ const { slug } = Astro.props;
       id="comment-input"
       rows="3"
       maxlength="1000"
-      placeholder="写下你的评论或补充..."
+      placeholder="写下你的见解、术式补充或旅途问候..."
       required
     ></textarea>
     <div class="comment-form-footer">
@@ -33,7 +33,7 @@ const { slug } = Astro.props;
       </div>
       <div class="comment-form-actions">
         <span class="comment-char-count" id="comment-char-count">0 / 1000</span>
-        <button type="submit" class="btn btn-primary btn-sm">发表评论</button>
+        <button type="submit" class="btn btn-primary btn-sm">留下留言</button>
       </div>
     </div>
   </form>
