@@ -1,32 +1,12 @@
+import {
+  MAX_COMMENT_LENGTH,
+  sortCommentsPinnedFirst,
+  type CommentDTO,
+  type CommentReplyDTO
+} from '../../shared/comments';
 import { getAuthUser, isAdminUser, logoutAccount, onAuthChange, type AuthUser } from '../core/auth-store';
 import { showToast } from '../core/toast';
-import { escapeHtml } from '../core/utils';
-
-const MAX_COMMENT_LENGTH = 1000;
-
-interface CommentReply {
-  id: string;
-  author: string;
-  replyTo?: string;
-  body: string;
-  isAdmin?: boolean;
-  time: string;
-}
-
-interface CommentEntry {
-  id: string;
-  author: string;
-  body: string;
-  isAdmin?: boolean;
-  isPinned?: boolean;
-  time: string;
-  replies: CommentReply[];
-}
-
-function formatNow(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-}
+import { escapeHtml, formatLocalDateTime, renderAdminBadge } from '../core/utils';
 
 function makeId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -73,20 +53,20 @@ export function initComments(): void {
 
   let activeReplyParentId: string | null = null;
   let activeReplyToAuthor = '';
-  let cachedItems: CommentEntry[] = [];
+  let cachedItems: CommentDTO[] = [];
   let useRemoteApi = false;
   let currentUser: AuthUser | null = getAuthUser();
 
-  function loadLocalComments(): CommentEntry[] {
+  function loadLocalComments(): CommentDTO[] {
     try {
       const raw = JSON.parse(localStorage.getItem(key) || '[]');
       if (!Array.isArray(raw)) return [];
       let migrated = false;
-      const normalized: CommentEntry[] = raw.map((item, idx) => {
+      const normalized: CommentDTO[] = raw.map((item, idx) => {
         const id = typeof item.id === 'string' && item.id ? item.id : `legacy-${idx}-${makeId()}`;
         if (id !== item.id) migrated = true;
-        const replies: CommentReply[] = Array.isArray(item.replies)
-          ? item.replies.map((r: Partial<CommentReply>, rIdx: number) => ({
+        const replies: CommentReplyDTO[] = Array.isArray(item.replies)
+          ? item.replies.map((r: Partial<CommentReplyDTO>, rIdx: number) => ({
               id: typeof r.id === 'string' && r.id ? r.id : `reply-${rIdx}-${makeId()}`,
               author: String(r.author || '匿名小伙伴'),
               replyTo: r.replyTo ? String(r.replyTo) : undefined,
@@ -112,7 +92,7 @@ export function initComments(): void {
     }
   }
 
-  function saveLocalComments(items: CommentEntry[]): void {
+  function saveLocalComments(items: CommentDTO[]): void {
     try {
       localStorage.setItem(key, JSON.stringify(items));
     } catch (_) {}
@@ -128,7 +108,7 @@ export function initComments(): void {
       if (userNameEl) {
         userNameEl.innerHTML =
           user.role === 'admin'
-            ? `${escapeHtml(display)} <span class="admin-badge">旅人</span>`
+            ? `${escapeHtml(display)} ${renderAdminBadge()}`
             : escapeHtml(display);
       }
       if (userAvatarEl) userAvatarEl.textContent = display.trim().charAt(0).toUpperCase();
@@ -145,7 +125,7 @@ export function initComments(): void {
         headers: { Accept: 'application/json' }
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { comments?: CommentEntry[] };
+      const data = (await res.json()) as { comments?: CommentDTO[] };
       if (!Array.isArray(data.comments)) throw new Error('Invalid response');
       useRemoteApi = true;
       cachedItems = data.comments;
@@ -181,14 +161,12 @@ export function initComments(): void {
 
     const canReply = Boolean(currentUser);
     const isAdmin = isAdminUser(currentUser);
-    const orderedItems = [...items].sort(
-      (a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned))
-    );
+    const orderedItems = sortCommentsPinnedFirst(items);
 
     listContainer.innerHTML = orderedItems
       .map((c) => {
         const initial = escapeHtml((c.author || '匿').trim().charAt(0).toUpperCase());
-        const ownerBadge = c.isAdmin ? `<span class="admin-badge">旅人</span>` : '';
+        const ownerBadge = c.isAdmin ? renderAdminBadge() : '';
         const pinBadge = c.isPinned ? `<span class="comment-pin-badge">置顶</span>` : '';
 
         const repliesHtml =
@@ -196,7 +174,7 @@ export function initComments(): void {
             ? `<ul class="comment-replies">${c.replies
                 .map((r) => {
                   const rInit = escapeHtml((r.author || '匿').trim().charAt(0).toUpperCase());
-                  const rOwnerBadge = r.isAdmin ? `<span class="admin-badge">旅人</span>` : '';
+                  const rOwnerBadge = r.isAdmin ? renderAdminBadge() : '';
                   const replyToHtml = r.replyTo
                     ? `<span class="comment-reply-target">回复 @${escapeHtml(r.replyTo)}</span>`
                     : '';
@@ -461,7 +439,7 @@ export function initComments(): void {
       replyTo,
       body,
       isAdmin: isAdminUser(currentUser),
-      time: formatNow()
+      time: formatLocalDateTime()
     });
     saveLocalComments(cachedItems);
     activeReplyParentId = null;
@@ -512,7 +490,7 @@ export function initComments(): void {
       author: authorName,
       body,
       isAdmin: isAdminUser(currentUser),
-      time: formatNow(),
+      time: formatLocalDateTime(),
       replies: []
     });
     saveLocalComments(cachedItems);

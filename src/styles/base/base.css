@@ -60,7 +60,6 @@ button {
   display: none !important;
 }
 
-/* Per-theme visibility */
 [data-theme-only] {
   display: none !important;
 }

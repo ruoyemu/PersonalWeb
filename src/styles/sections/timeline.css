@@ -45,7 +45,6 @@
   color: var(--surface);
 }
 
-/* Frameless Calendar Timeline Board */
 .timeline-board {
   padding: 0.25rem 0;
 }
@@ -88,7 +87,6 @@
   color: var(--muted);
 }
 
-/* Left 4x3 Month Grid + Right Detail Panel */
 .timeline-calendar-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
@@ -251,7 +249,6 @@
   padding-left: 0.25rem;
 }
 
-/* Right Detail Panel */
 .timeline-detail-panel {
   display: flex;
   flex-direction: column;
@@ -375,13 +372,7 @@
   width: min(100%, max(260px, calc((100% - 1.35rem) / 2.85)));
 }
 
-@media (max-width: 860px) {
-  .timeline-board.is-future-mode .timeline-detail-panel {
-    width: 100%;
-  }
-}
-
-/* Mobile Accordion Timeline (hidden on desktop, shown on <= 760px) */
+/* Mobile Accordion Timeline (hidden on desktop, shown on <= 860px) */
 .timeline-mobile-accordion {
   display: none;
   flex-direction: column;
@@ -530,22 +521,4 @@
   border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent-deep);
-}
-
-@media (max-width: 860px) {
-  .timeline-calendar-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .timeline-month-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
-  }
-
-  .month-tile {
-    min-height: 76px;
-    padding: 0.6rem 0.62rem;
-  }
 }

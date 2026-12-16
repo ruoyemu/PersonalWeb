@@ -1,3 +1,4 @@
+import { VIEW_COOLDOWN_MS } from '../../src/shared/articles';
 import { isSameOrigin } from '../_auth';
 import { isValidSlug, jsonResponse, type PagesContext } from '../_types';
 
@@ -5,9 +6,6 @@ interface ViewRow {
   slug: string;
   views: number;
 }
-
-// Same visitor only increments an article's view count once per 30 minutes
-const VIEW_COOLDOWN_MS = 30 * 60 * 1000;
 
 async function getVisitorHash(request: Request): Promise<string> {
   const ip =

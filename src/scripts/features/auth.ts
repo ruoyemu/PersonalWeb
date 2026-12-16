@@ -1,4 +1,10 @@
 import {
+  ADMIN_ROLE_LABEL,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  validatePassword
+} from '../../shared/auth';
+import {
   adminDeleteUser,
   adminResetUserPassword,
   changePassword,
@@ -14,7 +20,7 @@ import {
   type ManagedUser
 } from '../core/auth-store';
 import { showToast } from '../core/toast';
-import { escapeHtml } from '../core/utils';
+import { escapeHtml, renderAdminBadge } from '../core/utils';
 
 function syncHeaderAuthUI(user: AuthUser | null): void {
   const navBtn = document.getElementById('nav-login-btn');
@@ -25,14 +31,14 @@ function syncHeaderAuthUI(user: AuthUser | null): void {
   if (navLabel) {
     navLabel.textContent = user
       ? user.role === 'admin'
-        ? `旅人 · ${user.nickname}`
+        ? `${ADMIN_ROLE_LABEL} · ${user.nickname}`
         : user.nickname
       : '登录';
   }
   if (mobileLabel) {
     mobileLabel.textContent = user
       ? user.role === 'admin'
-        ? `旅人：${user.nickname}`
+        ? `${ADMIN_ROLE_LABEL}：${user.nickname}`
         : `旅伴：${user.nickname}`
       : '登录 / 注册';
   }
@@ -83,10 +89,10 @@ function renderManagedUsers(): void {
               <input
                 type="password"
                 id="${inputId}"
-                minlength="6"
-                maxlength="64"
+                minlength="${PASSWORD_MIN_LENGTH}"
+                maxlength="${PASSWORD_MAX_LENGTH}"
                 autocomplete="new-password"
-                placeholder="输入新密码（6-64位）"
+                placeholder="输入新密码（${PASSWORD_MIN_LENGTH}-${PASSWORD_MAX_LENGTH}位）"
                 required
               />
               <button type="button" class="password-toggle-btn" data-toggle-password="${inputId}" aria-label="显示密码" aria-pressed="false" title="显示 / 隐藏密码">
@@ -94,7 +100,7 @@ function renderManagedUsers(): void {
                   <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-                <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
                   <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
                   <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
@@ -208,11 +214,6 @@ export function initAuth(): void {
     input.type = willShow ? 'text' : 'password';
     toggleBtn.setAttribute('aria-pressed', String(willShow));
     toggleBtn.setAttribute('aria-label', willShow ? '隐藏密码' : '显示密码');
-
-    const eye = toggleBtn.querySelector<SVGElement>('.icon-eye');
-    const eyeOff = toggleBtn.querySelector<SVGElement>('.icon-eye-off');
-    eye?.toggleAttribute('hidden', willShow);
-    eyeOff?.toggleAttribute('hidden', !willShow);
   });
 
   tabs.forEach((tab) => {
@@ -335,7 +336,6 @@ export function initAuth(): void {
     showToast('密码已更新 ~');
   });
 
-  // Admin user management interactions
   const refreshUsersBtn = document.getElementById('admin-users-refresh');
   const usersListEl = document.getElementById('admin-users-list');
 
@@ -399,8 +399,9 @@ export function initAuth(): void {
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const nextPwd = input?.value || '';
 
-    if (nextPwd.length < 6 || nextPwd.length > 64) {
-      setAdminUsersError('新密码长度需为 6-64 位');
+    const pwdError = validatePassword(nextPwd, '新密码');
+    if (pwdError) {
+      setAdminUsersError(pwdError);
       input?.focus();
       return;
     }
@@ -441,7 +442,7 @@ function syncAuthPageUI(user: AuthUser | null): void {
   if (user) {
     if (nameEl) {
       nameEl.innerHTML = isAdmin
-        ? `${escapeHtml(user.nickname)} <span class="admin-badge">旅人</span>`
+        ? `${escapeHtml(user.nickname)} ${renderAdminBadge()}`
         : escapeHtml(user.nickname);
     }
     if (avatarEl) avatarEl.textContent = (user.nickname || user.username).trim().charAt(0).toUpperCase();

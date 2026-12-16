@@ -1,9 +1,8 @@
+import { isPresenceOnline } from '../../src/shared/presence';
 import { getSessionUser, isSameOrigin } from '../_auth';
 import { jsonResponse, type D1Database, type PagesContext } from '../_types';
 
 const PRESENCE_KEY = 'admin';
-// Treat admin as online if seen within the last 2 minutes
-const ONLINE_TTL_MS = 120_000;
 
 async function ensurePresenceTable(db: D1Database): Promise<void> {
   await db
@@ -47,7 +46,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
       .first<{ last_seen_ts: number }>();
 
     const lastSeen = row?.last_seen_ts ?? 0;
-    const online = lastSeen > 0 && Date.now() - lastSeen < ONLINE_TTL_MS;
+    const online = isPresenceOnline(lastSeen);
     return jsonResponse({ online, lastSeen });
   } catch (err) {
     console.error('[GET /api/presence]', err);

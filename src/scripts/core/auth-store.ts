@@ -1,9 +1,14 @@
-export interface AuthUser {
-  id: string;
-  username: string;
-  nickname: string;
-  role: 'admin' | 'user';
-}
+import {
+  ADMIN_USER_ID,
+  NICKNAME_MAX_LENGTH,
+  validatePassword,
+  validatePasswordChange,
+  validateUsername,
+  type AuthUser
+} from '../../shared/auth';
+import { formatLocalDateTime } from './utils';
+
+export type { AuthUser };
 
 export interface ManagedUser {
   id: string;
@@ -161,7 +166,7 @@ export async function loginAccount(
       return { ok: false, error: '用户名或密码错误' };
     }
     const adminUser: AuthUser = {
-      id: '__admin__',
+      id: ADMIN_USER_ID,
       username: devAdmin.username,
       nickname: devAdmin.username,
       role: 'admin'
@@ -196,12 +201,11 @@ export async function registerAccount(
   const cleanUser = username.trim();
   const cleanNick = nickname.trim() || cleanUser;
 
-  if (!/^[a-zA-Z0-9_\u4e00-\u9fa5]{2,20}$/.test(cleanUser)) {
-    return { ok: false, error: '用户名需为 2-20 位中英文、数字或下划线' };
-  }
-  if (password.length < 6 || password.length > 64) {
-    return { ok: false, error: '密码长度需为 6-64 位' };
-  }
+  const usernameError = validateUsername(cleanUser);
+  if (usernameError) return { ok: false, error: usernameError };
+
+  const passwordError = validatePassword(password);
+  if (passwordError) return { ok: false, error: passwordError };
 
   if (useRemoteAuth) {
     try {
@@ -229,7 +233,6 @@ export async function registerAccount(
     }
   }
 
-  // Local dev fallback
   const devAdmin = getDevAdminCreds();
   if (devAdmin && cleanUser.toLowerCase() === devAdmin.username.toLowerCase()) {
     return { ok: false, error: '用户名已存在' };
@@ -239,14 +242,12 @@ export async function registerAccount(
   if (users.some((u) => u.username.toLowerCase() === cleanUser.toLowerCase())) {
     return { ok: false, error: '用户名已存在' };
   }
-  const now = new Date();
-  const createdAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   const created: LocalStoredUser = {
     id: `local-${Date.now().toString(36)}`,
     username: cleanUser,
-    nickname: cleanNick.slice(0, 24),
+    nickname: cleanNick.slice(0, NICKNAME_MAX_LENGTH),
     password,
-    createdAt
+    createdAt: formatLocalDateTime()
   };
   users.push(created);
   try {
@@ -280,15 +281,8 @@ export async function changePassword(
   if (currentUser.role === 'admin') {
     return { ok: false, error: '站长密码由环境变量托管，请在部署后台或 .env 修改' };
   }
-  if (!oldPassword || !newPassword) {
-    return { ok: false, error: '请填写原密码和新密码' };
-  }
-  if (newPassword.length < 6 || newPassword.length > 64) {
-    return { ok: false, error: '新密码长度需为 6-64 位' };
-  }
-  if (oldPassword === newPassword) {
-    return { ok: false, error: '新密码不能与原密码相同' };
-  }
+  const pwdError = validatePasswordChange(oldPassword, newPassword);
+  if (pwdError) return { ok: false, error: pwdError };
 
   if (useRemoteAuth) {
     try {
@@ -308,7 +302,6 @@ export async function changePassword(
     }
   }
 
-  // Local dev fallback
   const users = loadLocalUsers();
   const target = users.find((u) => u.id === currentUser?.id);
   if (!target) return { ok: false, error: '未找到本地账号' };
@@ -356,9 +349,8 @@ export async function adminResetUserPassword(
   newPassword: string
 ): Promise<{ ok: boolean; error?: string }> {
   if (!isAdminUser()) return { ok: false, error: '仅站长可修改用户密码' };
-  if (newPassword.length < 6 || newPassword.length > 64) {
-    return { ok: false, error: '新密码长度需为 6-64 位' };
-  }
+  const pwdError = validatePassword(newPassword, '新密码');
+  if (pwdError) return { ok: false, error: pwdError };
 
   if (useRemoteAuth) {
     try {

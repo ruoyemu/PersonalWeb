@@ -1,10 +1,10 @@
-export interface D1Result<T = Record<string, unknown>> {
+interface D1Result<T = Record<string, unknown>> {
   results: T[];
   success: boolean;
   meta: Record<string, unknown>;
 }
 
-export interface D1PreparedStatement {
+interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
   run<T = Record<string, unknown>>(): Promise<D1Result<T>>;
@@ -39,7 +39,6 @@ export function jsonResponse(data: unknown, status = 200): Response {
 
 export function formatUtc8Now(): { text: string; ts: number } {
   const ts = Date.now();
-  // Format in Asia/Shanghai (UTC+8)
   const d = new Date(ts + 8 * 60 * 60 * 1000);
   const yyyy = d.getUTCFullYear();
   const mm = String(d.getUTCMonth() + 1).padStart(2, '0');

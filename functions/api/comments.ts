@@ -1,8 +1,7 @@
+import { NICKNAME_MAX_LENGTH } from '../../src/shared/auth';
+import { MAX_COMMENT_LENGTH, sortCommentsPinnedFirst, type CommentDTO } from '../../src/shared/comments';
 import { getSessionUser, isSameOrigin } from '../_auth';
 import { formatUtc8Now, isValidSlug, jsonResponse, type PagesContext } from '../_types';
-
-const MAX_COMMENT_LENGTH = 1000;
-const MAX_AUTHOR_LENGTH = 24;
 
 interface CommentRow {
   id: string;
@@ -15,25 +14,6 @@ interface CommentRow {
   is_pinned?: number;
   created_at: string;
   created_ts: number;
-}
-
-interface CommentReplyDTO {
-  id: string;
-  author: string;
-  replyTo?: string;
-  body: string;
-  isAdmin?: boolean;
-  time: string;
-}
-
-interface CommentDTO {
-  id: string;
-  author: string;
-  body: string;
-  isAdmin?: boolean;
-  isPinned?: boolean;
-  time: string;
-  replies: CommentReplyDTO[];
 }
 
 function makeId(): string {
@@ -109,8 +89,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 
     // Newest first, with pinned comments always floated to the top
     topOrdered.reverse();
-    topOrdered.sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
-    return jsonResponse({ comments: topOrdered });
+    return jsonResponse({ comments: sortCommentsPinnedFirst(topOrdered) });
   } catch (err) {
     console.error('[GET /api/comments]', err);
     return jsonResponse({ error: 'Failed to load comments.' }, 500);
@@ -150,8 +129,8 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     return jsonResponse({ error: `Comment length must be between 1 and ${MAX_COMMENT_LENGTH}.` }, 400);
   }
 
-  const author = (user.nickname || user.username).slice(0, MAX_AUTHOR_LENGTH);
-  const replyTo = replyToRaw ? replyToRaw.slice(0, MAX_AUTHOR_LENGTH) : null;
+  const author = (user.nickname || user.username).slice(0, NICKNAME_MAX_LENGTH);
+  const replyTo = replyToRaw ? replyToRaw.slice(0, NICKNAME_MAX_LENGTH) : null;
   const isAdmin = user.role === 'admin' ? 1 : 0;
 
   try {

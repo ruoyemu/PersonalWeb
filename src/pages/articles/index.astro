@@ -2,9 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../lib/site';
 import { getAllArticles, formatZhDate } from '../../lib/articles';
+import { ALL_CATEGORY } from '../../shared/articles';
 
 const articles = await getAllArticles();
-const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
+const categories = [ALL_CATEGORY, ...Array.from(new Set(articles.map((a) => a.data.category)))];
 ---
 
 <BaseLayout title={`全部旅行手记 · ${site.title}`}>

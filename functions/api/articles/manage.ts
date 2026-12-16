@@ -1,3 +1,4 @@
+import { isArticleOverrideAction } from '../../../src/shared/articles';
 import { getSessionUser, isSameOrigin } from '../../_auth';
 import { isValidSlug, jsonResponse, type PagesContext } from '../../_types';
 
@@ -57,7 +58,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   if (!isValidSlug(slug)) {
     return jsonResponse({ error: 'Invalid article slug.' }, 400);
   }
-  if (!['pin', 'unpin', 'delete', 'restore'].includes(action)) {
+  if (!isArticleOverrideAction(action)) {
     return jsonResponse({ error: 'Invalid action.' }, 400);
   }
 
@@ -66,7 +67,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     if (action === 'pin') {
       await db
         .prepare(
-          'INSERT INTO article_overrides (slug, is_pinned, is_deleted, updated_at) VALUES (?, 1, 0, ?) ON CONFLICT(slug) DO UPDATE SET is_pinned = 1, updated_at = excluded.updated_at'
+          'INSERT INTO article_overrides (slug, is_pinned, is_deleted, updated_at) VALUES (?, 1, 0, ?) ON CONFLICT(slug) DO UPDATE SET is_pinned = 1, is_deleted = 0, updated_at = excluded.updated_at'
         )
         .bind(slug, now)
         .run();

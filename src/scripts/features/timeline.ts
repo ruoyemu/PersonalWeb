@@ -1,32 +1,12 @@
+import {
+  pickFirstPopulatedMonth,
+  TIMELINE_TILE_MAX_PILLS,
+  type TimelineYearGroup
+} from '../../shared/timeline';
 import { escapeHtml } from '../core/utils';
 
-interface TimelineItemData {
-  id: string;
-  date: string;
-  displayDate: string;
-  title: string;
-  tag: string;
-  desc: string;
-  isHighlight: boolean;
-  isFuture: boolean;
-  article?: string;
-  year: string;
-  month: number;
-}
-
-interface TimelineYearData {
-  year: string;
-  isFuture: boolean;
-  totalCount: number;
-  highlightCount: number;
-  busyText: string;
-  summary: string;
-  months: Record<string, TimelineItemData[]>;
-  futureItem: TimelineItemData | null;
-}
-
 interface TimelinePayload {
-  years: TimelineYearData[];
+  years: TimelineYearGroup[];
   defaultYear: string;
   defaultMonth: number;
 }
@@ -73,7 +53,7 @@ export function initTimeline(): void {
   let activeYear = payload.defaultYear || years[0].year;
   let activeMonth = payload.defaultMonth || 1;
 
-  function getGroup(year: string): TimelineYearData {
+  function getGroup(year: string): TimelineYearGroup {
     return years.find((y) => y.year === year) || years[0];
   }
 
@@ -123,7 +103,7 @@ export function initTimeline(): void {
           eventsBox.innerHTML = '';
         } else {
           const pills = items
-            .slice(0, 2)
+            .slice(0, TIMELINE_TILE_MAX_PILLS)
             .map((item) => {
               const cls = item.isHighlight ? 'month-event-pill is-milestone' : 'month-event-pill';
               const iconHtml = item.isHighlight
@@ -133,8 +113,8 @@ export function initTimeline(): void {
             })
             .join('');
           const more =
-            items.length > 2
-              ? `<span class="month-event-more">+${items.length - 2} 项</span>`
+            items.length > TIMELINE_TILE_MAX_PILLS
+              ? `<span class="month-event-more">+${items.length - TIMELINE_TILE_MAX_PILLS} 项</span>`
               : '';
           eventsBox.innerHTML = pills + more;
         }
@@ -205,13 +185,9 @@ export function initTimeline(): void {
       activeYear = nextYear;
       const group = getGroup(activeYear);
 
-      // Select first populated month in the chosen year if available
       if (!group.isFuture) {
-        const populated = Object.keys(group.months)
-          .map(Number)
-          .filter((m) => m >= 1 && m <= 12 && (group.months[String(m)]?.length || 0) > 0)
-          .sort((a, b) => a - b);
-        if (populated.length > 0) activeMonth = populated[0];
+        const nextMonth = pickFirstPopulatedMonth(group.months);
+        if (nextMonth !== undefined) activeMonth = nextMonth;
       }
 
       yearTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
@@ -234,7 +210,6 @@ export function initTimeline(): void {
     });
   });
 
-  // Mobile year accordion & "show more" (>3 items) toggles
   const mobileGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-mobile-year-group]'));
   mobileGroups.forEach((groupEl) => {
     const toggleBtn = groupEl.querySelector<HTMLButtonElement>('[data-mobile-year-toggle]');

@@ -3,9 +3,7 @@ import { glob } from 'astro/loaders';
 
 const about = defineCollection({
   loader: glob({ pattern: 'about.md', base: './content' }),
-  schema: z.object({
-    title: z.string().optional()
-  })
+  schema: z.object({})
 });
 
 const articles = defineCollection({

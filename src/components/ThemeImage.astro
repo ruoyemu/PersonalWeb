@@ -1,6 +1,5 @@
 ---
-import { site } from '../lib/site';
-import { themes } from '../lib/themes';
+import { defaultTheme, themes } from '../lib/themes';
 
 interface Props {
   slotName: 'hero' | 'about' | 'connect';
@@ -12,7 +11,7 @@ const { slotName, alt, loading = 'lazy' } = Astro.props;
 ---
 
 {themes.map((theme) => {
-  const isDefaultTheme = theme.id === site.defaultTheme;
+  const isDefaultTheme = theme.id === defaultTheme;
   const imgLoading = isDefaultTheme ? loading : 'lazy';
   const fetchPriority = isDefaultTheme && loading === 'eager' ? 'high' : 'low';
   return (

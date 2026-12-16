@@ -5,9 +5,6 @@
   "title": "Elaina的世界",
   "description": "这里是 Elaina，欢迎来到 Elaina的世界，记录旅人行纪、魔法研习见闻与旅途行囊里的奇物。",
   "avatar": "/images/avatar.png",
-  "defaultTheme": "anime",
   "updatedAt": "2026年12月13日",
-  "footerNote": "The journey continues, with magic in every line.",
-  "footerNoteZh": "旅途未完，每一行术式都写满好奇与星光。",
-  "credit": "Gemini & 樱花双主题 · 基于 Astro 静态构建"
+  "footerNote": "The journey continues, with magic in every line."
 }

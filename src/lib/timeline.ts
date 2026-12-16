@@ -1,30 +1,7 @@
 import { getCollection } from 'astro:content';
+import type { TimelineItem, TimelineYearGroup } from '../shared/timeline';
 
-export interface TimelineItem {
-  id: string;
-  date: string;
-  displayDate: string;
-  title: string;
-  tag: string;
-  desc: string;
-  isHighlight: boolean;
-  isFuture: boolean;
-  article?: string;
-  year: string;
-  month: number;
-}
-
-export interface TimelineYearGroup {
-  year: string;
-  isFuture: boolean;
-  totalCount: number;
-  highlightCount: number;
-  busiestMonth: number | null;
-  busyText: string;
-  summary: string;
-  months: Record<number, TimelineItem[]>;
-  futureItem?: TimelineItem;
-}
+export type { TimelineItem, TimelineYearGroup };
 
 export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
   const [raw, rawArticles] = await Promise.all([
@@ -152,11 +129,10 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
       year,
       isFuture: false,
       totalCount: items.length,
-      highlightCount,
-      busiestMonth,
       busyText,
       summary,
-      months
+      months,
+      futureItem: null
     };
   });
 
@@ -165,8 +141,6 @@ export async function getTimelineYears(): Promise<TimelineYearGroup[]> {
       year: 'Future',
       isFuture: true,
       totalCount: 1,
-      highlightCount: 1,
-      busiestMonth: null,
       busyText: '未完待续……',
       summary: '',
       months: {},

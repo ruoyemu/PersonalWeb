@@ -1,3 +1,4 @@
+import { validatePassword } from '../../../src/shared/auth';
 import { getSessionUser, hashPassword, isSameOrigin } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 
@@ -63,8 +64,9 @@ export async function onRequestPatch(context: PagesContext): Promise<Response> {
   if (!id) {
     return jsonResponse({ error: '缺少用户 ID' }, 400);
   }
-  if (newPassword.length < 6 || newPassword.length > 64) {
-    return jsonResponse({ error: '新密码长度需为 6-64 位' }, 400);
+  const pwdError = validatePassword(newPassword, '新密码');
+  if (pwdError) {
+    return jsonResponse({ error: pwdError }, 400);
   }
 
   try {

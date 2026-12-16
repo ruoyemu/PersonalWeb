@@ -1,3 +1,5 @@
+import { getCurrentTheme } from '../core/theme';
+
 interface SakuraParticle {
   kind: 'blossom' | 'petal';
   x: number;
@@ -270,10 +272,6 @@ function resizeCanvas(): void {
   canvasEl.height = Math.floor(height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   populateParticles();
-}
-
-function getCurrentTheme(): 'gemini' | 'anime' {
-  return document.documentElement.getAttribute('data-theme') === 'anime' ? 'anime' : 'gemini';
 }
 
 function drawAnimeFrame(dt: number, alphaScale: number): void {

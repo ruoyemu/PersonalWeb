@@ -1,5 +1,7 @@
-export interface ThemeDefinition {
-  id: 'gemini' | 'anime';
+export type ThemeId = 'gemini' | 'anime';
+
+interface ThemeDefinition {
+  id: ThemeId;
   name: string;
   themeColor: string;
   images: {
@@ -8,6 +10,9 @@ export interface ThemeDefinition {
     connect: string;
   };
 }
+
+export const THEME_STORAGE_KEY = 'blog-theme';
+export const defaultTheme: ThemeId = 'anime';
 
 export const themes: ThemeDefinition[] = [
   {
@@ -32,4 +37,7 @@ export const themes: ThemeDefinition[] = [
   }
 ];
 
-export const defaultTheme = 'anime';
+export const THEME_COLORS: Record<ThemeId, string> = {
+  gemini: themes[0].themeColor,
+  anime: themes[1].themeColor
+};

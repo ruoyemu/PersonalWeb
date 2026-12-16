@@ -1,9 +1,5 @@
 ---
-import { apps } from '../lib/site';
-
-function isSafeHref(href: string): boolean {
-  return /^(https?:\/\/|\/)/i.test(href);
-}
+import { apps, isSafeAppHref } from '../lib/site';
 
 function getDisplayHost(href: string): string {
   const clean = href.trim();
@@ -15,9 +11,9 @@ function getDisplayHost(href: string): string {
   }
 }
 
-const liveCount = apps.items.filter((item) => isSafeHref((item.href || '').trim())).length;
+const liveCount = apps.items.filter((item) => isSafeAppHref(item.href || '')).length;
 const plannedCount = apps.items.filter(
-  (item) => !isSafeHref((item.href || '').trim()) && item.status !== 'soon'
+  (item) => !isSafeAppHref(item.href || '') && item.status !== 'soon'
 ).length;
 const countText =
   liveCount > 0 && plannedCount > 0
@@ -47,7 +43,7 @@ const countText =
     <div class="apps-grid">
       {apps.items.map((item) => {
         const href = (item.href || '').trim();
-        const isLive = isSafeHref(href);
+        const isLive = isSafeAppHref(href);
         const host = getDisplayHost(href);
         const statusText = isLive ? item.statusLabel || '运行中' : item.statusLabel || '筹备中';
         const Tag = isLive ? 'a' : 'article';

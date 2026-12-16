@@ -1,3 +1,9 @@
+import { THEME_COLORS, THEME_STORAGE_KEY, type ThemeId } from '../../lib/themes';
+
+export function getCurrentTheme(): ThemeId {
+  return document.documentElement.getAttribute('data-theme') === 'anime' ? 'anime' : 'gemini';
+}
+
 export function initThemeSwitch(): void {
   const btn = document.getElementById('theme-switch');
   if (!btn || btn.dataset.bound === '1') return;
@@ -26,17 +32,17 @@ export function initThemeSwitch(): void {
     window.setTimeout(warmAllThemeAssets, 200);
   }
 
-  function applyTheme(theme: 'gemini' | 'anime') {
+  function applyTheme(theme: ThemeId) {
     document.documentElement.setAttribute('data-theme', theme);
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'anime' ? '#fdf5f9' : '#f0f4f9');
+      metaTheme.setAttribute('content', THEME_COLORS[theme]);
     }
     try {
-      localStorage.setItem('blog-theme', theme);
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch (_) {}
   }
 
-  function spawnThemeWaves(x: number, y: number, theme: 'gemini' | 'anime') {
+  function spawnThemeWaves(x: number, y: number, theme: ThemeId) {
     const color = theme === 'anime' ? '#ec5b93' : '#635bff';
     const vw = Math.max(window.innerWidth, document.documentElement.clientWidth);
     const vh = Math.max(window.innerHeight, document.documentElement.clientHeight);
@@ -93,8 +99,8 @@ export function initThemeSwitch(): void {
   const thumb = btn.querySelector<HTMLElement>('.theme-switch-thumb');
 
   btn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') === 'anime' ? 'anime' : 'gemini';
-    const next: 'gemini' | 'anime' = current === 'gemini' ? 'anime' : 'gemini';
+    const current = getCurrentTheme();
+    const next: ThemeId = current === 'gemini' ? 'anime' : 'gemini';
 
     // Anchor the wave to the exact current center of the slider thumb (even mid-slide)
     const originRect = (thumb || btn).getBoundingClientRect();

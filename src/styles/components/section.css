@@ -96,7 +96,6 @@
   color: var(--accent-deep);
 }
 
-/* About Magazine Spread */
 .about-spread {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;

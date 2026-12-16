@@ -1,4 +1,6 @@
 ---
+import { MAX_COMMENT_LENGTH } from '../shared/comments';
+
 interface Props {
   slug: string;
 }
@@ -21,7 +23,7 @@ const { slug } = Astro.props;
     <textarea
       id="comment-input"
       rows="3"
-      maxlength="1000"
+      maxlength={MAX_COMMENT_LENGTH}
       placeholder="写下你的见解、术式补充或旅途问候..."
       required
     ></textarea>
@@ -32,7 +34,7 @@ const { slug } = Astro.props;
         <button type="button" class="comment-logout-inline" id="comment-logout-btn">退出</button>
       </div>
       <div class="comment-form-actions">
-        <span class="comment-char-count" id="comment-char-count">0 / 1000</span>
+        <span class="comment-char-count" id="comment-char-count">0 / {MAX_COMMENT_LENGTH}</span>
         <button type="submit" class="btn btn-primary btn-sm">留下留言</button>
       </div>
     </div>

@@ -1,4 +1,5 @@
-import { buildSessionCookie, createSession, hashPassword, isSameOrigin, randomToken } from '../../_auth';
+import { validateNickname, validatePassword, validateUsername } from '../../../src/shared/auth';
+import { buildSessionCookie, createSession, getAdminUsername, hashPassword, isSameOrigin, randomToken } from '../../_auth';
 import { formatUtc8Now, jsonResponse, type PagesContext } from '../../_types';
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
@@ -22,17 +23,16 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const nickname = String(payload.nickname || '').trim() || username;
   const password = String(payload.password || '');
 
-  if (!/^[a-zA-Z0-9_\u4e00-\u9fa5]{2,20}$/.test(username)) {
-    return jsonResponse({ error: '用户名需为 2-20 位中英文、数字或下划线' }, 400);
-  }
-  if (nickname.length > 24) {
-    return jsonResponse({ error: '昵称最多 24 个字符' }, 400);
-  }
-  if (password.length < 6 || password.length > 64) {
-    return jsonResponse({ error: '密码长度需为 6-64 位' }, 400);
-  }
+  const usernameError = validateUsername(username);
+  if (usernameError) return jsonResponse({ error: usernameError }, 400);
 
-  const adminName = (context.env.ADMIN_USERNAME || 'Elaina').trim();
+  const nicknameError = validateNickname(nickname);
+  if (nicknameError) return jsonResponse({ error: nicknameError }, 400);
+
+  const passwordError = validatePassword(password);
+  if (passwordError) return jsonResponse({ error: passwordError }, 400);
+
+  const adminName = getAdminUsername(context.env);
   if (adminName && username.toLowerCase() === adminName.toLowerCase()) {
     return jsonResponse({ error: '用户名已存在' }, 409);
   }

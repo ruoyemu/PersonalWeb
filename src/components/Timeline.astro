@@ -1,5 +1,11 @@
 ---
-import { getTimelineYears, type TimelineItem } from '../lib/timeline';
+import { getTimelineYears } from '../lib/timeline';
+import {
+  pickFirstPopulatedMonth,
+  TIMELINE_TILE_MAX_PILLS,
+  type TimelineItem,
+  type TimelineYearGroup
+} from '../shared/timeline';
 
 const years = await getTimelineYears();
 const currentYearStr = '2026';
@@ -14,48 +20,20 @@ const defaultYear =
 
 const defaultYearGroup = years.find((y) => y.year === defaultYear);
 
-// Pick the first month that has items in defaultYear, otherwise default to current month (12)
-const defaultMonth = (() => {
-  if (defaultYearGroup && !defaultYearGroup.isFuture) {
-    const populatedMonths = Object.keys(defaultYearGroup.months)
-      .map(Number)
-      .filter((m) => m >= 1 && m <= 12 && (defaultYearGroup.months[m]?.length || 0) > 0)
-      .sort((a, b) => a - b);
-    if (populatedMonths.length > 0) return populatedMonths[0];
-  }
-  return currentMonthNum;
-})();
+const defaultMonth =
+  defaultYearGroup && !defaultYearGroup.isFuture
+    ? pickFirstPopulatedMonth(defaultYearGroup.months, currentMonthNum) ?? currentMonthNum
+    : currentMonthNum;
 
 const monthsList = Array.from({ length: 12 }, (_, i) => i + 1);
 
-interface SerializedYear {
-  year: string;
-  isFuture: boolean;
-  totalCount: number;
-  highlightCount: number;
-  busyText: string;
-  summary: string;
-  months: Record<number, TimelineItem[]>;
-  futureItem: TimelineItem | null;
-}
-
-const serializedYears: SerializedYear[] = hasRealYears
-  ? years.map((y) => ({
-      year: y.year,
-      isFuture: y.isFuture,
-      totalCount: y.totalCount,
-      highlightCount: y.highlightCount,
-      busyText: y.busyText,
-      summary: y.summary,
-      months: y.months,
-      futureItem: y.futureItem || null
-    }))
+const serializedYears: TimelineYearGroup[] = hasRealYears
+  ? years
   : [
       {
         year: currentYearStr,
         isFuture: false,
         totalCount: 0,
-        highlightCount: 0,
         busyText: '',
         summary: '0段经历',
         months: {},
@@ -109,8 +87,7 @@ const initialMonthItems: TimelineItem[] =
       </div>
 
       <div class="timeline-calendar-layout">
-        <!-- Left: 4x3 Month Grid -->
-        <div class="timeline-month-grid" id="timeline-month-grid" role="tablist" aria-label="月份表">
+        <div class="timeline-month-grid" role="tablist" aria-label="月份表">
           {monthsList.map((m) => {
             const items = (!initialGroup.isFuture && initialGroup.months[m]) || [];
             const hasMilestone = items.some((item) => item.isHighlight);
@@ -143,7 +120,7 @@ const initialMonthItems: TimelineItem[] =
                   )}
                 </span>
                 <div class="month-tile-events" data-month-events={String(m)}>
-                  {items.slice(0, 2).map((item) => (
+                  {items.slice(0, TIMELINE_TILE_MAX_PILLS).map((item) => (
                     <span class={`month-event-pill ${item.isHighlight ? 'is-milestone' : ''}`}>
                       {item.isHighlight && (
                         <span class="pill-ms-icon" aria-hidden="true">
@@ -162,8 +139,8 @@ const initialMonthItems: TimelineItem[] =
                       <span class="pill-ms-text">{item.title}</span>
                     </span>
                   ))}
-                  {items.length > 2 && (
-                    <span class="month-event-more">+{items.length - 2} 项</span>
+                  {items.length > TIMELINE_TILE_MAX_PILLS && (
+                    <span class="month-event-more">+{items.length - TIMELINE_TILE_MAX_PILLS} 项</span>
                   )}
                 </div>
               </button>
@@ -171,7 +148,6 @@ const initialMonthItems: TimelineItem[] =
           })}
         </div>
 
-        <!-- Right: Selected Month Detail Panel -->
         <aside class="timeline-detail-panel" aria-live="polite">
           <div class="timeline-detail-head" id="timeline-detail-head" hidden={initialGroup.isFuture}>
             <span class="timeline-detail-date">
@@ -228,8 +204,8 @@ const initialMonthItems: TimelineItem[] =
       </div>
     </div>
 
-    <!-- Mobile Accordion Timeline (<= 760px: year dropdown -> events, default max 3 per year) -->
-    <div class="timeline-mobile-accordion" id="timeline-mobile-accordion">
+    <!-- Mobile Accordion Timeline (<= 860px: year dropdown -> events, default max 3 per year) -->
+    <div class="timeline-mobile-accordion">
       {serializedYears.map((y) => {
         const yearEvents: TimelineItem[] = y.isFuture
           ? y.futureItem
@@ -262,7 +238,7 @@ const initialMonthItems: TimelineItem[] =
 
             <div class="mobile-year-body">
               <div class="mobile-year-inner">
-                <div class="mobile-year-list" data-mobile-year-list>
+                <div class="mobile-year-list">
                   {yearEvents.map((item, idx) => (
                     <article
                       class={`timeline-detail-card ${item.isHighlight ? 'is-milestone' : ''} ${idx >= 3 ? 'is-extra-item' : ''}`}

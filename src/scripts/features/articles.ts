@@ -1,5 +1,22 @@
+import {
+  ALL_CATEGORY,
+  VIEW_COOLDOWN_MS,
+  type ArticleOverrideAction,
+  type ArticleOverrides
+} from '../../shared/articles';
 import { getAuthUser, isAdminUser, onAuthChange } from '../core/auth-store';
 import { showToast } from '../core/toast';
+
+function getActiveArchiveCategory(): string {
+  const activeChip = document.querySelector<HTMLButtonElement>('#archive-filters .filter-chip.is-active');
+  return activeChip?.dataset.categoryChip || ALL_CATEGORY;
+}
+
+function syncArchiveCardVisibility(card: HTMLElement, activeCategory: string): void {
+  const hiddenByAdmin = card.dataset.adminHidden === '1';
+  const hiddenByCategory = activeCategory !== ALL_CATEGORY && card.dataset.articleCategory !== activeCategory;
+  card.hidden = hiddenByAdmin || hiddenByCategory;
+}
 
 export function initArticleFilters(): void {
   const filterWrap = document.getElementById('archive-filters');
@@ -11,13 +28,9 @@ export function initArticleFilters(): void {
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const cat = chip.dataset.categoryChip || '全部';
+      const cat = chip.dataset.categoryChip || ALL_CATEGORY;
       chips.forEach((c) => c.classList.toggle('is-active', c === chip));
-      cards.forEach((card) => {
-        const hiddenByAdmin = card.dataset.adminHidden === '1';
-        const hiddenByCategory = cat !== '全部' && card.dataset.articleCategory !== cat;
-        card.hidden = hiddenByAdmin || hiddenByCategory;
-      });
+      cards.forEach((card) => syncArchiveCardVisibility(card, cat));
     });
   });
 }
@@ -118,14 +131,13 @@ export function initArticleViews(): void {
   const baseViews = Number(el.dataset.baseViews || '0') || 0;
   if (!slug) return;
 
-  const COOLDOWN_MS = 30 * 60 * 1000;
   const viewKey = `blog-viewed-ts-${slug}`;
   const now = Date.now();
   let inCooldown = false;
 
   try {
     const lastTs = Number(localStorage.getItem(viewKey) || '0');
-    inCooldown = Number.isFinite(lastTs) && lastTs > 0 && now - lastTs < COOLDOWN_MS;
+    inCooldown = Number.isFinite(lastTs) && lastTs > 0 && now - lastTs < VIEW_COOLDOWN_MS;
     if (!inCooldown) {
       // Mark synchronously before fetch to prevent duplicate rapid-click or multi-tab POSTs
       localStorage.setItem(viewKey, String(now));
@@ -149,11 +161,6 @@ export function initArticleViews(): void {
     .catch(() => {
       // Silently keep static count when running local astro dev without D1
     });
-}
-
-interface ArticleOverrides {
-  pinned: string[];
-  deleted: string[];
 }
 
 const LOCAL_OVERRIDES_KEY = 'blog-article-overrides';
@@ -207,7 +214,7 @@ export function initArticleManagement(): void {
     applyOverrides();
   }
 
-  async function runAction(slug: string, action: 'pin' | 'unpin' | 'delete' | 'restore'): Promise<void> {
+  async function runAction(slug: string, action: ArticleOverrideAction): Promise<void> {
     if (!isAdminUser(getAuthUser())) return;
 
     if (useRemote) {
@@ -260,7 +267,6 @@ export function initArticleManagement(): void {
     const pinnedSet = new Set(overrides.pinned);
     const deletedSet = new Set(overrides.deleted);
 
-    // 1. Update article detail page admin bar
     if (adminBar) {
       const slug = adminBar.dataset.adminArticleSlug || '';
       adminBar.hidden = !admin;
@@ -280,7 +286,6 @@ export function initArticleManagement(): void {
       }
     }
 
-    // 2. Update & reorder article grids (homepage + /articles archive)
     const grids = Array.from(document.querySelectorAll<HTMLElement>('.articles-home-grid, .archive-page .card-grid'));
 
     grids.forEach((grid) => {
@@ -340,10 +345,7 @@ export function initArticleManagement(): void {
             shownCount += 1;
           }
         } else {
-          const activeChip = document.querySelector<HTMLButtonElement>('#archive-filters .filter-chip.is-active');
-          const activeCat = activeChip?.dataset.categoryChip || '全部';
-          const hiddenByCategory = activeCat !== '全部' && card.dataset.articleCategory !== activeCat;
-          card.hidden = hiddenByDelete || hiddenByCategory;
+          syncArchiveCardVisibility(card, getActiveArchiveCategory());
         }
       });
     });
@@ -355,7 +357,7 @@ export function initArticleManagement(): void {
       const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-admin-action]');
       if (!btn) return;
       const slug = adminBar.dataset.adminArticleSlug || '';
-      const action = btn.dataset.adminAction as 'pin' | 'unpin' | 'delete' | 'restore';
+      const action = btn.dataset.adminAction as ArticleOverrideAction;
       if (!slug || !action) return;
       if (action === 'delete' && !window.confirm('确定要删除（隐藏）这篇文章吗？站长可随时恢复。')) {
         return;

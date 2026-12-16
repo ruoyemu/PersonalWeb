@@ -3,6 +3,7 @@ import {
   buildSessionCookie,
   constantTimeEqual,
   createSession,
+  getAdminUsername,
   isSameOrigin,
   verifyPassword
 } from '../../_auth';
@@ -35,7 +36,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   try {
     // 1. Check Cloudflare environment secret for Site Owner (Admin)
-    const adminUser = (context.env.ADMIN_USERNAME || 'Elaina').trim();
+    const adminUser = getAdminUsername(context.env);
     const adminPass = (context.env.ADMIN_PASSWORD || '').trim();
     if (adminUser && adminPass && username.toLowerCase() === adminUser.toLowerCase()) {
       if (!constantTimeEqual(password, adminPass)) {

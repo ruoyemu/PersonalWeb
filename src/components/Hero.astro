@@ -1,14 +1,15 @@
 ---
-import { site, social, apps } from '../lib/site';
+import { getLiveAppsCount, site, social } from '../lib/site';
 import { getAllArticles, formatZhDate } from '../lib/articles';
 import { getTimelineYears } from '../lib/timeline';
+import { PRESENCE_TEXT } from '../shared/presence';
 import ThemeImage from './ThemeImage.astro';
 import Icon from './Icon.astro';
 
 const articles = await getAllArticles();
 const years = await getTimelineYears();
 const latest = articles[0];
-const liveAppsCount = apps.items.filter((item) => /^(https?:\/\/|\/)/i.test((item.href || '').trim())).length;
+const liveAppsCount = getLiveAppsCount();
 
 const allContacts = social.groups.flatMap((g) => g.items);
 const bilibili = allContacts.find((i) => i.id === 'bilibili');
@@ -18,13 +19,12 @@ const github = allContacts.find((i) => i.id === 'github');
 <section class="hero-bento-wrap" id="top">
   <div class="wrap">
     <div class="hero-bento">
-      <!-- Left Column: Traveler Identity + Latest Entry + Waypoints -->
       <div class="hero-left-col">
         <div class="bento-identity">
           <div class="bento-status-row">
             <span class="status-pill is-offline" id="hero-status-pill">
               <span class="status-dot" aria-hidden="true"></span>
-              <span id="hero-status-text">Offline · 旅舍小憩中 zZ</span>
+              <span id="hero-status-text">{PRESENCE_TEXT.offline}</span>
               <span class="status-online-emblem" aria-hidden="true">
                 <svg data-theme-only="anime" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                   <g transform="translate(12 12)">
@@ -74,7 +74,6 @@ const github = allContacts.find((i) => i.id === 'github');
           </div>
         </div>
 
-        <!-- Bottom-Left Row: Latest Entry + Waypoints -->
         <div class="hero-sub-row">
           {latest ? (
             <a href={`/articles/${latest.id}`} class="bento-latest">
@@ -161,7 +160,6 @@ const github = allContacts.find((i) => i.id === 'github');
         </div>
       </div>
 
-      <!-- Right Column: Tall Visual Showcase -->
       <div class="card bento-visual">
         <figure class="bento-visual-frame">
           <ThemeImage slotName="hero" alt="首页主题插画" loading="eager" />

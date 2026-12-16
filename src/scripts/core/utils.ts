@@ -1,3 +1,5 @@
+import { ADMIN_ROLE_LABEL } from '../../shared/auth';
+
 export function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -6,15 +8,26 @@ export function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+export function renderAdminBadge(): string {
+  return `<span class="admin-badge">${ADMIN_ROLE_LABEL}</span>`;
+}
+
+export function formatLocalDateTime(date = new Date()): string {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mi = String(date.getMinutes()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+}
+
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
       return true;
     }
-  } catch {
-    // Fall through to legacy textarea copy fallback
-  }
+  } catch {}
 
   try {
     const area = document.createElement('textarea');

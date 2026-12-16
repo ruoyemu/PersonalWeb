@@ -1,3 +1,4 @@
+import { validatePasswordChange } from '../../../src/shared/auth';
 import { getSessionUser, hashPassword, isSameOrigin, readSessionToken, verifyPassword } from '../../_auth';
 import { jsonResponse, type PagesContext } from '../../_types';
 
@@ -29,14 +30,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const oldPassword = String(payload.oldPassword || '');
   const newPassword = String(payload.newPassword || '');
 
-  if (!oldPassword || !newPassword) {
-    return jsonResponse({ error: '请填写原密码和新密码' }, 400);
-  }
-  if (newPassword.length < 6 || newPassword.length > 64) {
-    return jsonResponse({ error: '新密码长度需为 6-64 位' }, 400);
-  }
-  if (oldPassword === newPassword) {
-    return jsonResponse({ error: '新密码不能与原密码相同' }, 400);
+  const pwdError = validatePasswordChange(oldPassword, newPassword);
+  if (pwdError) {
+    return jsonResponse({ error: pwdError }, 400);
   }
 
   try {

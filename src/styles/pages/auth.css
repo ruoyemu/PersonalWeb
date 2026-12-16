@@ -144,6 +144,15 @@
   color: var(--accent-deep);
 }
 
+.password-toggle-btn .icon-eye-off,
+.password-toggle-btn[aria-pressed="true"] .icon-eye {
+  display: none;
+}
+
+.password-toggle-btn[aria-pressed="true"] .icon-eye-off {
+  display: block;
+}
+
 .auth-security-tip {
   margin: 0.1rem 0 0;
   padding: 0.55rem 0.78rem;
@@ -255,7 +264,6 @@
   justify-content: center;
 }
 
-/* Admin user management panel */
 .admin-users-panel {
   border-radius: 16px;
   border: 1px solid var(--control-border);

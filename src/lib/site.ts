@@ -6,7 +6,7 @@ export const site = siteData;
 export const social = socialData;
 export const apps = appsData;
 
-export interface NavItem {
+interface NavItem {
   id: string;
   label: string;
   href: string;
@@ -19,3 +19,11 @@ export const nav: NavItem[] = [
   { id: 'apps', label: '奇物', href: '/#apps' },
   { id: 'connect', label: '传讯', href: '/#connect' }
 ];
+
+export function isSafeAppHref(href: string): boolean {
+  return /^(https?:\/\/|\/)/i.test(href.trim());
+}
+
+export function getLiveAppsCount(): number {
+  return apps.items.filter((item) => isSafeAppHref(item.href || '')).length;
+}

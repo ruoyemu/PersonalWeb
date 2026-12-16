@@ -1,11 +1,8 @@
+import { isPresenceOnline, PRESENCE_TEXT } from '../../shared/presence';
 import { getAuthUser, isAdminUser, onAuthChange, type AuthUser } from '../core/auth-store';
 
 const LOCAL_PRESENCE_KEY = 'blog-admin-presence-ts';
-const ONLINE_TTL_MS = 120_000;
 const HEARTBEAT_MS = 30_000;
-
-const ONLINE_TEXT = 'Online · 踏风旅行中';
-const OFFLINE_TEXT = 'Offline · 旅舍小憩中 zZ';
 
 let presenceBound = false;
 let pollTimer: number | null = null;
@@ -23,7 +20,7 @@ function renderPresenceUI(online: boolean): void {
   pill.classList.toggle('is-offline', !online);
   pill.classList.toggle('is-online', online);
   if (textEl) {
-    textEl.textContent = online ? ONLINE_TEXT : OFFLINE_TEXT;
+    textEl.textContent = online ? PRESENCE_TEXT.online : PRESENCE_TEXT.offline;
   }
 }
 
@@ -40,7 +37,7 @@ function writeLocalPresence(online: boolean): void {
 function readLocalPresence(): boolean {
   try {
     const ts = Number(localStorage.getItem(LOCAL_PRESENCE_KEY) || '0');
-    return ts > 0 && Date.now() - ts < ONLINE_TTL_MS;
+    return isPresenceOnline(ts);
   } catch {
     return false;
   }

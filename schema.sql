@@ -1,4 +1,4 @@
--- Cloudflare D1 Schema for Elaina的世界 (PersonalWeb)
+-- Cloudflare D1 Schema for Elaina的世界
 -- Run in Cloudflare D1 Console or via wrangler d1 execute
 
 CREATE TABLE IF NOT EXISTS users (

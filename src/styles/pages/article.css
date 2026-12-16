@@ -352,7 +352,6 @@
   border-radius: 6px;
 }
 
-/* VS Code Dark+ Code Block Window */
 .vscode-codeblock {
   margin: 1.35rem 0;
   border-radius: 14px;
@@ -612,8 +611,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.comment-form textarea:focus,
-.comment-author-input:focus {
+.comment-form textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
@@ -650,18 +648,6 @@
 .comment-char-count.is-at-limit {
   color: #e11d48;
   font-weight: 700;
-}
-
-.comment-author-input {
-  flex: 1 1 200px;
-  max-width: 260px;
-  padding: 0.48rem 0.82rem;
-  border-radius: 999px;
-  border: 1px solid var(--control-border);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 0.84rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .comment-list {
@@ -873,13 +859,6 @@
   justify-content: space-between;
   gap: 0.6rem;
   flex-wrap: wrap;
-}
-
-.comment-reply-author {
-  flex: 1 1 150px;
-  max-width: 210px;
-  padding: 0.36rem 0.72rem;
-  font-size: 0.8rem;
 }
 
 .comment-replies {

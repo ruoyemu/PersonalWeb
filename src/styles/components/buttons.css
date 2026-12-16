@@ -22,10 +22,6 @@
   font-size: 0.88rem;
 }
 
-.btn-full {
-  width: 100%;
-}
-
 .btn-primary {
   background: var(--btn-grad);
   color: #ffffff;

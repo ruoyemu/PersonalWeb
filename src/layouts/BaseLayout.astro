@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../lib/site';
+import { defaultTheme, THEME_COLORS, THEME_STORAGE_KEY } from '../lib/themes';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -14,22 +15,22 @@ const { title = site.title, description = site.description } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme={site.defaultTheme}>
+<html lang="zh-CN" data-theme={defaultTheme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fdf5f9" id="meta-theme-color" />
+    <meta name="theme-color" content={THEME_COLORS[defaultTheme]} id="meta-theme-color" />
     <title>{title}</title>
     <link rel="icon" type="image/png" href={site.avatar} />
     <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href="/rss.xml" />
     <ClientRouter />
-    <script is:inline>
+    <script is:inline define:vars={{ defaultTheme, themeColors: THEME_COLORS, themeStorageKey: THEME_STORAGE_KEY }}>
       document.documentElement.classList.add('js');
       function resolveSavedTheme(doc) {
-        let resolved = (doc && doc.documentElement.getAttribute('data-theme')) || 'anime';
+        let resolved = (doc && doc.documentElement.getAttribute('data-theme')) || defaultTheme;
         try {
-          const saved = localStorage.getItem('blog-theme');
+          const saved = localStorage.getItem(themeStorageKey);
           if (saved === 'anime' || saved === 'gemini') {
             resolved = saved;
           } else if (saved === 'iroha' || saved === 'liuli' || saved === 'macaron') {
@@ -46,7 +47,7 @@ const { title = site.title, description = site.description } = Astro.props;
         targetDoc.documentElement.classList.add('js');
         targetDoc.documentElement.setAttribute('data-theme', resolved);
         const meta = targetDoc.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', resolved === 'anime' ? '#fdf5f9' : '#f0f4f9');
+        if (meta) meta.setAttribute('content', themeColors[resolved] || themeColors[defaultTheme]);
       }
       applySavedTheme(document);
       if (!window.__elainaThemeSwapBound) {
