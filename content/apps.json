@@ -19,10 +19,10 @@
       "name": "旅费账簿",
       "enName": "COIN LEDGER",
       "category": "金币清点",
-      "status": "planning",
-      "statusLabel": "炼成中",
+      "status": "live",
+      "statusLabel": "运转中",
       "description": "轻盈顺手的日常收支与预算魔法账簿，让旅途中的每一枚金币去向分明",
-      "href": "",
+      "href": "https://travel-ledger-6n5.pages.dev",
       "icon": "wallet",
       "tags": ["收支清点", "预算规划"]
     },
